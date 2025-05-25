@@ -25,37 +25,37 @@ export function Navigation() {
             {!isAuthenticated ? (
               <>
                 <Link href="/" className="text-muted-foreground hover:text-primary transition-colors">
-                  How It Works
+                  仕組み
                 </Link>
                 <Link href="/invitation" className="text-muted-foreground hover:text-primary transition-colors">
-                  Join Club
+                  クラブ参加
                 </Link>
                 <Button 
                   onClick={() => window.location.href = '/api/login'}
                   className="bg-gradient-gold text-infinity-black hover:gold-glow"
                 >
-                  Sign In
+                  サインイン
                 </Button>
               </>
             ) : (
               <>
                 <Link href="/" className="text-muted-foreground hover:text-primary transition-colors">
-                  Home
+                  ホーム
                 </Link>
                 {user?.userType === 'owner' || user?.userType === 'both' ? (
                   <Link href="/owner" className="text-muted-foreground hover:text-primary transition-colors">
-                    Owner Dashboard
+                    オーナーダッシュボード
                   </Link>
                 ) : null}
                 <Link href="/member" className="text-muted-foreground hover:text-primary transition-colors">
-                  Member Portal
+                  メンバーポータル
                 </Link>
                 <Button 
                   onClick={() => window.location.href = '/api/logout'}
                   variant="outline"
                   className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
                 >
-                  Sign Out
+                  サインアウト
                 </Button>
               </>
             )}

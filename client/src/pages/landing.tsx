@@ -205,26 +205,26 @@ export default function Landing() {
             {/* Sample vehicles for display */}
             {[
               {
-                name: "Lamborghini Huracán",
+                name: "ランボルギーニ ウラカン",
                 year: "2023",
-                location: "Beverly Hills, CA",
-                category: "Premium",
+                location: "東京, 日本",
+                category: "プレミアム",
                 rating: 4.9,
                 image: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400"
               },
               {
-                name: "Ferrari 488 GTB",
+                name: "フェラーリ 488 GTB",
                 year: "2022", 
-                location: "Miami, FL",
-                category: "Exclusive",
+                location: "大阪, 日本",
+                category: "エクスクルーシブ",
                 rating: 5.0,
                 image: "https://images.unsplash.com/photo-1583121274602-3e2820c69888?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400"
               },
               {
-                name: "Porsche 911 Turbo S",
+                name: "ポルシェ 911 ターボS",
                 year: "2023",
-                location: "Manhattan, NY", 
-                category: "Premium",
+                location: "横浜, 日本", 
+                category: "プレミアム",
                 rating: 4.8,
                 image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400"
               }
@@ -277,7 +277,7 @@ export default function Landing() {
               onClick={() => setShowLoginModal(true)}
               className="bg-gradient-gold text-infinity-black px-8 py-3 rounded-lg font-semibold text-lg hover:shadow-lg"
             >
-              Explore Full Fleet
+              全フリートを探索
             </Button>
           </div>
         </div>
@@ -294,31 +294,31 @@ export default function Landing() {
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="fade-in">
             <h2 className="text-4xl md:text-5xl font-bold mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
-              Join the <span className="metallic-text">Circle</span>
+              <span className="metallic-text">サークル</span>に参加
             </h2>
             <p className="text-xl text-muted-foreground mb-12 max-w-2xl mx-auto">
-              Exclusive membership by invitation only. Enter your code to unlock access to the world's most extraordinary vehicles.
+              招待のみの特別なメンバーシップ。コードを入力して世界最高の車両へのアクセスを解除してください。
             </p>
             
             <Button 
               onClick={() => setShowInvitationModal(true)}
               className="bg-gradient-gold text-infinity-black px-8 py-4 rounded-lg font-bold text-lg hover:gold-glow transform hover:scale-105"
             >
-              Enter Invitation Code
+              招待コードを入力
             </Button>
             
             <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
               <div>
                 <div className="text-3xl font-bold text-primary mb-2">2,847</div>
-                <div className="text-sm text-muted-foreground">Exclusive Members</div>
+                <div className="text-sm text-muted-foreground">特別メンバー</div>
               </div>
               <div>
                 <div className="text-3xl font-bold text-primary mb-2">486</div>
-                <div className="text-sm text-muted-foreground">Luxury Vehicles</div>
+                <div className="text-sm text-muted-foreground">高級車両</div>
               </div>
               <div>
                 <div className="text-3xl font-bold text-primary mb-2">23</div>
-                <div className="text-sm text-muted-foreground">Global Cities</div>
+                <div className="text-sm text-muted-foreground">世界の都市</div>
               </div>
             </div>
           </div>
