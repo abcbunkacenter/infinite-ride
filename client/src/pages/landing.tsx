@@ -32,11 +32,11 @@ export default function Landing() {
         <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="fade-in">
             <h1 className="text-5xl md:text-7xl font-bold mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
-              <span className="block text-white">Experience</span>
-              <span className="block metallic-text">Automotive Excellence</span>
+              <span className="block text-white">極上の</span>
+              <span className="block metallic-text">自動車体験</span>
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">
-              Join the most exclusive luxury car sharing community. Drive extraordinary vehicles. Share your automotive passion.
+              最も排他的な高級車シェアリングコミュニティに参加しませんか。非凡な車両を運転し、自動車への情熱を共有しましょう。
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -45,7 +45,7 @@ export default function Landing() {
                 className="bg-gradient-gold text-infinity-black px-8 py-4 rounded-lg font-bold text-lg hover:gold-glow transform hover:scale-105"
               >
                 <Key className="mr-2 h-5 w-5" />
-                Enter Invitation Code
+                招待コードを入力
               </Button>
               <Button 
                 onClick={() => setShowLoginModal(true)}
@@ -53,7 +53,7 @@ export default function Landing() {
                 className="glass-card text-white px-8 py-4 rounded-lg font-semibold text-lg border-primary/30 hover:bg-white/10"
               >
                 <Car className="mr-2 h-5 w-5" />
-                List Your Vehicle
+                車両を登録
               </Button>
             </div>
           </div>
@@ -69,10 +69,10 @@ export default function Landing() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16 fade-in">
             <h2 className="text-4xl md:text-5xl font-bold mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
-              How <span className="metallic-text">Infinity Rides</span> Works
+              <span className="metallic-text">Infinity Rides</span>の仕組み
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Two exclusive communities united by automotive passion
+              自動車への情熱で結ばれた2つの特別なコミュニティ
             </p>
           </div>
           
@@ -85,9 +85,9 @@ export default function Landing() {
                     <Crown className="h-8 w-8 text-infinity-black" />
                   </div>
                   <h3 className="text-2xl font-bold mb-4 metallic-text" style={{ fontFamily: 'Playfair Display, serif' }}>
-                    Vehicle Owners
+                    車両オーナー
                   </h3>
-                  <p className="text-muted-foreground">Share your luxury vehicles and earn exclusive rewards</p>
+                  <p className="text-muted-foreground">高級車をシェアして特別な報酬を獲得しましょう</p>
                 </div>
                 
                 <div className="space-y-4">
@@ -96,8 +96,8 @@ export default function Landing() {
                       <span className="text-primary font-bold text-sm">1</span>
                     </div>
                     <div>
-                      <h4 className="font-semibold mb-1">Register Your Vehicle</h4>
-                      <p className="text-sm text-muted-foreground">List your luxury car or sports vehicle in our exclusive fleet</p>
+                      <h4 className="font-semibold mb-1">車両を登録</h4>
+                      <p className="text-sm text-muted-foreground">高級車やスポーツカーを私たちの特別なフリートに登録</p>
                     </div>
                   </div>
                   
@@ -106,8 +106,8 @@ export default function Landing() {
                       <span className="text-primary font-bold text-sm">2</span>
                     </div>
                     <div>
-                      <h4 className="font-semibold mb-1">Manage Bookings</h4>
-                      <p className="text-sm text-muted-foreground">Control when and where your vehicle is available</p>
+                      <h4 className="font-semibold mb-1">予約管理</h4>
+                      <p className="text-sm text-muted-foreground">車両の利用可能な時期と場所をコントロール</p>
                     </div>
                   </div>
                   
@@ -116,8 +116,8 @@ export default function Landing() {
                       <span className="text-primary font-bold text-sm">3</span>
                     </div>
                     <div>
-                      <h4 className="font-semibold mb-1">Earn Rewards</h4>
-                      <p className="text-sm text-muted-foreground">Accumulate points and exclusive member benefits</p>
+                      <h4 className="font-semibold mb-1">報酬を獲得</h4>
+                      <p className="text-sm text-muted-foreground">ポイントと特別なメンバー特典を蓄積</p>
                     </div>
                   </div>
                 </div>
@@ -126,7 +126,7 @@ export default function Landing() {
                   onClick={() => setShowLoginModal(true)}
                   className="w-full bg-gradient-gold text-infinity-black py-3 rounded-lg font-semibold mt-6 hover:shadow-lg"
                 >
-                  Owner Dashboard
+                  オーナーダッシュボード
                 </Button>
               </CardContent>
             </Card>
@@ -139,9 +139,9 @@ export default function Landing() {
                     <Star className="h-8 w-8 text-infinity-black" />
                   </div>
                   <h3 className="text-2xl font-bold mb-4 metallic-text" style={{ fontFamily: 'Playfair Display, serif' }}>
-                    Members
+                    メンバー
                   </h3>
-                  <p className="text-muted-foreground">Experience extraordinary vehicles for special occasions</p>
+                  <p className="text-muted-foreground">特別な機会に非凡な車両を体験しましょう</p>
                 </div>
                 
                 <div className="space-y-4">
@@ -150,8 +150,8 @@ export default function Landing() {
                       <span className="text-primary font-bold text-sm">1</span>
                     </div>
                     <div>
-                      <h4 className="font-semibold mb-1">Get Invited</h4>
-                      <p className="text-sm text-muted-foreground">Receive an exclusive invitation code from existing members</p>
+                      <h4 className="font-semibold mb-1">招待を受ける</h4>
+                      <p className="text-sm text-muted-foreground">既存メンバーから特別な招待コードを受け取る</p>
                     </div>
                   </div>
                   
@@ -160,8 +160,8 @@ export default function Landing() {
                       <span className="text-primary font-bold text-sm">2</span>
                     </div>
                     <div>
-                      <h4 className="font-semibold mb-1">Browse Fleet</h4>
-                      <p className="text-sm text-muted-foreground">Explore our curated collection of luxury vehicles</p>
+                      <h4 className="font-semibold mb-1">フリートを閲覧</h4>
+                      <p className="text-sm text-muted-foreground">厳選された高級車コレクションを探索</p>
                     </div>
                   </div>
                   
@@ -170,8 +170,8 @@ export default function Landing() {
                       <span className="text-primary font-bold text-sm">3</span>
                     </div>
                     <div>
-                      <h4 className="font-semibold mb-1">Book Experience</h4>
-                      <p className="text-sm text-muted-foreground">Reserve your dream vehicle for unforgettable journeys</p>
+                      <h4 className="font-semibold mb-1">体験を予約</h4>
+                      <p className="text-sm text-muted-foreground">忘れられない旅のために夢の車両を予約</p>
                     </div>
                   </div>
                 </div>
@@ -181,7 +181,7 @@ export default function Landing() {
                   variant="outline"
                   className="w-full border-primary text-primary py-3 rounded-lg font-semibold mt-6 hover:bg-primary hover:text-primary-foreground"
                 >
-                  Member Portal
+                  メンバーポータル
                 </Button>
               </CardContent>
             </Card>
@@ -194,10 +194,10 @@ export default function Landing() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16 fade-in">
             <h2 className="text-4xl md:text-5xl font-bold mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
-              Featured <span className="metallic-text">Fleet</span>
+              注目の<span className="metallic-text">フリート</span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Discover extraordinary vehicles from our exclusive community
+              排他的なコミュニティから非凡な車両を発見しましょう
             </p>
           </div>
           
