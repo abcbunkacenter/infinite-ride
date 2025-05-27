@@ -5,6 +5,14 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Car, Crown, Zap, Star } from "lucide-react";
 import { useState } from "react";
 
+// Import vehicle images
+import ferrariImage from "@assets/Leonardo_Phoenix_10_A_candid_natural_light_photograph_of_a_202_1.jpg";
+import lamborghiniImage from "@assets/Leonardo_Phoenix_10_A_candid_photography_shot_of_a_2023_Lambor_0.jpg";
+import bentleyImage from "@assets/Leonardo_Phoenix_10_A_candid_photography_capture_of_a_2023_Ben_0.jpg";
+import porscheImage from "@assets/Leonardo_Phoenix_10_A_candid_photography_of_a_2023_Porsche_911_1.jpg";
+import mclarenImage from "@assets/Leonardo_Phoenix_10_A_candid_photography_image_of_a_2023_McLar_1.jpg";
+import astonMartinImage from "@assets/Leonardo_Phoenix_10_A_candid_photography_style_image_featuring_0 (1).jpg";
+
 export default function BrowseCars() {
   const [showInvitationModal, setShowInvitationModal] = useState(false);
 
@@ -18,7 +26,7 @@ export default function BrowseCars() {
       category: "exotic",
       color: "ロッソコルサ",
       location: "菊田駅香取神宮前",
-      images: ["@assets/Leonardo_Phoenix_10_A_candid_natural_light_photograph_of_a_202_1.jpg"],
+      images: [ferrariImage],
       features: ["V8ツインターボ", "カーボンファイバー", "Fトラック", "アダプティブサスペンション"]
     },
     {
@@ -29,7 +37,7 @@ export default function BrowseCars() {
       category: "exotic",
       color: "アランチョボレアス",
       location: "菊田駅香取神宮前",
-      images: ["@assets/Leonardo_Phoenix_10_A_candid_photography_shot_of_a_2023_Lambor_0.jpg"],
+      images: [lamborghiniImage],
       features: ["V10自然吸気", "4WD", "LDVI", "パフォーマンストラクション"]
     },
     {
@@ -40,7 +48,7 @@ export default function BrowseCars() {
       category: "luxury",
       color: "ミッドナイトエメラルド",
       location: "菊田駅香取神宮前",
-      images: ["@assets/Leonardo_Phoenix_10_A_candid_photography_capture_of_a_2023_Ben_0.jpg"],
+      images: [bentleyImage],
       features: ["W12ツインターボ", "マッサージシート", "ナイムレザー", "パノラマルーフ"]
     },
     {
@@ -51,7 +59,7 @@ export default function BrowseCars() {
       category: "sports",
       color: "GTシルバーメタリック",
       location: "菊田駅香取神宮前",
-      images: ["@assets/Leonardo_Phoenix_10_A_candid_photography_of_a_2023_Porsche_911_1.jpg"],
+      images: [porscheImage],
       features: ["ツインターボフラット6", "PDK", "スポーツクロノ", "PASM"]
     },
     {
@@ -62,7 +70,7 @@ export default function BrowseCars() {
       category: "exotic",
       color: "マンタレイ",
       location: "菊田駅香取神宮前",
-      images: ["@assets/Leonardo_Phoenix_10_A_candid_photography_image_of_a_2023_McLar_1.jpg"],
+      images: [mclarenImage],
       features: ["V8ツインターボ", "カーボンファイバー", "アクティブサス", "バタフライドア"]
     },
     {
@@ -73,7 +81,7 @@ export default function BrowseCars() {
       category: "luxury",
       color: "ストームブラック",
       location: "菊田駅香取神宮前",
-      images: ["@assets/Leonardo_Phoenix_10_A_candid_photography_style_image_featuring_0 (1).jpg"],
+      images: [astonMartinImage],
       features: ["V12ツインターボ", "ハンドクラフト", "ブレンボブレーキ", "プレミアムオーディオ"]
     }
   ];
