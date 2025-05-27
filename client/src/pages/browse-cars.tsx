@@ -18,7 +18,7 @@ export default function BrowseCars() {
       category: "exotic",
       color: "ロッソコルサ",
       location: "菊田駅香取神宮前",
-      images: ["https://images.unsplash.com/photo-1592198084033-aade902d1aae?w=800&q=80"],
+      images: ["@assets/Leonardo_Phoenix_10_A_candid_natural_light_photograph_of_a_202_1.jpg"],
       features: ["V8ツインターボ", "カーボンファイバー", "Fトラック", "アダプティブサスペンション"]
     },
     {
@@ -29,7 +29,7 @@ export default function BrowseCars() {
       category: "exotic",
       color: "アランチョボレアス",
       location: "菊田駅香取神宮前",
-      images: ["https://images.unsplash.com/photo-1621135802920-133df287f89c?w=800&q=80"],
+      images: ["@assets/Leonardo_Phoenix_10_A_candid_photography_shot_of_a_2023_Lambor_0.jpg"],
       features: ["V10自然吸気", "4WD", "LDVI", "パフォーマンストラクション"]
     },
     {
@@ -40,7 +40,7 @@ export default function BrowseCars() {
       category: "luxury",
       color: "ミッドナイトエメラルド",
       location: "菊田駅香取神宮前",
-      images: ["https://images.unsplash.com/photo-1617788138017-80ad40651399?w=800&q=80"],
+      images: ["@assets/Leonardo_Phoenix_10_A_candid_photography_capture_of_a_2023_Ben_0.jpg"],
       features: ["W12ツインターボ", "マッサージシート", "ナイムレザー", "パノラマルーフ"]
     },
     {
@@ -51,7 +51,7 @@ export default function BrowseCars() {
       category: "sports",
       color: "GTシルバーメタリック",
       location: "菊田駅香取神宮前",
-      images: ["https://images.unsplash.com/photo-1611016186353-9af58c69a533?w=800&q=80"],
+      images: ["@assets/Leonardo_Phoenix_10_A_candid_photography_of_a_2023_Porsche_911_1.jpg"],
       features: ["ツインターボフラット6", "PDK", "スポーツクロノ", "PASM"]
     },
     {
@@ -62,7 +62,7 @@ export default function BrowseCars() {
       category: "exotic",
       color: "マンタレイ",
       location: "菊田駅香取神宮前",
-      images: ["https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&q=80"],
+      images: ["@assets/Leonardo_Phoenix_10_A_candid_photography_image_of_a_2023_McLar_1.jpg"],
       features: ["V8ツインターボ", "カーボンファイバー", "アクティブサス", "バタフライドア"]
     },
     {
@@ -73,7 +73,7 @@ export default function BrowseCars() {
       category: "luxury",
       color: "ストームブラック",
       location: "菊田駅香取神宮前",
-      images: ["https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800&q=80"],
+      images: ["@assets/Leonardo_Phoenix_10_A_candid_photography_style_image_featuring_0 (1).jpg"],
       features: ["V12ツインターボ", "ハンドクラフト", "ブレンボブレーキ", "プレミアムオーディオ"]
     }
   ];
