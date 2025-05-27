@@ -40,7 +40,7 @@ export default function BrowseCars() {
       category: "luxury",
       color: "ミッドナイトエメラルド",
       location: "菊田駅香取神宮前",
-      images: ["https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=800&q=80"],
+      images: ["https://images.unsplash.com/photo-1617788138017-80ad40651399?w=800&q=80"],
       features: ["W12ツインターボ", "マッサージシート", "ナイムレザー", "パノラマルーフ"]
     },
     {
