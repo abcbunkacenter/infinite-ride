@@ -92,19 +92,15 @@ export default function Invitation() {
       
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 flex items-center justify-center z-5">
-          <img 
-            src={infinityLogoPath} 
-            alt="Infinity Rides Logo" 
-            className="w-96 h-96 object-contain opacity-10" 
-          />
-        </div>
-        
         <div className="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="fade-in">
             {/* Infinity Rides Logo */}
             <div className="mb-12">
-              <InfinityLogo className="w-24 h-24 mx-auto mb-8" />
+              <img 
+                src={infinityLogoPath} 
+                alt="Infinity Rides Logo" 
+                className="w-32 h-32 object-contain mx-auto mb-8" 
+              />
             </div>
             
             <Card className="glass-card max-w-md mx-auto">
