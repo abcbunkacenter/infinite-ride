@@ -20,14 +20,17 @@ export default function Landing() {
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-infinity-black via-infinity-black/80 to-transparent z-10"></div>
         <div 
-          className="absolute inset-0" 
+          className="absolute inset-0 flex items-center justify-center" 
           style={{
-            backgroundImage: 'url(https://images.unsplash.com/photo-1544636331-e26879cd4d9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080)',
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            filter: 'brightness(0.3)'
+            background: 'linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%)'
           }}
-        ></div>
+        >
+          <img 
+            src="/attached_assets/Infinity Rides Logo.jpg" 
+            alt="Infinity Rides" 
+            className="w-96 h-auto opacity-20 object-contain"
+          />
+        </div>
         
         <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="fade-in">
