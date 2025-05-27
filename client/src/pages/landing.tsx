@@ -26,9 +26,9 @@ export default function Landing() {
           }}
         >
           <img 
-            src="/attached_assets/Infinity Rides Logo.jpg" 
+            src="/infinity-rides-logo.jpg" 
             alt="Infinity Rides" 
-            className="w-96 h-auto opacity-20 object-contain"
+            className="max-w-2xl w-full h-auto opacity-25 object-contain filter brightness-110"
           />
         </div>
         
