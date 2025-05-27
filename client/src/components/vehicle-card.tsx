@@ -53,42 +53,29 @@ export function VehicleCard({
           </span>
         </div>
         
-        <div className="space-y-2 text-sm text-muted-foreground mb-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center">
-              <MapPin className="w-4 h-4 mr-1" />
-              <span>{vehicle.location}</span>
-            </div>
-            {vehicle.rating && Number(vehicle.rating) > 0 && (
-              <div className="flex items-center">
-                <Star className="w-4 h-4 mr-1 text-primary fill-current" />
-                <span className="text-white">{Number(vehicle.rating).toFixed(1)}</span>
-              </div>
-            )}
+        <div className="space-y-3 text-sm text-muted-foreground mb-4">
+          <div className="flex items-center">
+            <MapPin className="w-4 h-4 mr-2 text-primary" />
+            <span className="text-white">{vehicle.location}</span>
           </div>
           
-          <div className="flex items-center justify-between">
-            <span>Daily Rate</span>
-            <span className="text-white font-semibold">${Number(vehicle.dailyRate).toFixed(0)}</span>
-          </div>
-          
-          <div className="flex items-center justify-between">
-            <span>Total Trips</span>
-            <span className="text-white">{vehicle.totalTrips}</span>
+          <div className="text-muted-foreground">
+            <span className="font-medium text-primary">カラー:</span> {vehicle.color}
           </div>
         </div>
         
         {vehicle.features && vehicle.features.length > 0 && (
           <div className="mb-4">
+            <div className="text-xs text-primary mb-2 font-medium">主な装備</div>
             <div className="flex flex-wrap gap-1">
-              {vehicle.features.slice(0, 3).map((feature, index) => (
-                <Badge key={index} variant="secondary" className="text-xs">
+              {vehicle.features.slice(0, 4).map((feature, index) => (
+                <Badge key={index} variant="secondary" className="text-xs bg-primary/20 text-primary border-primary/30">
                   {feature}
                 </Badge>
               ))}
-              {vehicle.features.length > 3 && (
-                <Badge variant="secondary" className="text-xs">
-                  +{vehicle.features.length - 3} more
+              {vehicle.features.length > 4 && (
+                <Badge variant="secondary" className="text-xs bg-primary/20 text-primary border-primary/30">
+                  +{vehicle.features.length - 4}
                 </Badge>
               )}
             </div>
