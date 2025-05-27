@@ -73,7 +73,7 @@ export default function BrowseCars() {
       category: "luxury",
       color: "ストームブラック",
       location: "菊田駅香取神宮前",
-      images: ["https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&q=80"],
+      images: ["https://images.unsplash.com/photo-1606016159991-4b5d25ba8c8b?w=800&q=80"],
       features: ["V12ツインターボ", "ハンドクラフト", "ブレンボブレーキ", "プレミアムオーディオ"]
     }
   ];
