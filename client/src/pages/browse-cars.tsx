@@ -18,7 +18,7 @@ export default function BrowseCars() {
       category: "exotic",
       dailyRate: "180000",
       color: "ロッソコルサ",
-      location: "東京",
+      location: "菊田駅香取神宮前",
       images: ["https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=500"],
       features: ["V8ツインターボ", "カーボンファイバー", "Fトラック", "アダプティブサスペンション"]
     },
@@ -30,7 +30,7 @@ export default function BrowseCars() {
       category: "exotic",
       dailyRate: "160000",
       color: "アランチョボレアス",
-      location: "東京",
+      location: "菊田駅香取神宮前",
       images: ["https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=500"],
       features: ["V10自然吸気", "4WD", "LDVI", "パフォーマンストラクション"]
     },
@@ -42,7 +42,7 @@ export default function BrowseCars() {
       category: "luxury",
       dailyRate: "120000",
       color: "ミッドナイトエメラルド",
-      location: "東京",
+      location: "菊田駅香取神宮前",
       images: ["https://images.unsplash.com/photo-1563720223185-11003d516935?w=500"],
       features: ["W12ツインターボ", "マッサージシート", "ナイムレザー", "パノラマルーフ"]
     },
@@ -54,7 +54,7 @@ export default function BrowseCars() {
       category: "sports",
       dailyRate: "140000",
       color: "GTシルバーメタリック",
-      location: "東京",
+      location: "菊田駅香取神宮前",
       images: ["https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=500"],
       features: ["ツインターボフラット6", "PDK", "スポーツクロノ", "PASM"]
     },
@@ -66,7 +66,7 @@ export default function BrowseCars() {
       category: "exotic",
       dailyRate: "200000",
       color: "マンタレイ",
-      location: "東京",
+      location: "菊田駅香取神宮前",
       images: ["https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500"],
       features: ["V8ツインターボ", "カーボンファイバー", "アクティブサス", "バタフライドア"]
     },
@@ -78,7 +78,7 @@ export default function BrowseCars() {
       category: "luxury",
       dailyRate: "130000",
       color: "ストームブラック",
-      location: "東京",
+      location: "菊田駅香取神宮前",
       images: ["https://images.unsplash.com/photo-1606016159991-4b5d25ba8c8b?w=500"],
       features: ["V12ツインターボ", "ハンドクラフト", "ブレンボブレーキ", "プレミアムオーディオ"]
     }
