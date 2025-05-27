@@ -8,6 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { Key, CheckCircle, AlertCircle } from "lucide-react";
 import { InfinityLogo } from "@/lib/infinity-logo";
+import infinityLogoPath from "@assets/Infinity Rides Logo Crop.jpg";
 
 export default function Invitation() {
   const [code, setCode] = useState("");
@@ -93,7 +94,7 @@ export default function Invitation() {
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 flex items-center justify-center z-5">
           <img 
-            src="/attached_assets/Infinity Rides Logo Crop.jpg" 
+            src={infinityLogoPath} 
             alt="Infinity Rides Logo" 
             className="w-96 h-96 object-contain opacity-10" 
           />
