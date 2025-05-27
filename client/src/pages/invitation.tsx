@@ -7,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { Key, CheckCircle, AlertCircle } from "lucide-react";
+import { InfinityLogo } from "@/lib/infinity-logo";
 
 export default function Invitation() {
   const [code, setCode] = useState("");
@@ -102,11 +103,16 @@ export default function Invitation() {
         
         <div className="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="fade-in">
+            {/* Infinity Rides Logo */}
+            <div className="mb-8">
+              <InfinityLogo className="w-20 h-20 mx-auto mb-4" />
+            </div>
+            
             <h1 className="text-4xl md:text-6xl font-bold mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
-              Join the <span className="metallic-text">Circle</span>
+              <span className="metallic-text">サークル</span>に参加
             </h1>
             <p className="text-xl text-muted-foreground mb-12 max-w-2xl mx-auto">
-              Exclusive membership by invitation only. Enter your code to unlock access to the world's most extraordinary vehicles.
+              招待制の限定メンバーシップ。招待コードを入力して、世界最高峰の車両へのアクセスを解放してください。
             </p>
             
             <Card className="glass-card max-w-md mx-auto">
@@ -120,14 +126,14 @@ export default function Invitation() {
                     )}
                   </div>
                   <h2 className="text-xl font-bold metallic-text" style={{ fontFamily: 'Playfair Display, serif' }}>
-                    {isValidated ? "Invitation Validated" : "Enter Invitation Code"}
+                    {isValidated ? "招待コード確認済み" : "招待コードを入力"}
                   </h2>
                 </div>
                 
                 {!isValidated ? (
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <div>
-                      <Label htmlFor="code" className="text-left block">Invitation Code</Label>
+                      <Label htmlFor="code" className="text-left block">招待コード</Label>
                       <Input
                         id="code"
                         type="text"
@@ -140,7 +146,7 @@ export default function Invitation() {
                     </div>
                     
                     <div>
-                      <Label htmlFor="email" className="text-left block">Your Email</Label>
+                      <Label htmlFor="email" className="text-left block">メールアドレス</Label>
                       <Input
                         id="email"
                         type="email"
@@ -157,7 +163,7 @@ export default function Invitation() {
                       disabled={isLoading}
                       className="w-full bg-gradient-gold text-infinity-black hover:gold-glow"
                     >
-                      {isLoading ? "Validating..." : "Validate Invitation"}
+                      {isLoading ? "確認中..." : "招待コードを確認"}
                     </Button>
                   </form>
                 ) : (
@@ -165,25 +171,25 @@ export default function Invitation() {
                     <div className="p-4 bg-green-500/10 border border-green-500/30 rounded-lg">
                       <div className="flex items-center mb-2">
                         <CheckCircle className="h-5 w-5 text-green-400 mr-2" />
-                        <span className="font-semibold text-green-400">Invitation Valid</span>
+                        <span className="font-semibold text-green-400">招待コード有効</span>
                       </div>
                       <p className="text-sm text-green-300">
-                        Your invitation code has been verified. You can now proceed to create your account.
+                        招待コードが確認されました。アカウント作成に進むことができます。
                       </p>
                     </div>
                     
                     {invitationData && (
                       <div className="text-left space-y-2 text-sm">
                         <div className="flex justify-between">
-                          <span className="text-muted-foreground">Invitation Code:</span>
+                          <span className="text-muted-foreground">招待コード:</span>
                           <span className="font-mono">{invitationData.code}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-muted-foreground">Valid Until:</span>
+                          <span className="text-muted-foreground">有効期限:</span>
                           <span>
                             {invitationData.expiresAt 
-                              ? new Date(invitationData.expiresAt).toLocaleDateString()
-                              : 'No expiration'
+                              ? new Date(invitationData.expiresAt).toLocaleDateString('ja-JP')
+                              : '無期限'
                             }
                           </span>
                         </div>
@@ -194,7 +200,7 @@ export default function Invitation() {
                       onClick={handleProceedToSignUp}
                       className="w-full bg-gradient-gold text-infinity-black hover:gold-glow"
                     >
-                      Create Account
+                      アカウント作成
                     </Button>
                     
                     <Button 
@@ -210,13 +216,13 @@ export default function Invitation() {
                       }}
                       className="w-full border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground"
                     >
-                      Use Different Code
+                      別のコードを使用
                     </Button>
                   </div>
                 )}
                 
                 <p className="text-xs text-muted-foreground text-center mt-6">
-                  By joining, you agree to our Terms of Service and Privacy Policy
+                  参加することで、利用規約とプライバシーポリシーに同意したものとみなされます
                 </p>
               </CardContent>
             </Card>
@@ -225,15 +231,15 @@ export default function Invitation() {
             <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
               <div>
                 <div className="text-3xl font-bold text-primary mb-2">2,847</div>
-                <div className="text-sm text-muted-foreground">Exclusive Members</div>
+                <div className="text-sm text-muted-foreground">エクスクルーシブメンバー</div>
               </div>
               <div>
                 <div className="text-3xl font-bold text-primary mb-2">486</div>
-                <div className="text-sm text-muted-foreground">Luxury Vehicles</div>
+                <div className="text-sm text-muted-foreground">ラグジュアリー車両</div>
               </div>
               <div>
                 <div className="text-3xl font-bold text-primary mb-2">23</div>
-                <div className="text-sm text-muted-foreground">Global Cities</div>
+                <div className="text-sm text-muted-foreground">グローバル都市</div>
               </div>
             </div>
           </div>
@@ -244,11 +250,16 @@ export default function Invitation() {
       <section className="py-20 bg-gradient-dark">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
+            {/* Infinity Rides Logo */}
+            <div className="mb-8">
+              <InfinityLogo className="w-16 h-16 mx-auto mb-4 opacity-80" />
+            </div>
+            
             <h2 className="text-3xl md:text-4xl font-bold mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
-              Why <span className="metallic-text">Invitation Only?</span>
+              なぜ<span className="metallic-text">招待制</span>なのか？
             </h2>
             <p className="text-xl text-muted-foreground">
-              Exclusivity ensures quality, trust, and extraordinary experiences
+              限定性が品質、信頼、そして特別な体験を保証します
             </p>
           </div>
           
@@ -258,9 +269,9 @@ export default function Invitation() {
                 <div className="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
                   <CheckCircle className="h-6 w-6 text-primary" />
                 </div>
-                <h3 className="font-semibold mb-2">Verified Community</h3>
+                <h3 className="font-semibold mb-2">確認済みコミュニティ</h3>
                 <p className="text-sm text-muted-foreground">
-                  Every member is vouched for by existing community members, ensuring trustworthiness.
+                  すべてのメンバーは既存のコミュニティメンバーによって保証され、信頼性を確保しています。
                 </p>
               </CardContent>
             </Card>
@@ -268,11 +279,11 @@ export default function Invitation() {
             <Card className="glass-card text-center">
               <CardContent className="p-6">
                 <div className="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Key className="h-6 w-6 text-primary" />
+                  <InfinityLogo className="w-6 h-6 text-primary" />
                 </div>
-                <h3 className="font-semibold mb-2">Premium Experience</h3>
+                <h3 className="font-semibold mb-2">プレミアム体験</h3>
                 <p className="text-sm text-muted-foreground">
-                  Limited membership maintains the exclusivity and premium nature of our service.
+                  限定メンバーシップがサービスの独占性とプレミアムな性質を維持します。
                 </p>
               </CardContent>
             </Card>
@@ -282,9 +293,9 @@ export default function Invitation() {
                 <div className="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
                   <AlertCircle className="h-6 w-6 text-primary" />
                 </div>
-                <h3 className="font-semibold mb-2">Responsible Sharing</h3>
+                <h3 className="font-semibold mb-2">責任あるシェアリング</h3>
                 <p className="text-sm text-muted-foreground">
-                  Invitation tracking creates accountability and responsible vehicle sharing practices.
+                  招待の追跡により、責任ある車両シェアリングの慣行が生まれます。
                 </p>
               </CardContent>
             </Card>
@@ -292,10 +303,10 @@ export default function Invitation() {
           
           <div className="text-center mt-12">
             <p className="text-muted-foreground mb-4">
-              Don't have an invitation code yet?
+              まだ招待コードをお持ちではありませんか？
             </p>
             <p className="text-sm text-muted-foreground">
-              Connect with existing Infinity Rides members or reach out to learn about membership opportunities.
+              既存のInfinity Ridesメンバーと繋がるか、メンバーシップの機会について詳しく知るためにお問い合わせください。
             </p>
           </div>
         </div>
