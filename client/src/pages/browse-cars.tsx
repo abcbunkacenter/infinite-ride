@@ -1,9 +1,11 @@
 import { VehicleCard } from "@/components/vehicle-card";
+import { VehicleDetailsModal } from "@/components/vehicle-details-modal";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Car, Crown, Zap, Star } from "lucide-react";
 import { useState } from "react";
+import type { Vehicle } from "@shared/schema";
 
 // Import vehicle images
 import ferrariImage from "@assets/Leonardo_Phoenix_10_A_candid_natural_light_photograph_of_a_202_1.jpg";
@@ -85,6 +87,24 @@ export default function BrowseCars() {
       features: ["V12ツインターボ", "ハンドクラフト", "ブレンボブレーキ", "プレミアムオーディオ"]
     }
   ];
+
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const [selectedVehicle, setSelectedVehicle] = useState<Vehicle | null>(null);
+  const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
+
+  const handleViewDetails = (vehicle: Vehicle) => {
+    setSelectedVehicle(vehicle);
+    setIsDetailsModalOpen(true);
+  };
+
+  const handleBookVehicle = (vehicle: Vehicle) => {
+    console.log("Book vehicle:", vehicle);
+  };
+
+  const handleCloseModal = () => {
+    setIsDetailsModalOpen(false);
+    setSelectedVehicle(null);
+  };
 
   const categoryIcons = {
     luxury: <Crown className="h-4 w-4" />,
@@ -270,6 +290,14 @@ export default function BrowseCars() {
           </Card>
         </div>
       )}
+
+      {/* Vehicle Details Modal */}
+      <VehicleDetailsModal
+        vehicle={selectedVehicle}
+        isOpen={isDetailsModalOpen}
+        onClose={handleCloseModal}
+        onBook={handleBookVehicle}
+      />
     </div>
   );
 }
