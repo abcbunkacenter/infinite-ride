@@ -90,13 +90,13 @@ export function VehicleCard({
                 variant="outline"
                 className="flex-1 border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground"
               >
-                Edit
+                編集
               </Button>
               <Button 
                 onClick={() => onViewDetails?.(vehicle)}
                 className="flex-1 bg-infinity-charcoal hover:bg-primary hover:text-primary-foreground"
               >
-                View Details
+                詳細を見る
               </Button>
             </>
           ) : (
@@ -106,27 +106,19 @@ export function VehicleCard({
                 variant="outline"
                 className="flex-1 border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground"
               >
-                View Details
+                詳細を見る
               </Button>
               {vehicle.isAvailable && (
                 <Button 
                   onClick={() => onBook?.(vehicle)}
                   className="flex-1 bg-gradient-gold text-infinity-black hover:gold-glow"
                 >
-                  Book Now
+                  予約する
                 </Button>
               )}
             </>
           )}
         </div>
-        
-        {!vehicle.isAvailable && (
-          <div className="mt-2 text-center">
-            <Badge variant="destructive" className="w-full justify-center">
-              Currently Unavailable
-            </Badge>
-          </div>
-        )}
       </CardContent>
     </Card>
   );
