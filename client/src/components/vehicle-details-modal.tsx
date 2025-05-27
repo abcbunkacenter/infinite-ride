@@ -3,7 +3,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Car, Calendar, MapPin, Gauge, Star, Clock, Trophy, Heart } from "lucide-react";
+import { Car, Calendar, MapPin, Gauge, Star, Clock, Trophy, Heart, Lock, Key } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
 import type { Vehicle } from "@shared/schema";
 
 interface VehicleDetailsModalProps {
@@ -15,6 +16,8 @@ interface VehicleDetailsModalProps {
 
 export function VehicleDetailsModal({ vehicle, isOpen, onClose, onBook }: VehicleDetailsModalProps) {
   if (!vehicle) return null;
+
+  const { isAuthenticated } = useAuth();
 
   const getVehicleDetails = (vehicleId: number) => {
     const details = {
@@ -260,13 +263,23 @@ export function VehicleDetailsModal({ vehicle, isOpen, onClose, onBook }: Vehicl
           >
             閉じる
           </Button>
-          {vehicle.isAvailable && onBook && (
+          {!isAuthenticated ? (
             <Button 
-              onClick={() => onBook(vehicle)}
-              className="flex-1 bg-gradient-gold text-infinity-black hover:gold-glow"
+              onClick={() => window.location.href = '/invitation'}
+              className="flex-1 bg-gradient-to-r from-primary/80 to-purple-600/80 text-white hover:from-primary hover:to-purple-600 flex items-center justify-center space-x-2"
             >
-              この車両を予約する
+              <Lock className="w-4 h-4" />
+              <span>招待コードで運転を始める</span>
             </Button>
+          ) : (
+            vehicle.isAvailable && onBook && (
+              <Button 
+                onClick={() => onBook(vehicle)}
+                className="flex-1 bg-gradient-gold text-infinity-black hover:gold-glow"
+              >
+                この車両を予約する
+              </Button>
+            )
           )}
         </div>
       </DialogContent>

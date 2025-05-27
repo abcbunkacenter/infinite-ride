@@ -4,8 +4,10 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Car, Crown, Zap, Star } from "lucide-react";
+import { Car, Crown, Zap, Star, Lock, Key } from "lucide-react";
 import { useState } from "react";
+import { Link } from "wouter";
+import { useAuth } from "@/hooks/useAuth";
 import type { Vehicle } from "@shared/schema";
 
 // Import vehicle images
@@ -89,6 +91,7 @@ export default function BrowseCars() {
     }
   ];
 
+  const { isAuthenticated } = useAuth();
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [selectedVehicle, setSelectedVehicle] = useState<Vehicle | null>(null);
   const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
@@ -99,6 +102,11 @@ export default function BrowseCars() {
   };
 
   const handleBookVehicle = (vehicle: Vehicle) => {
+    if (!isAuthenticated) {
+      // Redirect to invitation page for non-members
+      window.location.href = '/invitation';
+      return;
+    }
     console.log("Book vehicle:", vehicle);
   };
 
@@ -126,6 +134,29 @@ export default function BrowseCars() {
 
   return (
     <div className="min-h-screen bg-infinity-black pt-20">
+      {/* Exclusive Membership Banner for Non-Members */}
+      {!isAuthenticated && (
+        <div className="relative bg-gradient-to-r from-primary/20 to-purple-600/20 border-b border-primary/30">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-4">
+                <Lock className="w-8 h-8 text-primary" />
+                <div>
+                  <h3 className="text-xl font-bold text-white">排他的メンバーシップクラブ</h3>
+                  <p className="text-gray-300">これらの車両を運転するには招待コードが必要です</p>
+                </div>
+              </div>
+              <Link href="/invitation">
+                <Button className="bg-gradient-gold text-infinity-black hover:gold-glow flex items-center space-x-2">
+                  <Key className="w-4 h-4" />
+                  <span>招待コードで参加</span>
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Hero Section */}
       <div className="relative overflow-hidden bg-gradient-to-r from-infinity-black to-infinity-black/80 py-16">
         <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent"></div>

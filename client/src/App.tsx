@@ -17,11 +17,13 @@ function Router() {
 
   return (
     <Switch>
+      {/* Public routes - accessible to everyone */}
+      <Route path="/browse-cars" component={BrowseCars} />
+      <Route path="/invitation" component={Invitation} />
+      
       {isLoading || !isAuthenticated ? (
         <>
           <Route path="/" component={Landing} />
-          <Route path="/invitation" component={Invitation} />
-          <Route path="/browse-cars" component={BrowseCars} />
         </>
       ) : (
         <>
