@@ -61,6 +61,7 @@ export const invitations = pgTable("invitations", {
 export const vehicles = pgTable("vehicles", {
   id: serial("id").primaryKey(),
   ownerId: varchar("owner_id").notNull().references(() => users.id),
+  vin: varchar("vin", { length: 17 }).notNull().unique(),
   make: varchar("make", { length: 50 }).notNull(),
   model: varchar("model", { length: 50 }).notNull(),
   year: integer("year").notNull(),
@@ -216,6 +217,11 @@ export const insertVehicleSchema = createInsertSchema(vehicles).omit({
   updatedAt: true,
   rating: true,
   totalTrips: true,
+}).extend({
+  vin: z.string().length(17, "VIN must be exactly 17 characters"),
+  features: z.string().transform(s => s.split(",").map(f => f.trim()).filter(Boolean)),
+  images: z.string().transform(s => s.split(",").map(f => f.trim()).filter(Boolean)),
+  dailyRate: z.string().min(1, "Daily rate is required"),
 });
 
 export const insertBookingSchema = createInsertSchema(bookings).omit({

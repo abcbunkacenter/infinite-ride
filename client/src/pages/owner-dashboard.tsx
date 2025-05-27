@@ -45,6 +45,7 @@ export default function OwnerDashboard() {
   const form = useForm<z.infer<typeof vehicleFormSchema>>({
     resolver: zodResolver(vehicleFormSchema),
     defaultValues: {
+      vin: "",
       make: "",
       model: "",
       year: new Date().getFullYear(),
@@ -168,13 +169,32 @@ export default function OwnerDashboard() {
                 
                 <Form {...form}>
                   <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                    <FormField
+                      control={form.control}
+                      name="vin"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>VIN番号</FormLabel>
+                          <FormControl>
+                            <Input 
+                              {...field} 
+                              placeholder="17桁のVIN番号を入力"
+                              maxLength={17}
+                              className="bg-infinity-charcoal border-primary/30 font-mono" 
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    
                     <div className="grid grid-cols-2 gap-4">
                       <FormField
                         control={form.control}
                         name="make"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Make</FormLabel>
+                            <FormLabel>メーカー</FormLabel>
                             <FormControl>
                               <Input {...field} className="bg-infinity-charcoal border-primary/30" />
                             </FormControl>
@@ -188,7 +208,7 @@ export default function OwnerDashboard() {
                         name="model"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Model</FormLabel>
+                            <FormLabel>モデル</FormLabel>
                             <FormControl>
                               <Input {...field} className="bg-infinity-charcoal border-primary/30" />
                             </FormControl>
