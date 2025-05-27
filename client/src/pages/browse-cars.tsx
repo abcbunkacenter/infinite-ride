@@ -2,6 +2,7 @@ import { VehicleCard } from "@/components/vehicle-card";
 import { VehicleDetailsModal } from "@/components/vehicle-details-modal";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Car, Crown, Zap, Star } from "lucide-react";
 import { useState } from "react";
