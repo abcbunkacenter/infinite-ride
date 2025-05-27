@@ -7,6 +7,10 @@ import { LoginModal } from "@/components/login-modal";
 import { InvitationModal } from "@/components/invitation-modal";
 import { ChevronDown, Crown, Star, Car, Key, Instagram, Twitter, Linkedin } from "lucide-react";
 import { InfinityLogo } from "@/lib/infinity-logo";
+import bentleyImage from "@assets/Leonardo_Phoenix_10_A_candid_photography_capture_of_a_2023_Ben_0.jpg";
+import mclarenImage from "@assets/Leonardo_Phoenix_10_A_candid_photography_image_of_a_2023_McLar_1.jpg";
+import porscheImage from "@assets/Leonardo_Phoenix_10_A_candid_photography_of_a_2023_Porsche_911_1.jpg";
+import lamborghiniImage from "@assets/Leonardo_Phoenix_10_A_candid_photography_shot_of_a_2023_Lambor_0.jpg";
 
 export default function Landing() {
   const [showLoginModal, setShowLoginModal] = useState(false);
@@ -213,7 +217,7 @@ export default function Landing() {
                 location: "菊田駅香取神宮前",
                 category: "ラグジュアリー",
                 rating: 4.9,
-                image: "/attached_assets/Leonardo_Phoenix_10_A_candid_photography_capture_of_a_2023_Ben_0.jpg"
+                image: bentleyImage
               },
               {
                 name: "マクラーレン 720S",
@@ -221,7 +225,7 @@ export default function Landing() {
                 location: "菊田駅香取神宮前",
                 category: "エキゾチック",
                 rating: 5.0,
-                image: "/attached_assets/Leonardo_Phoenix_10_A_candid_photography_image_of_a_2023_McLar_1.jpg"
+                image: mclarenImage
               },
               {
                 name: "ポルシェ 911 ターボS",
@@ -229,7 +233,7 @@ export default function Landing() {
                 location: "菊田駅香取神宮前", 
                 category: "スポーツ",
                 rating: 4.8,
-                image: "/attached_assets/Leonardo_Phoenix_10_A_candid_photography_of_a_2023_Porsche_911_1.jpg"
+                image: porscheImage
               },
               {
                 name: "ランボルギーニ ウラカン",
@@ -237,7 +241,7 @@ export default function Landing() {
                 location: "菊田駅香取神宮前",
                 category: "エキゾチック", 
                 rating: 4.9,
-                image: "/attached_assets/Leonardo_Phoenix_10_A_candid_photography_shot_of_a_2023_Lambor_0.jpg"
+                image: lamborghiniImage
               }
             ].map((vehicle, index) => (
               <Card key={index} className="glass-card rounded-2xl overflow-hidden hover-lift">
