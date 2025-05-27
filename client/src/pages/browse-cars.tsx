@@ -62,7 +62,7 @@ export default function BrowseCars() {
       category: "exotic",
       color: "マンタレイ",
       location: "菊田駅香取神宮前",
-      images: ["https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&q=80"],
+      images: ["https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80"],
       features: ["V8ツインターボ", "カーボンファイバー", "アクティブサス", "バタフライドア"]
     },
     {
