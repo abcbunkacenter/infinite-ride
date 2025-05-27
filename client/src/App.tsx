@@ -9,6 +9,7 @@ import Home from "@/pages/home";
 import OwnerDashboard from "@/pages/owner-dashboard";
 import MemberPortal from "@/pages/member-portal";
 import Invitation from "@/pages/invitation";
+import BrowseCars from "@/pages/browse-cars";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -20,6 +21,7 @@ function Router() {
         <>
           <Route path="/" component={Landing} />
           <Route path="/invitation" component={Invitation} />
+          <Route path="/browse-cars" component={BrowseCars} />
         </>
       ) : (
         <>

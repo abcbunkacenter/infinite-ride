@@ -27,6 +27,9 @@ export function Navigation() {
                 <Link href="/" className="text-muted-foreground hover:text-primary transition-colors">
                   仕組み
                 </Link>
+                <Link href="/browse-cars" className="text-muted-foreground hover:text-primary transition-colors">
+                  車両一覧を見る
+                </Link>
                 <Link href="/invitation" className="text-muted-foreground hover:text-primary transition-colors">
                   クラブ参加
                 </Link>
@@ -76,16 +79,19 @@ export function Navigation() {
               {!isAuthenticated ? (
                 <>
                   <Link href="/" className="text-muted-foreground hover:text-primary transition-colors">
-                    How It Works
+                    仕組み
+                  </Link>
+                  <Link href="/browse-cars" className="text-muted-foreground hover:text-primary transition-colors">
+                    車両一覧を見る
                   </Link>
                   <Link href="/invitation" className="text-muted-foreground hover:text-primary transition-colors">
-                    Join Club
+                    クラブ参加
                   </Link>
                   <Button 
                     onClick={() => window.location.href = '/api/login'}
                     className="bg-gradient-gold text-infinity-black"
                   >
-                    Sign In
+                    サインイン
                   </Button>
                 </>
               ) : (
