@@ -1,29 +1,88 @@
-import { useQuery } from "@tanstack/react-query";
 import { VehicleCard } from "@/components/vehicle-card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Car, Crown, Zap, Star, Filter, Search } from "lucide-react";
+import { Car, Crown, Zap, Star } from "lucide-react";
 import { useState } from "react";
-import type { Vehicle } from "@shared/schema";
 
 export default function BrowseCars() {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [categoryFilter, setCategoryFilter] = useState("all");
   const [showInvitationModal, setShowInvitationModal] = useState(false);
 
-  const { data: vehicles = [], isLoading } = useQuery({
-    queryKey: ["/api/vehicles/available"],
-  });
-
-  const filteredVehicles = vehicles.filter((vehicle: Vehicle) => {
-    const matchesSearch = vehicle.make.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         vehicle.model.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesCategory = categoryFilter === "all" || vehicle.category === categoryFilter;
-    return matchesSearch && matchesCategory;
-  });
+  // Mock luxury vehicles for display
+  const vehicles = [
+    {
+      id: 1,
+      make: "Ferrari",
+      model: "488 GTB",
+      year: 2023,
+      category: "exotic",
+      dailyRate: "180000",
+      color: "ロッソコルサ",
+      location: "東京",
+      images: ["https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=500"],
+      features: ["V8ツインターボ", "カーボンファイバー", "Fトラック", "アダプティブサスペンション"]
+    },
+    {
+      id: 2,
+      make: "Lamborghini",
+      model: "Huracán EVO",
+      year: 2023,
+      category: "exotic",
+      dailyRate: "160000",
+      color: "アランチョボレアス",
+      location: "東京",
+      images: ["https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=500"],
+      features: ["V10自然吸気", "4WD", "LDVI", "パフォーマンストラクション"]
+    },
+    {
+      id: 3,
+      make: "Bentley",
+      model: "Continental GT",
+      year: 2023,
+      category: "luxury",
+      dailyRate: "120000",
+      color: "ミッドナイトエメラルド",
+      location: "東京",
+      images: ["https://images.unsplash.com/photo-1563720223185-11003d516935?w=500"],
+      features: ["W12ツインターボ", "マッサージシート", "ナイムレザー", "パノラマルーフ"]
+    },
+    {
+      id: 4,
+      make: "Porsche",
+      model: "911 Turbo S",
+      year: 2023,
+      category: "sports",
+      dailyRate: "140000",
+      color: "GTシルバーメタリック",
+      location: "東京",
+      images: ["https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=500"],
+      features: ["ツインターボフラット6", "PDK", "スポーツクロノ", "PASM"]
+    },
+    {
+      id: 5,
+      make: "McLaren",
+      model: "720S",
+      year: 2023,
+      category: "exotic",
+      dailyRate: "200000",
+      color: "マンタレイ",
+      location: "東京",
+      images: ["https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500"],
+      features: ["V8ツインターボ", "カーボンファイバー", "アクティブサス", "バタフライドア"]
+    },
+    {
+      id: 6,
+      make: "Aston Martin",
+      model: "DB11",
+      year: 2023,
+      category: "luxury",
+      dailyRate: "130000",
+      color: "ストームブラック",
+      location: "東京",
+      images: ["https://images.unsplash.com/photo-1606016159991-4b5d25ba8c8b?w=500"],
+      features: ["V12ツインターボ", "ハンドクラフト", "ブレンボブレーキ", "プレミアムオーディオ"]
+    }
+  ];
 
   const categoryIcons = {
     luxury: <Crown className="h-4 w-4" />,
@@ -41,17 +100,6 @@ export default function BrowseCars() {
     };
     return labels[category as keyof typeof labels] || category;
   };
-
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-infinity-black pt-20 flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
-          <p className="text-muted-foreground">車両情報を読み込み中...</p>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-infinity-black pt-20">
@@ -90,34 +138,8 @@ export default function BrowseCars() {
         </div>
       </div>
 
-      {/* Filters */}
+      {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex flex-col md:flex-row gap-4 mb-8">
-          <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
-            <Input
-              placeholder="車種・メーカーで検索..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10 bg-infinity-black/50 border-primary/30"
-            />
-          </div>
-          <div className="flex items-center gap-2">
-            <Filter className="h-4 w-4 text-muted-foreground" />
-            <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-              <SelectTrigger className="w-40 bg-infinity-black/50 border-primary/30">
-                <SelectValue placeholder="カテゴリー" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">すべて</SelectItem>
-                <SelectItem value="luxury">ラグジュアリー</SelectItem>
-                <SelectItem value="sports">スポーツ</SelectItem>
-                <SelectItem value="exotic">エキゾチック</SelectItem>
-                <SelectItem value="premium">プレミアム</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
 
         {/* Vehicle Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
@@ -154,14 +176,13 @@ export default function BrowseCars() {
         {/* Category Badges */}
         <div className="flex flex-wrap gap-2 mb-8">
           {Object.entries(categoryIcons).map(([category, icon]) => {
-            const count = vehicles.filter((v: Vehicle) => v.category === category).length;
+            const count = vehicles.filter((v: any) => v.category === category).length;
             if (count === 0) return null;
             return (
               <Badge 
                 key={category}
-                variant={categoryFilter === category ? "default" : "outline"}
-                className="flex items-center gap-1 cursor-pointer"
-                onClick={() => setCategoryFilter(categoryFilter === category ? "all" : category)}
+                variant="outline"
+                className="flex items-center gap-1"
               >
                 {icon}
                 {getCategoryLabel(category)} ({count})
@@ -171,39 +192,22 @@ export default function BrowseCars() {
         </div>
 
         {/* Vehicle Grid */}
-        {filteredVehicles.length === 0 ? (
-          <div className="text-center py-16">
-            <Car className="h-16 w-16 text-muted-foreground mx-auto mb-4" />
-            <h3 className="text-xl font-semibold mb-2">該当する車両が見つかりません</h3>
-            <p className="text-muted-foreground mb-4">検索条件を変更してお試しください</p>
-            <Button 
-              onClick={() => {
-                setSearchTerm("");
-                setCategoryFilter("all");
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {vehicles.map((vehicle: any) => (
+            <VehicleCard
+              key={vehicle.id}
+              vehicle={vehicle}
+              onViewDetails={() => {
+                // Show invitation modal instead of booking
+                setShowInvitationModal(true);
               }}
-              variant="outline"
-            >
-              フィルターをリセット
-            </Button>
-          </div>
-        ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredVehicles.map((vehicle: Vehicle) => (
-              <VehicleCard
-                key={vehicle.id}
-                vehicle={vehicle}
-                onViewDetails={() => {
-                  // Show invitation modal instead of booking
-                  setShowInvitationModal(true);
-                }}
-                onBook={() => {
-                  // Show invitation modal instead of booking
-                  setShowInvitationModal(true);
-                }}
-              />
-            ))}
-          </div>
-        )}
+              onBook={() => {
+                // Show invitation modal instead of booking
+                setShowInvitationModal(true);
+              }}
+            />
+          ))}
+        </div>
 
         {/* Call to Action */}
         <div className="text-center py-16">
