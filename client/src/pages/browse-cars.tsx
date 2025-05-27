@@ -257,14 +257,8 @@ export default function BrowseCars() {
             <VehicleCard
               key={vehicle.id}
               vehicle={vehicle}
-              onViewDetails={() => {
-                // Show invitation modal instead of booking
-                setShowInvitationModal(true);
-              }}
-              onBook={() => {
-                // Show invitation modal instead of booking
-                setShowInvitationModal(true);
-              }}
+              onViewDetails={handleViewDetails}
+              onBook={handleBookVehicle}
             />
           ))}
         </div>
