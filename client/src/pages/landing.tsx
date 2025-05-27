@@ -204,32 +204,40 @@ export default function Landing() {
             </p>
           </div>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Sample vehicles for display */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {/* Featured luxury vehicles */}
             {[
               {
-                name: "ランボルギーニ ウラカン",
+                name: "ベントレー コンチネンタル GT",
                 year: "2023",
-                location: "東京, 日本",
-                category: "プレミアム",
+                location: "菊田駅香取神宮前",
+                category: "ラグジュアリー",
                 rating: 4.9,
-                image: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400"
+                image: "/attached_assets/Leonardo_Phoenix_10_A_candid_photography_capture_of_a_2023_Ben_0.jpg"
               },
               {
-                name: "フェラーリ 488 GTB",
-                year: "2022", 
-                location: "大阪, 日本",
-                category: "エクスクルーシブ",
+                name: "マクラーレン 720S",
+                year: "2023", 
+                location: "菊田駅香取神宮前",
+                category: "エキゾチック",
                 rating: 5.0,
-                image: "https://images.unsplash.com/photo-1583121274602-3e2820c69888?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400"
+                image: "/attached_assets/Leonardo_Phoenix_10_A_candid_photography_image_of_a_2023_McLar_1.jpg"
               },
               {
                 name: "ポルシェ 911 ターボS",
                 year: "2023",
-                location: "横浜, 日本", 
-                category: "プレミアム",
+                location: "菊田駅香取神宮前", 
+                category: "スポーツ",
                 rating: 4.8,
-                image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400"
+                image: "/attached_assets/Leonardo_Phoenix_10_A_candid_photography_of_a_2023_Porsche_911_1.jpg"
+              },
+              {
+                name: "ランボルギーニ ウラカン",
+                year: "2023",
+                location: "菊田駅香取神宮前",
+                category: "エキゾチック", 
+                rating: 4.9,
+                image: "/attached_assets/Leonardo_Phoenix_10_A_candid_photography_shot_of_a_2023_Lambor_0.jpg"
               }
             ].map((vehicle, index) => (
               <Card key={index} className="glass-card rounded-2xl overflow-hidden hover-lift">
