@@ -91,13 +91,14 @@ export default function Invitation() {
       
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-infinity-black via-infinity-black/80 to-transparent z-10"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-infinity-black via-infinity-black/90 to-infinity-black/80 z-10"></div>
         <div 
-          className="absolute inset-0 opacity-10" 
+          className="absolute inset-0 opacity-20" 
           style={{
-            backgroundImage: 'url(https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080)',
-            backgroundSize: 'cover',
-            backgroundPosition: 'center'
+            backgroundImage: 'url(@assets/Infinity Rides Logo.jpg)',
+            backgroundSize: 'contain',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat'
           }}
         ></div>
         
@@ -109,7 +110,7 @@ export default function Invitation() {
             </div>
             
             <h1 className="text-4xl md:text-6xl font-bold mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
-              <span className="metallic-text">サークル</span>に参加
+              <span className="metallic-text">クラブ参加</span>
             </h1>
             <p className="text-xl text-muted-foreground mb-12 max-w-2xl mx-auto">
               招待制の限定メンバーシップ。招待コードを入力して、世界最高峰の車両へのアクセスを解放してください。
