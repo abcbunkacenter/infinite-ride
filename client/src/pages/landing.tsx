@@ -340,7 +340,7 @@ export default function Landing() {
                 </span>
               </div>
               <p className="text-muted-foreground mb-6 max-w-md">
-                The world's most exclusive luxury car sharing community. Experience automotive excellence, share extraordinary vehicles.
+                世界で最も排他的な高級車シェアリングコミュニティ。自動車の卓越性を体験し、非凡な車両を共有しましょう。
               </p>
               <div className="flex space-x-4">
                 <Button size="icon" variant="outline" className="rounded-full border-primary/30">
@@ -356,34 +356,65 @@ export default function Landing() {
             </div>
             
             <div>
-              <h4 className="font-semibold mb-4">For Owners</h4>
+              <h4 className="font-semibold mb-4">オーナー向け</h4>
               <ul className="space-y-3 text-muted-foreground">
-                <li><Button variant="link" className="p-0 h-auto text-muted-foreground hover:text-primary">List Your Vehicle</Button></li>
-                <li><Button variant="link" className="p-0 h-auto text-muted-foreground hover:text-primary">Owner Dashboard</Button></li>
-                <li><Button variant="link" className="p-0 h-auto text-muted-foreground hover:text-primary">Earnings Calculator</Button></li>
-                <li><Button variant="link" className="p-0 h-auto text-muted-foreground hover:text-primary">Insurance & Protection</Button></li>
+                <li><Button variant="link" className="p-0 h-auto text-muted-foreground hover:text-primary">車両登録</Button></li>
+                <li><Button variant="link" className="p-0 h-auto text-muted-foreground hover:text-primary">オーナーダッシュボード</Button></li>
+                <li><Button variant="link" className="p-0 h-auto text-muted-foreground hover:text-primary">収益計算機</Button></li>
+                <li><Button variant="link" className="p-0 h-auto text-muted-foreground hover:text-primary">保険・保護</Button></li>
               </ul>
             </div>
             
             <div>
-              <h4 className="font-semibold mb-4">For Members</h4>
+              <h4 className="font-semibold mb-4">メンバー向け</h4>
               <ul className="space-y-3 text-muted-foreground">
-                <li><Button variant="link" className="p-0 h-auto text-muted-foreground hover:text-primary">Browse Fleet</Button></li>
-                <li><Button variant="link" className="p-0 h-auto text-muted-foreground hover:text-primary">Membership Benefits</Button></li>
-                <li><Button variant="link" className="p-0 h-auto text-muted-foreground hover:text-primary">Concierge Service</Button></li>
-                <li><Button variant="link" className="p-0 h-auto text-muted-foreground hover:text-primary">Trip Planning</Button></li>
+                <li><Button variant="link" className="p-0 h-auto text-muted-foreground hover:text-primary">フリート閲覧</Button></li>
+                <li><Button variant="link" className="p-0 h-auto text-muted-foreground hover:text-primary">メンバー特典</Button></li>
+                <li><Button variant="link" className="p-0 h-auto text-muted-foreground hover:text-primary">コンシェルジュサービス</Button></li>
+                <li><Button variant="link" className="p-0 h-auto text-muted-foreground hover:text-primary">旅行計画</Button></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="font-semibold mb-4">お問い合わせ</h4>
+              <ul className="space-y-3 text-muted-foreground">
+                <li className="flex items-center space-x-2">
+                  <span className="text-primary">📧</span>
+                  <span>info@infinityrides.jp</span>
+                </li>
+                <li className="flex items-center space-x-2">
+                  <span className="text-primary">📞</span>
+                  <span>03-6789-0123</span>
+                </li>
+                <li className="flex items-center space-x-2">
+                  <span className="text-primary">📍</span>
+                  <span>東京都港区六本木1-2-3<br />インフィニティタワー 20F</span>
+                </li>
+                <li className="flex items-center space-x-2">
+                  <span className="text-primary">🕒</span>
+                  <span>営業時間: 平日 9:00-18:00</span>
+                </li>
               </ul>
             </div>
           </div>
           
           <div className="border-t border-primary/20 mt-12 pt-8 flex flex-col md:flex-row items-center justify-between">
             <p className="text-muted-foreground text-sm">
-              © 2024 Infinity Rides. All rights reserved.
+              © 2024 インフィニティライズ株式会社。全著作権所有。
             </p>
-            <div className="flex space-x-6 text-sm text-muted-foreground mt-4 md:mt-0">
-              <Button variant="link" className="p-0 h-auto text-muted-foreground hover:text-primary">Privacy Policy</Button>
-              <Button variant="link" className="p-0 h-auto text-muted-foreground hover:text-primary">Terms of Service</Button>
-              <Button variant="link" className="p-0 h-auto text-muted-foreground hover:text-primary">Contact</Button>
+            <div className="flex flex-wrap gap-6 text-sm text-muted-foreground mt-4 md:mt-0">
+              <Button variant="link" className="p-0 h-auto text-muted-foreground hover:text-primary">
+                プライバシーポリシー
+              </Button>
+              <Button variant="link" className="p-0 h-auto text-muted-foreground hover:text-primary">
+                利用規約
+              </Button>
+              <Button variant="link" className="p-0 h-auto text-muted-foreground hover:text-primary">
+                特定商取引法に基づく表記
+              </Button>
+              <Button variant="link" className="p-0 h-auto text-muted-foreground hover:text-primary">
+                お問い合わせ
+              </Button>
             </div>
           </div>
         </div>
