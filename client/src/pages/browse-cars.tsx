@@ -28,66 +28,72 @@ export default function BrowseCars() {
       make: "Ferrari",
       model: "488 GTB",
       year: 2023,
-      category: "exotic",
+      category: "exotic" as const,
       color: "ロッソコルサ",
       location: "菊田駅香取神宮前",
       images: [ferrariImage],
-      features: ["V8ツインターボ", "カーボンファイバー", "Fトラック", "アダプティブサスペンション"]
+      features: ["V8ツインターボ", "カーボンファイバー", "Fトラック", "アダプティブサスペンション"],
+      isAvailable: true
     },
     {
       id: 2,
       make: "Lamborghini",
       model: "Huracán EVO",
       year: 2023,
-      category: "exotic",
+      category: "exotic" as const,
       color: "アランチョボレアス",
       location: "菊田駅香取神宮前",
       images: [lamborghiniImage],
-      features: ["V10自然吸気", "4WD", "LDVI", "パフォーマンストラクション"]
+      features: ["V10自然吸気", "4WD", "LDVI", "パフォーマンストラクション"],
+      isAvailable: true
     },
     {
       id: 3,
       make: "Bentley",
       model: "Continental GT",
       year: 2023,
-      category: "luxury",
+      category: "luxury" as const,
       color: "ミッドナイトエメラルド",
       location: "菊田駅香取神宮前",
       images: [bentleyImage],
-      features: ["W12ツインターボ", "マッサージシート", "ナイムレザー", "パノラマルーフ"]
+      features: ["W12ツインターボ", "マッサージシート", "ナイムレザー", "パノラマルーフ"],
+      isAvailable: true
     },
     {
       id: 4,
       make: "Porsche",
       model: "911 Turbo S",
       year: 2023,
-      category: "sports",
+      category: "sports" as const,
       color: "GTシルバーメタリック",
       location: "菊田駅香取神宮前",
       images: [porscheImage],
-      features: ["ツインターボフラット6", "PDK", "スポーツクロノ", "PASM"]
+      features: ["ツインターボフラット6", "PDK", "スポーツクロノ", "PASM"],
+      isAvailable: true
     },
     {
       id: 5,
       make: "McLaren",
       model: "720S",
       year: 2023,
-      category: "exotic",
+      category: "exotic" as const,
       color: "マンタレイ",
       location: "菊田駅香取神宮前",
       images: [mclarenImage],
-      features: ["V8ツインターボ", "カーボンファイバー", "アクティブサス", "バタフライドア"]
+      features: ["V8ツインターボ", "カーボンファイバー", "アクティブサス", "バタフライドア"],
+      isAvailable: true
     },
     {
       id: 6,
       make: "Aston Martin",
       model: "DB11",
       year: 2023,
-      category: "luxury",
+      category: "luxury" as const,
       color: "ストームブラック",
       location: "菊田駅香取神宮前",
       images: [astonMartinImage],
-      features: ["V12ツインターボ", "ハンドクラフト", "ブレンボブレーキ", "プレミアムオーディオ"]
+      features: ["V12ツインターボ", "ハンドクラフト", "ブレンボブレーキ", "プレミアムオーディオ"],
+      isAvailable: true
     }
   ];
 
