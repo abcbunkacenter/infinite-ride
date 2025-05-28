@@ -24,7 +24,7 @@ export function Navigation() {
           <div className="hidden md:flex items-center space-x-8">
             {!isAuthenticated ? (
               <>
-                <Link href="/" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link href="/how-it-works" className="text-muted-foreground hover:text-primary transition-colors">
                   仕組み
                 </Link>
                 <Link href="/browse-cars" className="text-muted-foreground hover:text-primary transition-colors">
