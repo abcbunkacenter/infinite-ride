@@ -1,3 +1,4 @@
+import { Navigation } from "@/components/navigation";
 import { VehicleCard } from "@/components/vehicle-card";
 import { VehicleDetailsModal } from "@/components/vehicle-details-modal";
 import { Button } from "@/components/ui/button";
@@ -169,7 +170,8 @@ export default function BrowseCars() {
   };
 
   return (
-    <div className="min-h-screen bg-infinity-black pt-20">
+    <div className="min-h-screen bg-infinity-black">
+      <Navigation />
       {/* Exclusive Membership Banner for Non-Members */}
       {!isAuthenticated && (
         <div className="relative bg-gradient-to-r from-primary/20 to-purple-600/20 border-b border-primary/30">
