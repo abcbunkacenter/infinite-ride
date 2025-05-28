@@ -3,9 +3,11 @@ import { Navigation } from "@/components/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { LoginModal } from "@/components/login-modal";
 import { InvitationModal } from "@/components/invitation-modal";
-import { ChevronDown, Crown, Star, Car, Key, Instagram, Twitter, Linkedin } from "lucide-react";
+import { ChevronDown, Crown, Star, Car, Key, Instagram, Twitter, Linkedin, Mail, Phone, MapPin, Clock } from "lucide-react";
 import { InfinityLogo } from "@/lib/infinity-logo";
 import bentleyImage from "@assets/Leonardo_Phoenix_10_A_candid_photography_capture_of_a_2023_Ben_0.jpg";
 import mclarenImage from "@assets/Leonardo_Phoenix_10_A_candid_photography_image_of_a_2023_McLar_1.jpg";
@@ -371,6 +373,174 @@ export default function Landing() {
               <div>
                 <div className="text-3xl font-bold text-primary mb-2">23</div>
                 <div className="text-sm text-muted-foreground">世界の都市</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section className="py-24 bg-gradient-to-b from-background to-infinity-charcoal/20">
+        <div className="container mx-auto px-6 max-w-7xl">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
+              <span className="metallic-text">お問い合わせ</span>
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+              ご質問、ご相談、メンバーシップについてお気軽にお問い合わせください
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-16">
+            {/* Contact Form */}
+            <div className="space-y-8">
+              <div>
+                <h3 className="text-2xl font-bold mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
+                  メッセージを送信
+                </h3>
+                <form className="space-y-6">
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium mb-2">お名前 *</label>
+                      <Input 
+                        placeholder="山田太郎"
+                        className="bg-infinity-charcoal/20 border-primary/30 focus:border-primary"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium mb-2">お名前（フリガナ）*</label>
+                      <Input 
+                        placeholder="ヤマダタロウ"
+                        className="bg-infinity-charcoal/20 border-primary/30 focus:border-primary"
+                      />
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <label className="block text-sm font-medium mb-2">メールアドレス *</label>
+                    <Input 
+                      type="email"
+                      placeholder="example@email.com"
+                      className="bg-infinity-charcoal/20 border-primary/30 focus:border-primary"
+                    />
+                  </div>
+                  
+                  <div>
+                    <label className="block text-sm font-medium mb-2">電話番号</label>
+                    <Input 
+                      placeholder="090-1234-5678"
+                      className="bg-infinity-charcoal/20 border-primary/30 focus:border-primary"
+                    />
+                  </div>
+                  
+                  <div>
+                    <label className="block text-sm font-medium mb-2">お問い合わせ種別 *</label>
+                    <select className="w-full p-3 rounded-lg bg-infinity-charcoal/20 border border-primary/30 focus:border-primary focus:outline-none">
+                      <option value="">選択してください</option>
+                      <option value="membership">メンバーシップについて</option>
+                      <option value="vehicle-owner">車両オーナー登録について</option>
+                      <option value="booking">予約・利用について</option>
+                      <option value="technical">技術的なお問い合わせ</option>
+                      <option value="partnership">パートナーシップについて</option>
+                      <option value="other">その他</option>
+                    </select>
+                  </div>
+                  
+                  <div>
+                    <label className="block text-sm font-medium mb-2">メッセージ *</label>
+                    <Textarea 
+                      placeholder="お問い合わせ内容をご記入ください..."
+                      rows={6}
+                      className="bg-infinity-charcoal/20 border-primary/30 focus:border-primary resize-none"
+                    />
+                  </div>
+                  
+                  <Button 
+                    type="submit"
+                    className="w-full bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary text-primary-foreground font-semibold py-4"
+                  >
+                    送信する
+                  </Button>
+                </form>
+              </div>
+            </div>
+
+            {/* Company Information */}
+            <div className="space-y-8">
+              <div>
+                <h3 className="text-2xl font-bold mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
+                  会社情報
+                </h3>
+                
+                <div className="space-y-6">
+                  <div className="flex items-start space-x-4">
+                    <div className="bg-primary/20 p-3 rounded-lg">
+                      <Mail className="h-6 w-6 text-primary" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold mb-1">メールアドレス</h4>
+                      <p className="text-muted-foreground">info@infinityrides.jp</p>
+                      <p className="text-sm text-muted-foreground">サポート: support@infinityrides.jp</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-start space-x-4">
+                    <div className="bg-primary/20 p-3 rounded-lg">
+                      <Phone className="h-6 w-6 text-primary" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold mb-1">お電話でのお問い合わせ</h4>
+                      <p className="text-muted-foreground">03-6789-0123</p>
+                      <p className="text-sm text-muted-foreground">フリーダイヤル: 0120-456-789</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-start space-x-4">
+                    <div className="bg-primary/20 p-3 rounded-lg">
+                      <MapPin className="h-6 w-6 text-primary" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold mb-1">本社所在地</h4>
+                      <p className="text-muted-foreground">
+                        〒106-0032<br />
+                        東京都港区六本木1-2-3<br />
+                        インフィニティタワー 20階
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-start space-x-4">
+                    <div className="bg-primary/20 p-3 rounded-lg">
+                      <Clock className="h-6 w-6 text-primary" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold mb-1">営業時間</h4>
+                      <p className="text-muted-foreground">平日: 9:00 - 18:00</p>
+                      <p className="text-muted-foreground">土曜: 10:00 - 17:00</p>
+                      <p className="text-sm text-muted-foreground">日曜・祝日: 休業</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-gradient-to-br from-primary/10 to-primary/5 p-6 rounded-2xl border border-primary/20">
+                <h4 className="font-semibold mb-3">緊急時のお問い合わせ</h4>
+                <p className="text-sm text-muted-foreground mb-3">
+                  車両利用中の緊急事態やトラブルの場合
+                </p>
+                <p className="text-lg font-semibold text-primary">24時間緊急ダイヤル</p>
+                <p className="text-xl font-bold">0120-999-000</p>
+              </div>
+
+              <div className="bg-gradient-to-br from-infinity-charcoal/20 to-infinity-charcoal/10 p-6 rounded-2xl border border-primary/20">
+                <h4 className="font-semibold mb-3">インフィニティライズ株式会社</h4>
+                <div className="space-y-2 text-sm text-muted-foreground">
+                  <p>代表取締役: 田中 一郎</p>
+                  <p>設立: 2020年4月1日</p>
+                  <p>資本金: 5億円</p>
+                  <p>従業員数: 150名</p>
+                  <p>事業内容: プレミアム車両シェアリングサービス</p>
+                </div>
               </div>
             </div>
           </div>
