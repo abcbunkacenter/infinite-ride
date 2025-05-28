@@ -11,6 +11,7 @@ import bentleyImage from "@assets/Leonardo_Phoenix_10_A_candid_photography_captu
 import mclarenImage from "@assets/Leonardo_Phoenix_10_A_candid_photography_image_of_a_2023_McLar_1.jpg";
 import porscheImage from "@assets/Leonardo_Phoenix_10_A_candid_photography_of_a_2023_Porsche_911_1.jpg";
 import lamborghiniImage from "@assets/Leonardo_Phoenix_10_A_candid_photography_shot_of_a_2023_Lambor_0.jpg";
+import ferrariImage from "@assets/Leonardo_Phoenix_10_A_candid_natural_light_photograph_of_a_202_1.jpg";
 import hondaNsxImage from "@assets/Honda NSX.jpg";
 import lexusRcfImage from "@assets/Lexus RC F Track Edition 2024.jpg";
 import nissanGtrImage from "@assets/Nissan GT-R NISMO R35 Final Edition.jpg";
@@ -212,14 +213,46 @@ export default function Landing() {
             </p>
           </div>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {/* Featured luxury vehicles */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* Complete luxury vehicle fleet - All 8 cars */}
             {[
+              {
+                name: "フェラーリ F8 トリブート",
+                year: "2023",
+                location: "菊田駅香取神宮前",
+                category: "エキゾチック",
+                rating: 4.9,
+                image: ferrariImage
+              },
+              {
+                name: "ランボルギーニ ウラカン EVO",
+                year: "2023", 
+                location: "菊田駅香取神宮前",
+                category: "エキゾチック",
+                rating: 5.0,
+                image: lamborghiniImage
+              },
+              {
+                name: "ベントレー コンチネンタル GT",
+                year: "2023",
+                location: "菊田駅香取神宮前", 
+                category: "ラグジュアリー",
+                rating: 4.8,
+                image: bentleyImage
+              },
+              {
+                name: "ポルシェ 911 ターボS",
+                year: "2023",
+                location: "菊田駅香取神宮前",
+                category: "スポーツ", 
+                rating: 4.9,
+                image: porscheImage
+              },
               {
                 name: "ホンダ NSX",
                 year: "2023",
                 location: "菊田駅香取神宮前",
-                category: "日本のスーパーカー",
+                category: "ハイブリッドスーパーカー",
                 rating: 4.9,
                 image: hondaNsxImage
               },
