@@ -11,6 +11,10 @@ import bentleyImage from "@assets/Leonardo_Phoenix_10_A_candid_photography_captu
 import mclarenImage from "@assets/Leonardo_Phoenix_10_A_candid_photography_image_of_a_2023_McLar_1.jpg";
 import porscheImage from "@assets/Leonardo_Phoenix_10_A_candid_photography_of_a_2023_Porsche_911_1.jpg";
 import lamborghiniImage from "@assets/Leonardo_Phoenix_10_A_candid_photography_shot_of_a_2023_Lambor_0.jpg";
+import hondaNsxImage from "@assets/Honda NSX.jpg";
+import lexusRcfImage from "@assets/Lexus RC F Track Edition 2024.jpg";
+import nissanGtrImage from "@assets/Nissan GT-R NISMO R35 Final Edition.jpg";
+import toyotaSupraImage from "@assets/Toyota GR Supra A90.jpg";
 
 export default function Landing() {
   const [showLoginModal, setShowLoginModal] = useState(false);
@@ -212,36 +216,36 @@ export default function Landing() {
             {/* Featured luxury vehicles */}
             {[
               {
-                name: "ベントレー コンチネンタル GT",
+                name: "ホンダ NSX",
                 year: "2023",
                 location: "菊田駅香取神宮前",
-                category: "ラグジュアリー",
+                category: "日本のスーパーカー",
                 rating: 4.9,
-                image: bentleyImage
+                image: hondaNsxImage
               },
               {
-                name: "マクラーレン 720S",
-                year: "2023", 
+                name: "レクサス RC F トラックエディション",
+                year: "2024", 
                 location: "菊田駅香取神宮前",
-                category: "エキゾチック",
+                category: "プレミアムスポーツ",
                 rating: 5.0,
-                image: mclarenImage
+                image: lexusRcfImage
               },
               {
-                name: "ポルシェ 911 ターボS",
+                name: "日産 GT-R NISMO R35 ファイナルエディション",
                 year: "2023",
                 location: "菊田駅香取神宮前", 
-                category: "スポーツ",
+                category: "伝説のスポーツカー",
                 rating: 4.8,
-                image: porscheImage
+                image: nissanGtrImage
               },
               {
-                name: "ランボルギーニ ウラカン",
+                name: "トヨタ GR スープラ A90",
                 year: "2023",
                 location: "菊田駅香取神宮前",
-                category: "エキゾチック", 
+                category: "モダンスポーツ", 
                 rating: 4.9,
-                image: lamborghiniImage
+                image: toyotaSupraImage
               }
             ].map((vehicle, index) => (
               <Card key={index} className="glass-card rounded-2xl overflow-hidden hover-lift">

@@ -11,79 +11,65 @@ import { useAuth } from "@/hooks/useAuth";
 import type { Vehicle } from "@shared/schema";
 
 // Import vehicle images
-import ferrariImage from "@assets/Leonardo_Phoenix_10_A_candid_natural_light_photograph_of_a_202_1.jpg";
-import lamborghiniImage from "@assets/Leonardo_Phoenix_10_A_candid_photography_shot_of_a_2023_Lambor_0.jpg";
-import bentleyImage from "@assets/Leonardo_Phoenix_10_A_candid_photography_capture_of_a_2023_Ben_0.jpg";
-import porscheImage from "@assets/Leonardo_Phoenix_10_A_candid_photography_of_a_2023_Porsche_911_1.jpg";
-import mclarenImage from "@assets/Leonardo_Phoenix_10_A_candid_photography_image_of_a_2023_McLar_1.jpg";
-import astonMartinImage from "@assets/Leonardo_Phoenix_10_A_candid_photography_style_image_featuring_0 (1).jpg";
+import hondaNsxImage from "@assets/Honda NSX.jpg";
+import lexusRcfImage from "@assets/Lexus RC F Track Edition 2024.jpg";
+import nissanGtrImage from "@assets/Nissan GT-R NISMO R35 Final Edition.jpg";
+import toyotaSupraImage from "@assets/Toyota GR Supra A90.jpg";
 
 export default function BrowseCars() {
   const [showInvitationModal, setShowInvitationModal] = useState(false);
 
-  // Mock luxury vehicles for display
+  // Japanese luxury vehicles for display
   const vehicles = [
     {
       id: 1,
-      make: "Ferrari",
-      model: "488 GTB",
+      make: "Honda",
+      model: "NSX",
       year: 2023,
       category: "exotic" as const,
-      color: "ロッソコルサ",
+      color: "インディ イエロー パール",
       location: "菊田駅香取神宮前",
-      images: [ferrariImage],
-      features: ["V8ツインターボ", "カーボンファイバー", "Fトラック", "アダプティブサスペンション"],
+      images: [hondaNsxImage],
+      features: ["ハイブリッドシステム", "スポーツハイブリッドSH-AWD", "カーボンファイバー", "QUIET/SPORT/SPORT+/TRACKモード"],
       isAvailable: true
     },
     {
       id: 2,
-      make: "Lamborghini",
-      model: "Huracán EVO",
-      year: 2023,
-      category: "exotic" as const,
-      color: "アランチョボレアス",
+      make: "Lexus",
+      model: "RC F Track Edition",
+      year: 2024,
+      category: "sports" as const,
+      color: "マットネプチューンブルー",
       location: "菊田駅香取神宮前",
-      images: [lamborghiniImage],
-      features: ["V10自然吸気", "4WD", "LDVI", "パフォーマンストラクション"],
+      images: [lexusRcfImage],
+      features: ["5.0L V8自然吸気", "TVD", "カーボンファイバーパーツ", "BBS鍛造ホイール"],
       isAvailable: true
     },
     {
       id: 3,
-      make: "Bentley",
-      model: "Continental GT",
+      make: "Nissan",
+      model: "GT-R NISMO R35 Final Edition",
       year: 2023,
-      category: "luxury" as const,
-      color: "ミッドナイトエメラルド",
+      category: "sports" as const,
+      color: "スティルスグレー",
       location: "菊田駅香取神宮前",
-      images: [bentleyImage],
-      features: ["W12ツインターボ", "マッサージシート", "ナイムレザー", "パノラマルーフ"],
+      images: [nissanGtrImage],
+      features: ["VR38DETTツインターボ", "ATTESA E-TS Pro", "ビルシュタインダンパー", "レカロシート"],
       isAvailable: true
     },
     {
       id: 4,
-      make: "Porsche",
-      model: "911 Turbo S",
+      make: "Toyota",
+      model: "GR Supra A90",
       year: 2023,
       category: "sports" as const,
-      color: "GTシルバーメタリック",
+      color: "ライトニング イエロー",
       location: "菊田駅香取神宮前",
-      images: [porscheImage],
-      features: ["ツインターボフラット6", "PDK", "スポーツクロノ", "PASM"],
+      images: [toyotaSupraImage],
+      features: ["3.0L直6ツインターボ", "アダプティブサスペンション", "ブレンボブレーキ", "ミシュランパイロットスーパースポーツ"],
       isAvailable: true
-    },
-    {
-      id: 5,
-      make: "McLaren",
-      model: "720S",
-      year: 2023,
-      category: "exotic" as const,
-      color: "マンタレイ",
-      location: "菊田駅香取神宮前",
-      images: [mclarenImage],
-      features: ["V8ツインターボ", "カーボンファイバー", "アクティブサス", "バタフライドア"],
-      isAvailable: true
-    },
-    {
+    }
+  ];
       id: 6,
       make: "Aston Martin",
       model: "DB11",
