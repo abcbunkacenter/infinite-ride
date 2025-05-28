@@ -252,7 +252,7 @@ export default function BrowseCars() {
           <Card className="bg-infinity-black/50 border-primary/30">
             <CardContent className="p-4 text-center">
               <div className="text-2xl font-bold text-primary">
-                一日借り条件
+                自己旅へ
               </div>
               <div className="text-sm text-muted-foreground">要相談</div>
             </CardContent>
