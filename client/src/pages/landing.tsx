@@ -533,7 +533,7 @@ export default function Landing() {
               </div>
 
               <div className="bg-gradient-to-br from-infinity-charcoal/20 to-infinity-charcoal/10 p-6 rounded-2xl border border-primary/20">
-                <h4 className="font-semibold mb-3">インフィニティライズ株式会社</h4>
+                <h4 className="font-semibold mb-3">インフィニティライド株式会社</h4>
                 <div className="space-y-2 text-sm text-muted-foreground">
                   <p>代表取締役: 田中 一郎</p>
                   <p>設立: 2020年4月1日</p>
@@ -555,7 +555,7 @@ export default function Landing() {
               <div className="flex items-center space-x-3 mb-6">
                 <InfinityLogo />
                 <span className="font-bold text-xl metallic-text" style={{ fontFamily: 'Playfair Display, serif' }}>
-                  INFINITY RIDES
+                  INFINITY RIDE
                 </span>
               </div>
               <p className="text-muted-foreground mb-6 max-w-md">
@@ -619,7 +619,7 @@ export default function Landing() {
           
           <div className="border-t border-primary/20 mt-12 pt-8 flex flex-col md:flex-row items-center justify-between">
             <p className="text-muted-foreground text-sm">
-              © 2024 インフィニティライズ株式会社。全著作権所有。
+              © 2024 インフィニティライド株式会社。全著作権所有。
             </p>
             <div className="flex flex-wrap gap-6 text-sm text-muted-foreground mt-4 md:mt-0">
               <Button variant="link" className="p-0 h-auto text-muted-foreground hover:text-primary">
