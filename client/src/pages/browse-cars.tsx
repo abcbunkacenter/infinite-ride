@@ -11,6 +11,12 @@ import { useAuth } from "@/hooks/useAuth";
 import type { Vehicle } from "@shared/schema";
 
 // Import vehicle images
+import ferrariImage from "@assets/Leonardo_Phoenix_10_A_candid_natural_light_photograph_of_a_202_1.jpg";
+import lamborghiniImage from "@assets/Leonardo_Phoenix_10_A_candid_photography_shot_of_a_2023_Lambor_0.jpg";
+import bentleyImage from "@assets/Leonardo_Phoenix_10_A_candid_photography_capture_of_a_2023_Ben_0.jpg";
+import porscheImage from "@assets/Leonardo_Phoenix_10_A_candid_photography_of_a_2023_Porsche_911_1.jpg";
+import mclarenImage from "@assets/Leonardo_Phoenix_10_A_candid_photography_image_of_a_2023_McLar_1.jpg";
+import astonMartinImage from "@assets/Leonardo_Phoenix_10_A_candid_photography_style_image_featuring_0 (1).jpg";
 import hondaNsxImage from "@assets/Honda NSX.jpg";
 import lexusRcfImage from "@assets/Lexus RC F Track Edition 2024.jpg";
 import nissanGtrImage from "@assets/Nissan GT-R NISMO R35 Final Edition.jpg";
@@ -19,10 +25,60 @@ import toyotaSupraImage from "@assets/Toyota GR Supra A90.jpg";
 export default function BrowseCars() {
   const [showInvitationModal, setShowInvitationModal] = useState(false);
 
-  // Japanese luxury vehicles for display
+  // Complete luxury vehicle collection - Original European + New Japanese cars
   const vehicles = [
+    // Original European vehicles
     {
       id: 1,
+      make: "Ferrari",
+      model: "F8 Tributo",
+      year: 2023,
+      category: "exotic" as const,
+      color: "ロッソコルサ",
+      location: "菊田駅香取神宮前",
+      images: [ferrariImage],
+      features: ["V8ツインターボ", "カーボンファイバー", "Fトラック", "アダプティブサスペンション"],
+      isAvailable: true
+    },
+    {
+      id: 2,
+      make: "Lamborghini",
+      model: "Huracán EVO",
+      year: 2023,
+      category: "exotic" as const,
+      color: "アランチョボレアス",
+      location: "菊田駅香取神宮前",
+      images: [lamborghiniImage],
+      features: ["V10自然吸気", "4WD", "LDVI", "パフォーマンストラクション"],
+      isAvailable: true
+    },
+    {
+      id: 3,
+      make: "Bentley",
+      model: "Continental GT",
+      year: 2023,
+      category: "luxury" as const,
+      color: "ミッドナイトエメラルド",
+      location: "菊田駅香取神宮前",
+      images: [bentleyImage],
+      features: ["W12ツインターボ", "マッサージシート", "ナイムレザー", "パノラマルーフ"],
+      isAvailable: true
+    },
+    {
+      id: 4,
+      make: "Porsche",
+      model: "911 Turbo S",
+      year: 2023,
+      category: "sports" as const,
+      color: "GTシルバーメタリック",
+      location: "菊田駅香取神宮前",
+      images: [porscheImage],
+      features: ["ツインターボフラット6", "PDK", "スポーツクロノ", "PASM"],
+      isAvailable: true
+    },
+    // New Japanese vehicles
+    {
+      id: 5,
       make: "Honda",
       model: "NSX",
       year: 2023,
@@ -34,7 +90,7 @@ export default function BrowseCars() {
       isAvailable: true
     },
     {
-      id: 2,
+      id: 6,
       make: "Lexus",
       model: "RC F Track Edition",
       year: 2024,
@@ -46,7 +102,7 @@ export default function BrowseCars() {
       isAvailable: true
     },
     {
-      id: 3,
+      id: 7,
       make: "Nissan",
       model: "GT-R NISMO R35 Final Edition",
       year: 2023,
@@ -58,7 +114,7 @@ export default function BrowseCars() {
       isAvailable: true
     },
     {
-      id: 4,
+      id: 8,
       make: "Toyota",
       model: "GR Supra A90",
       year: 2023,
@@ -67,18 +123,6 @@ export default function BrowseCars() {
       location: "菊田駅香取神宮前",
       images: [toyotaSupraImage],
       features: ["3.0L直6ツインターボ", "アダプティブサスペンション", "ブレンボブレーキ", "ミシュランパイロットスーパースポーツ"],
-      isAvailable: true
-    }
-  ];
-      id: 6,
-      make: "Aston Martin",
-      model: "DB11",
-      year: 2023,
-      category: "luxury" as const,
-      color: "ストームブラック",
-      location: "菊田駅香取神宮前",
-      images: [astonMartinImage],
-      features: ["V12ツインターボ", "ハンドクラフト", "ブレンボブレーキ", "プレミアムオーディオ"],
       isAvailable: true
     }
   ];
