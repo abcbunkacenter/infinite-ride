@@ -181,7 +181,7 @@ export default function BrowseCars() {
                 <Lock className="w-8 h-8 text-primary" />
                 <div>
                   <h3 className="text-xl font-bold text-white">排他的メンバーシップクラブ</h3>
-                  <p className="text-gray-300">これらの車両を運転するには招待コードが必要です</p>
+
                 </div>
               </div>
               <Link href="/invitation">
