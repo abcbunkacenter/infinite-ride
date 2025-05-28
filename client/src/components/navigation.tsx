@@ -78,7 +78,7 @@ export function Navigation() {
             <div className="flex flex-col space-y-4">
               {!isAuthenticated ? (
                 <>
-                  <Link href="/" className="text-muted-foreground hover:text-primary transition-colors">
+                  <Link href="/how-it-works" className="text-muted-foreground hover:text-primary transition-colors">
                     仕組み
                   </Link>
                   <Link href="/browse-cars" className="text-muted-foreground hover:text-primary transition-colors">
