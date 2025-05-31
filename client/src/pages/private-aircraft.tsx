@@ -160,7 +160,7 @@ export default function PrivateAircraft() {
                   <div className="space-y-4">
                     <div className="flex items-center space-x-3">
                       <MapPin className="w-5 h-5 text-primary" />
-                      <span>長野県北安曇郡 標高1,200m</span>
+                      <span>奄美大島</span>
                     </div>
                     <div className="flex items-center space-x-3">
                       <Star className="w-5 h-5 text-primary" />
