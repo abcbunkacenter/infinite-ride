@@ -10,6 +10,7 @@ import OwnerDashboard from "@/pages/owner-dashboard";
 import MemberPortal from "@/pages/member-portal";
 import Invitation from "@/pages/invitation";
 import BrowseCars from "@/pages/browse-cars";
+import PrivateAircraft from "@/pages/private-aircraft";
 import HowItWorks from "@/pages/how-it-works";
 import NotFound from "@/pages/not-found";
 
@@ -20,6 +21,7 @@ function Router() {
     <Switch>
       {/* Public routes - accessible to everyone */}
       <Route path="/browse-cars" component={BrowseCars} />
+      <Route path="/private-aircraft" component={PrivateAircraft} />
       <Route path="/invitation" component={Invitation} />
       <Route path="/how-it-works" component={HowItWorks} />
       

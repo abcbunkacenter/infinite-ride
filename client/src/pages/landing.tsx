@@ -7,7 +7,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { LoginModal } from "@/components/login-modal";
 import { InvitationModal } from "@/components/invitation-modal";
-import { ChevronDown, Crown, Star, Car, Key, Instagram, Twitter, Linkedin, Mail, Phone, MapPin, Clock } from "lucide-react";
+import { ChevronDown, Crown, Star, Car, Key, Instagram, Twitter, Linkedin, Mail, Phone, MapPin, Clock, Plane, Mountain, Users, ArrowRight } from "lucide-react";
+import { Link } from "wouter";
 import { InfinityLogo } from "@/lib/infinity-logo";
 import bentleyImage from "@assets/Leonardo_Phoenix_10_A_candid_photography_capture_of_a_2023_Ben_0.jpg";
 import mclarenImage from "@assets/Leonardo_Phoenix_10_A_candid_photography_image_of_a_2023_McLar_1.jpg";
@@ -333,6 +334,103 @@ export default function Landing() {
             >
               全フリートを探索
             </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Phase 2: Private Aircraft Story Section */}
+      <section className="py-20 bg-gradient-to-r from-infinity-black to-infinity-black/90">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div className="fade-in">
+              <Badge className="mb-6 bg-gradient-gold text-infinity-black px-6 py-2 text-lg">
+                Phase 2: 新たな次元へ
+              </Badge>
+              
+              <h2 className="text-4xl md:text-5xl font-bold mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
+                <span className="block text-white">空を駆ける</span>
+                <span className="block metallic-text">無限の旅路</span>
+              </h2>
+              
+              <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
+                <p>
+                  2025年、Infinity Rideは単なる高級車シェアリングを超越し、
+                  日本における究極の移動体験プラットフォームへと進化しました。
+                </p>
+                <p>
+                  信州の秘境「雲梅の森リゾート」を中心とした
+                  プライベートジェット・シャトルサービスが始動。
+                  あなたの居場所から、この特別な楽園へと導く完全なる旅の体験。
+                </p>
+                <p>
+                  朝は東京の高級車で空港へ、昼は雲梅の森の清らかな空気を満喫し、
+                  夕刻には再びプライベートジェットで次の目的地へ。
+                  これが、真の「無限の移動体験」です。
+                </p>
+              </div>
+              
+              <div className="flex flex-col sm:flex-row gap-4 mt-8">
+                <Link href="/private-aircraft">
+                  <Button 
+                    size="lg"
+                    className="bg-gradient-gold text-infinity-black hover:gold-glow px-8 py-4 text-lg flex items-center space-x-2"
+                  >
+                    <span>プライベートジェット体験</span>
+                    <ArrowRight className="w-5 h-5" />
+                  </Button>
+                </Link>
+                <Link href="/browse-cars">
+                  <Button 
+                    size="lg"
+                    variant="outline"
+                    className="border-primary text-primary hover:bg-primary hover:text-primary-foreground px-8 py-4 text-lg"
+                  >
+                    高級車フリートを見る
+                  </Button>
+                </Link>
+              </div>
+            </div>
+            
+            <div className="relative fade-in">
+              <Card className="glass-card p-8">
+                <div className="text-center mb-8">
+                  <div className="w-20 h-20 bg-gradient-gold rounded-full flex items-center justify-center mx-auto mb-4">
+                    <Plane className="h-10 w-10 text-infinity-black" />
+                  </div>
+                  <h3 className="text-2xl font-bold metallic-text" style={{ fontFamily: 'Playfair Display, serif' }}>
+                    雲梅の森リゾート
+                  </h3>
+                  <p className="text-muted-foreground">信州の隠れた楽園</p>
+                </div>
+                
+                <div className="space-y-4">
+                  <div className="flex items-center space-x-3">
+                    <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
+                    <span>長野県北安曇郡 標高1,200m</span>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <Mountain className="w-5 h-5 text-primary flex-shrink-0" />
+                    <span>5つ星プライベートスイート</span>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <Users className="w-5 h-5 text-primary flex-shrink-0" />
+                    <span>最大12名様まで貸切可能</span>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <Clock className="w-5 h-5 text-primary flex-shrink-0" />
+                    <span>24時間コンシェルジュ</span>
+                  </div>
+                </div>
+                
+                <div className="mt-6 p-4 bg-gradient-to-r from-primary/10 to-purple-600/10 rounded-lg">
+                  <h4 className="font-semibold text-primary mb-2">完全統合サービス</h4>
+                  <p className="text-sm text-muted-foreground">
+                    高級車でのお迎え → プライベートジェット → リゾート到着まで、
+                    シームレスな移動体験をお約束します。
+                  </p>
+                </div>
+              </Card>
+            </div>
           </div>
         </div>
       </section>
