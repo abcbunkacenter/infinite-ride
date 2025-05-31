@@ -21,35 +21,46 @@ export default function PrivateAircraft() {
   const aircraftFleet = [
     {
       id: 1,
-      name: "ガルフストリーム G650ER",
-      category: "ultra-long-range",
-      capacity: "最大19名",
-      range: "13,890km",
-      cruiseSpeed: "904km/h",
-      features: ["完全フラットベッド", "高速Wi-Fi", "グルメキッチン", "会議室設備"],
-      routes: ["東京⇄大阪", "東京⇄福岡", "東京⇄札幌"],
+      name: "ホンダジェット エリート",
+      category: "light-jet",
+      capacity: "最大7名",
+      range: "2,625km",
+      cruiseSpeed: "778km/h",
+      features: ["最新エンジン技術", "燃費効率抜群", "静粛性キャビン", "日本製の誇り"],
+      routes: ["東京⇄札幌", "大阪⇄福岡", "名古屋⇄鹿児島"],
       image: "/api/placeholder/800/400"
     },
     {
       id: 2,
-      name: "ボンバルディア グローバル 7500",
-      category: "ultra-long-range", 
-      capacity: "最大17名",
-      range: "14,260km",
-      cruiseSpeed: "982km/h",
-      features: ["4つの独立リビングエリア", "マスタースイート", "シャワー完備", "エンターテイメントシステム"],
-      routes: ["東京⇄沖縄", "大阪⇄宮崎", "名古屋⇄熊本"],
+      name: "セスナ サイテーション CJ3+",
+      category: "light-jet", 
+      capacity: "最大9名",
+      range: "3,580km",
+      cruiseSpeed: "815km/h",
+      features: ["広々としたキャビン", "高速Wi-Fi", "プレミアムレザーシート", "先進アビオニクス"],
+      routes: ["東京⇄沖縄", "札幌⇄鹿児島", "仙台⇄那覇"],
       image: "/api/placeholder/800/400"
     },
     {
       id: 3,
-      name: "セスナ サイテーション ラティテュード",
-      category: "mid-size",
-      capacity: "最大9名",
-      range: "5,278km", 
-      cruiseSpeed: "867km/h",
-      features: ["静粛性キャビン", "LEDムードライティング", "プレミアムレザーシート", "リフレッシュメントセンター"],
-      routes: ["東京⇄軽井沢", "大阪⇄白浜", "福岡⇄屋久島"],
+      name: "エンブラエル フェノム 300",
+      category: "light-jet",
+      capacity: "最大10名",
+      range: "3,650km", 
+      cruiseSpeed: "839km/h",
+      features: ["最大キャビン容積", "ムードライティング", "エンターテイメントシステム", "最新安全装備"],
+      routes: ["東京⇄石垣島", "大阪⇄稚内", "福岡⇄根室"],
+      image: "/api/placeholder/800/400"
+    },
+    {
+      id: 4,
+      name: "セスナ サイテーション マスタング",
+      category: "very-light-jet",
+      capacity: "最大6名",
+      range: "2,130km",
+      cruiseSpeed: "630km/h",
+      features: ["コンパクト設計", "運航コスト効率", "短滑走路対応", "シンプル操作"],
+      routes: ["東京⇄広島", "大阪⇄青森", "名古屋⇄高知"],
       image: "/api/placeholder/800/400"
     }
   ];
@@ -187,7 +198,8 @@ export default function PrivateAircraft() {
                 <CardHeader>
                   <CardTitle className="text-xl metallic-text">{aircraft.name}</CardTitle>
                   <Badge variant="outline" className="w-fit">
-                    {aircraft.category === "ultra-long-range" ? "超長距離機" : "中型機"}
+                    {aircraft.category === "light-jet" ? "ライトジェット" : 
+                     aircraft.category === "very-light-jet" ? "超軽量ジェット" : "ジェット機"}
                   </Badge>
                 </CardHeader>
                 
