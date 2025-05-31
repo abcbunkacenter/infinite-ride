@@ -92,7 +92,7 @@ export default function PrivateAircraft() {
           </h1>
           
           <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-4xl mx-auto leading-relaxed">
-            日本全国を結ぶプライベートジェットサービス。叙兄雨男の庵から、あなたの望む目的地まで、
+            日本全国を結ぶプライベートジェットサービス。インフェネットライドから、あなたの望む目的地まで、
             究極のプライベート空間で特別な旅をお楽しみください。
           </p>
           
