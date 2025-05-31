@@ -17,7 +17,7 @@ export function Navigation() {
           <Link href="/" className="flex items-center space-x-3">
             <InfinityLogo />
             <span className="font-bold text-xl metallic-text" style={{ fontFamily: 'Playfair Display, serif' }}>
-              INFINITY RIDE
+              インフェネットライド
             </span>
           </Link>
           

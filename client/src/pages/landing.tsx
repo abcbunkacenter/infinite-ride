@@ -84,7 +84,7 @@ export default function Landing() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16 fade-in">
             <h2 className="text-4xl md:text-5xl font-bold mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
-              <span className="metallic-text">Infinity Rides</span>の仕組み
+              <span className="metallic-text">インフェネットライド</span>の仕組み
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
               自動車への情熱で結ばれた2つの特別なコミュニティ

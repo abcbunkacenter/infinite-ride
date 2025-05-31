@@ -127,7 +127,7 @@ export default function PrivateAircraft() {
               
               <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
                 <p>
-                  2025年、Infinity Rideは単なる高級車シェアリングサービスを超越し、
+                  2025年、インフェネットライドは単なる高級車シェアリングサービスを超越し、
                   日本における究極の移動体験プラットフォームへと進化しました。
                 </p>
                 <p>
