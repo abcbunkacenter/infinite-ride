@@ -4,6 +4,7 @@ import { InfinityLogo } from "@/lib/infinity-logo";
 import { useAuth } from "@/hooks/useAuth";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import { MobileNavigation } from "./mobile-navigation";
 
 export function Navigation() {
   const { isAuthenticated, user } = useAuth();
@@ -125,6 +126,9 @@ export function Navigation() {
             </div>
           </div>
         )}
+        
+        {/* Mobile Navigation */}
+        <MobileNavigation />
       </div>
     </nav>
   );
