@@ -17,6 +17,12 @@ import {
   Sparkles
 } from "lucide-react";
 
+// Import aircraft images
+import hondaJetImage from "@assets/Honda HondaJet Elite.jpg";
+import cessnaJetImage from "@assets/Cessna Citation CJ3+.jpg";
+import embraerImage from "@assets/Embraer Phenom 300.jpg";
+import cessnaMustangImage from "@assets/Cessna Citation Mustang.jpg";
+
 export default function PrivateAircraft() {
   const aircraftFleet = [
     {
@@ -28,7 +34,7 @@ export default function PrivateAircraft() {
       cruiseSpeed: "778km/h",
       features: ["最新エンジン技術", "燃費効率抜群", "静粛性キャビン", "日本製の誇り"],
       routes: ["東京⇄札幌", "大阪⇄福岡", "名古屋⇄鹿児島"],
-      image: "/api/placeholder/800/400"
+      image: hondaJetImage
     },
     {
       id: 2,
@@ -39,7 +45,7 @@ export default function PrivateAircraft() {
       cruiseSpeed: "815km/h",
       features: ["広々としたキャビン", "高速Wi-Fi", "プレミアムレザーシート", "先進アビオニクス"],
       routes: ["東京⇄沖縄", "札幌⇄鹿児島", "仙台⇄那覇"],
-      image: "/api/placeholder/800/400"
+      image: cessnaJetImage
     },
     {
       id: 3,
@@ -50,7 +56,7 @@ export default function PrivateAircraft() {
       cruiseSpeed: "839km/h",
       features: ["最大キャビン容積", "ムードライティング", "エンターテイメントシステム", "最新安全装備"],
       routes: ["東京⇄石垣島", "大阪⇄稚内", "福岡⇄根室"],
-      image: "/api/placeholder/800/400"
+      image: embraerImage
     },
     {
       id: 4,
@@ -61,7 +67,7 @@ export default function PrivateAircraft() {
       cruiseSpeed: "630km/h",
       features: ["コンパクト設計", "運航コスト効率", "短滑走路対応", "シンプル操作"],
       routes: ["東京⇄広島", "大阪⇄青森", "名古屋⇄高知"],
-      image: "/api/placeholder/800/400"
+      image: cessnaMustangImage
     }
   ];
 
@@ -188,11 +194,15 @@ export default function PrivateAircraft() {
             </p>
           </div>
           
-          <div className="grid lg:grid-cols-3 gap-8">
+          <div className="grid lg:grid-cols-2 xl:grid-cols-4 gap-8">
             {aircraftFleet.map((aircraft) => (
               <Card key={aircraft.id} className="glass-card hover-lift">
-                <div className="aspect-video bg-gradient-to-r from-primary/20 to-purple-600/20 rounded-t-lg flex items-center justify-center">
-                  <Plane className="w-16 h-16 text-primary" />
+                <div className="aspect-video rounded-t-lg overflow-hidden">
+                  <img 
+                    src={aircraft.image} 
+                    alt={aircraft.name}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 
                 <CardHeader>
