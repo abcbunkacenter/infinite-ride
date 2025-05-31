@@ -1,0 +1,27 @@
+{
+  "name": "インフェネットライド",
+  "short_name": "インフェネットライド",
+  "description": "プレミアム交通プラットフォーム - 高級車とプライベートジェットの究極体験",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1A1A1A",
+  "theme_color": "#D4AF37",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["lifestyle", "travel", "business"],
+  "lang": "ja",
+  "dir": "ltr"
+}

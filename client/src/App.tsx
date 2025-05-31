@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
 import { MobileAppBanner } from "@/components/mobile-app-banner";
+import { MobileOptimizations } from "@/components/mobile-optimizations";
 import Landing from "@/pages/landing";
 import Home from "@/pages/home";
 import OwnerDashboard from "@/pages/owner-dashboard";
@@ -47,6 +48,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <div className="min-h-screen bg-infinity-black text-white">
+          <MobileOptimizations />
           <Toaster />
           <Router />
           <MobileAppBanner />
