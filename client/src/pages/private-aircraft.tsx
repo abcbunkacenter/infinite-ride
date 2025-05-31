@@ -110,7 +110,7 @@ export default function PrivateAircraft() {
               className="border-primary text-primary hover:bg-primary hover:text-primary-foreground px-8 py-4 text-lg flex items-center space-x-2"
             >
               <Mountain className="w-5 h-5" />
-              <span>雲梅の森リゾート</span>
+              <span>叙兄雨男の庵</span>
             </Button>
           </div>
         </div>
