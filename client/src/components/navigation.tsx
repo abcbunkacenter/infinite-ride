@@ -32,7 +32,7 @@ export function Navigation() {
                   車両一覧を見る
                 </Link>
                 <Link href="/private-aircraft" className="text-muted-foreground hover:text-primary transition-colors">
-                  プライベートジェット
+                  空のリムジン
                 </Link>
                 <Link href="/invitation" className="text-muted-foreground hover:text-primary transition-colors">
                   クラブ参加

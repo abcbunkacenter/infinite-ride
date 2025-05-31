@@ -83,7 +83,7 @@ export default function PrivateAircraft() {
         
         <div className="relative z-10 max-w-7xl mx-auto px-6 text-center">
           <Badge className="mb-6 bg-gradient-gold text-infinity-black px-6 py-2 text-lg">
-            Phase 2: プライベートエアクラフト
+            Phase 2: 空のリムジン
           </Badge>
           
           <h1 className="text-5xl md:text-7xl font-bold mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
@@ -92,7 +92,7 @@ export default function PrivateAircraft() {
           </h1>
           
           <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-4xl mx-auto leading-relaxed">
-            日本全国を結ぶプライベートジェットサービス。インフェネットライドから、あなたの望む目的地まで、
+            日本全国を結ぶ空のリムジンサービス。インフェネットライドから、あなたの望む目的地まで、
             究極のプライベート空間で特別な旅をお楽しみください。
           </p>
           
