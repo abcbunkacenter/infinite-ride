@@ -358,12 +358,12 @@ export default function Landing() {
                   日本における究極の移動体験プラットフォームへと進化しました。
                 </p>
                 <p>
-                  信州の秘境「雲梅の森リゾート」を中心とした
+                  信州の秘境「叙兄雨男の庵」を中心とした
                   プライベートジェット・シャトルサービスが始動。
                   あなたの居場所から、この特別な楽園へと導く完全なる旅の体験。
                 </p>
                 <p>
-                  朝は東京の高級車で空港へ、昼は雲梅の森の清らかな空気を満喫し、
+                  朝は東京の高級車で空港へ、昼は叙兄雨男の庵の清らかな空気を満喫し、
                   夕刻には再びプライベートジェットで次の目的地へ。
                   これが、真の「無限の移動体験」です。
                 </p>
@@ -398,7 +398,7 @@ export default function Landing() {
                     <Plane className="h-10 w-10 text-infinity-black" />
                   </div>
                   <h3 className="text-2xl font-bold metallic-text" style={{ fontFamily: 'Playfair Display, serif' }}>
-                    雲梅の森リゾート
+                    叙兄雨男の庵
                   </h3>
                   <p className="text-muted-foreground">信州の隠れた楽園</p>
                 </div>

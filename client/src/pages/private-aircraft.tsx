@@ -75,7 +75,7 @@ export default function PrivateAircraft() {
           </h1>
           
           <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-4xl mx-auto leading-relaxed">
-            日本全国を結ぶプライベートジェットサービス。雲梅の森リゾートから、あなたの望む目的地まで、
+            日本全国を結ぶプライベートジェットサービス。叙兄雨男の庵から、あなたの望む目的地まで、
             究極のプライベート空間で特別な旅をお楽しみください。
           </p>
           
@@ -114,13 +114,13 @@ export default function PrivateAircraft() {
                   日本における究極の移動体験プラットフォームへと進化しました。
                 </p>
                 <p>
-                  Phase 2では、信州の秘境「雲梅の森リゾート」を中心とした
+                  Phase 2では、信州の秘境「叙兄雨男の庵」を中心とした
                   プライベートジェット・シャトルサービスを開始。
                   日本全国のどこからでも、あなたのプライベート空間で
                   この特別なリゾートへと導きます。
                 </p>
                 <p>
-                  朝は東京の高級車で空港へ、昼は雲梅の森の清らかな空気を満喫し、
+                  朝は東京の高級車で空港へ、昼は叙兄雨男の庵の清らかな空気を満喫し、
                   夕刻には再びプライベートジェットで次の目的地へ。
                   これが、Infinity Rideが提案する「無限の移動体験」です。
                 </p>
@@ -135,7 +135,7 @@ export default function PrivateAircraft() {
                       <Mountain className="w-8 h-8 text-infinity-black" />
                     </div>
                     <div>
-                      <h3 className="text-2xl font-bold metallic-text">雲梅の森リゾート</h3>
+                      <h3 className="text-2xl font-bold metallic-text">叙兄雨男の庵</h3>
                       <p className="text-muted-foreground">信州の隠れた楽園</p>
                     </div>
                   </div>
