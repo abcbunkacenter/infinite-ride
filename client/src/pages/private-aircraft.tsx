@@ -324,13 +324,14 @@ export default function PrivateAircraft() {
             <span className="metallic-text">空の無限体験へ</span>
           </h2>
           <p className="text-xl text-muted-foreground mb-8">
-            Infinity Rideメンバー限定。プライベートジェットで新たな移動の次元を体験してください。
+            インフェネットライドメンバー限定。空のリムジンで新たな移動の次元を体験してください。
           </p>
           <Button 
             size="lg"
             className="bg-gradient-gold text-infinity-black hover:gold-glow px-12 py-6 text-xl"
+            onClick={() => window.location.href = '/invitation'}
           >
-            メンバーシップで予約開始
+            招待コードでメンバーになる
           </Button>
         </div>
       </section>
