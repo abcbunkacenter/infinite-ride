@@ -51,7 +51,6 @@ function App() {
           <MobileOptimizations />
           <Toaster />
           <Router />
-          <MobileAppBanner />
         </div>
       </TooltipProvider>
     </QueryClientProvider>
