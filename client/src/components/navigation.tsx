@@ -34,6 +34,9 @@ export function Navigation() {
                 <Link href="/private-aircraft" className="text-muted-foreground hover:text-primary transition-colors">
                   空のリムジン
                 </Link>
+                <Link href="/air-passage" className="text-muted-foreground hover:text-primary transition-colors">
+                  Air Passage
+                </Link>
                 <Link href="/invitation" className="text-muted-foreground hover:text-primary transition-colors">
                   クラブ参加
                 </Link>
@@ -89,7 +92,10 @@ export function Navigation() {
                     車両一覧を見る
                   </Link>
                   <Link href="/private-aircraft" className="text-muted-foreground hover:text-primary transition-colors">
-                    プライベートジェット
+                    空のリムジン
+                  </Link>
+                  <Link href="/air-passage" className="text-muted-foreground hover:text-primary transition-colors">
+                    Air Passage
                   </Link>
                   <Link href="/invitation" className="text-muted-foreground hover:text-primary transition-colors">
                     クラブ参加

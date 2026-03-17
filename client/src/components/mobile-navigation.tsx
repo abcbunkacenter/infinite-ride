@@ -62,6 +62,13 @@ export function MobileNavigation() {
                       <span>空のリムジン</span>
                     </div>
                   </Link>
+
+                  <Link href="/air-passage" onClick={closeMenu}>
+                    <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-white/5 transition-colors">
+                      <Plane className="w-5 h-5 text-primary" />
+                      <span>Air Passage</span>
+                    </div>
+                  </Link>
                   
                   <Link href="/invitation" onClick={closeMenu}>
                     <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-white/5 transition-colors">

@@ -13,6 +13,7 @@ import MemberPortal from "@/pages/member-portal";
 import Invitation from "@/pages/invitation";
 import BrowseCars from "@/pages/browse-cars";
 import PrivateAircraft from "@/pages/private-aircraft";
+import AirPassage from "@/pages/air-passage";
 import HowItWorks from "@/pages/how-it-works";
 import NotFound from "@/pages/not-found";
 
@@ -24,6 +25,7 @@ function Router() {
       {/* Public routes - accessible to everyone */}
       <Route path="/browse-cars" component={BrowseCars} />
       <Route path="/private-aircraft" component={PrivateAircraft} />
+      <Route path="/air-passage" component={AirPassage} />
       <Route path="/invitation" component={Invitation} />
       <Route path="/how-it-works" component={HowItWorks} />
       
