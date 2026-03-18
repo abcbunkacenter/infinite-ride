@@ -1694,6 +1694,14 @@ export const translations = {
     EN: "Inquire",
     JA: "打診する",
   },
+  air_inquire_sending: {
+    EN: "Sending…",
+    JA: "送信中…",
+  },
+  air_inquire_sent: {
+    EN: "Inquiry received",
+    JA: "打診を受け付けました",
+  },
   air_no_results: {
     EN: "No matching flights found.",
     JA: "該当する空席便が見つかりませんでした",
@@ -1945,6 +1953,10 @@ export const translations = {
   air_dispatch_submit_btn_request: {
     EN: "Request Dispatch",
     JA: "配車をリクエスト",
+  },
+  air_dispatch_submitting: {
+    EN: "Submitting…",
+    JA: "送信中…",
   },
   air_dispatch_class_executive: {
     EN: "Executive Sedan",

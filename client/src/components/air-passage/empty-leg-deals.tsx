@@ -6,6 +6,7 @@ import {
   Filter,
   Plane,
   CalendarDays,
+  Loader2,
 } from "lucide-react";
 import {
   emptyLegDeals,
@@ -15,6 +16,7 @@ import {
   routeFiltersJA,
   type EmptyLegDeal,
 } from "./mock-data";
+import { airPassageService } from "./service";
 import { ap, apStyles } from "./theme";
 import { useLanguage } from "@/lib/language-context";
 import { T, L, localize } from "@/components/T";
@@ -46,17 +48,28 @@ const statusStyle = {
 
 function EmptyLegCard({ deal }: { deal: EmptyLegDeal }) {
   const [hovered, setHovered] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const s = statusStyle[deal.status];
 
-  const handleInquire = () => {
-    console.log("[Air Passage — Empty Leg] Inquiry initiated (placeholder):", {
+  const handleInquire = async () => {
+    if (submitting || submitted) return;
+    setSubmitting(true);
+    setSubmitError(null);
+
+    const res = await airPassageService.submitEmptyLegInterest({
       dealId: deal.id,
-      route: `${deal.fromCode} → ${deal.toCode}`,
-      date: deal.departureDateEN,
-      aircraft: deal.aircraftEN,
-      pricePerSeat: deal.pricePerSeat,
-      status: "beta-placeholder — no backend call",
+      preferredContact: "in-app",
     });
+
+    setSubmitting(false);
+
+    if (res.ok) {
+      setSubmitted(true);
+    } else {
+      setSubmitError(res.error ?? "Unknown error");
+    }
   };
 
   return (
@@ -220,8 +233,8 @@ function EmptyLegCard({ deal }: { deal: EmptyLegDeal }) {
       </div>
 
       {/* ── Price + CTA ── */}
-      <div className="px-6 pb-6 flex items-center justify-between">
-        <div>
+      <div className="px-6 pb-6 flex items-center justify-between gap-4">
+        <div className="shrink-0">
           <div
             className="text-[10px] tracking-[0.15em] uppercase mb-0.5"
             style={{ color: ap.textSecondary }}
@@ -236,27 +249,56 @@ function EmptyLegCard({ deal }: { deal: EmptyLegDeal }) {
           </div>
         </div>
 
-        <button
-          onClick={handleInquire}
-          className="group/btn flex items-center gap-2.5 px-5 py-2.5 text-[12px] tracking-[0.18em] uppercase transition-all duration-300"
-          style={{
-            border: `1px solid ${ap.borderAccent}`,
-            color: ap.accent,
-          }}
-          onMouseEnter={(e) => {
-            const el = e.currentTarget as HTMLButtonElement;
-            el.style.background = ap.accentTintLo;
-            el.style.borderColor = ap.borderAccentHi;
-          }}
-          onMouseLeave={(e) => {
-            const el = e.currentTarget as HTMLButtonElement;
-            el.style.background = "transparent";
-            el.style.borderColor = ap.borderAccent;
-          }}
-        >
-          <T id="air_inquire_btn" />
-          <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform" />
-        </button>
+        <div className="flex flex-col items-end gap-1 min-w-0">
+          {submitted ? (
+            <div
+              className="flex items-center gap-2 px-3 py-2 text-[11px] tracking-wide"
+              style={apStyles.successBox}
+            >
+              <T id="air_inquire_sent" />
+            </div>
+          ) : (
+            <button
+              onClick={handleInquire}
+              disabled={submitting}
+              className="group/btn flex items-center gap-2.5 px-5 py-2.5 text-[12px] tracking-[0.18em] uppercase transition-all duration-300"
+              style={{
+                border: `1px solid ${ap.borderAccent}`,
+                color: ap.accent,
+                opacity: submitting ? 0.6 : 1,
+                cursor: submitting ? "default" : "pointer",
+              }}
+              onMouseEnter={(e) => {
+                if (submitting) return;
+                const el = e.currentTarget as HTMLButtonElement;
+                el.style.background = ap.accentTintLo;
+                el.style.borderColor = ap.borderAccentHi;
+              }}
+              onMouseLeave={(e) => {
+                const el = e.currentTarget as HTMLButtonElement;
+                el.style.background = "transparent";
+                el.style.borderColor = ap.borderAccent;
+              }}
+            >
+              {submitting ? (
+                <>
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  <T id="air_inquire_sending" />
+                </>
+              ) : (
+                <>
+                  <T id="air_inquire_btn" />
+                  <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform" />
+                </>
+              )}
+            </button>
+          )}
+          {submitError && (
+            <span className="text-[10px] tracking-wide" style={{ color: ap.statusFillingText }}>
+              {submitError}
+            </span>
+          )}
+        </div>
       </div>
     </div>
   );

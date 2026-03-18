@@ -11,12 +11,14 @@ import {
   CalendarClock,
   Landmark,
   Luggage,
+  Loader2,
 } from "lucide-react";
 import {
   serviceClasses,
   airports,
   type ServiceClass,
 } from "./mock-data";
+import { airPassageService } from "./service";
 import { ap, apStyles } from "./theme";
 import { useLanguage } from "@/lib/language-context";
 import { T, useT, L, localize } from "@/components/T";
@@ -304,23 +306,41 @@ export function AirportDispatch() {
   const [passengerCount, setPassengerCount] = useState("");
   const [luggageCount, setLuggageCount]     = useState("");
   const [notes, setNotes]                   = useState("");
+  const [submitting, setSubmitting]         = useState(false);
   const [submitted, setSubmitted]           = useState(false);
+  const [dispatchError, setDispatchError]   = useState<string | null>(null);
+  const [confirmRef, setConfirmRef]         = useState<string | null>(null);
 
-  const handleRequest = () => {
-    console.log("[Air Passage — Airport Dispatch] Request Dispatch (placeholder):", {
-      serviceClass: selectedClass,
+  const handleRequest = async () => {
+    if (!selectedClass || submitting) return;
+    setSubmitting(true);
+    setDispatchError(null);
+
+    const serviceClassId = selectedClass as
+      | "executive-sedan"
+      | "luxury-van"
+      | "grand-cabin";
+
+    const res = await airPassageService.requestLimousineDispatch({
+      serviceClass:   serviceClassId,
       pickupAddress,
       dropoffAddress,
-      airportCode,
+      airportCode:    airportCode || undefined,
       pickupDate,
       pickupTime,
-      passengerCount,
-      luggageCount,
-      notes,
-      status: "beta-placeholder — not submitted to backend",
+      passengerCount: parseInt(passengerCount, 10) || 1,
+      luggageCount:   parseInt(luggageCount, 10)   || 0,
+      notes:          notes || undefined,
     });
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 5000);
+
+    setSubmitting(false);
+
+    if (res.ok && res.data) {
+      setSubmitted(true);
+      setConfirmRef(res.data.requestId);
+    } else {
+      setDispatchError(res.error ?? "Submission failed. Please try again.");
+    }
   };
 
   const isFormValid =
@@ -526,39 +546,69 @@ export function AirportDispatch() {
             {/* Submit / confirmation */}
             {submitted ? (
               <div
-                className="px-4 py-3.5 flex items-center gap-2.5"
+                className="px-4 py-3.5 space-y-1.5"
                 style={apStyles.successBox}
               >
-                <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: ap.successText }} />
-                <span className="text-[12px] tracking-wide leading-snug" style={{ color: ap.successText }}>
-                  <T id="air_dispatch_success" />
-                </span>
+                <div className="flex items-center gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: ap.successText }} />
+                  <span
+                    className="text-[12px] tracking-wide leading-snug"
+                    style={{ color: ap.successText }}
+                  >
+                    <T id="air_dispatch_success" />
+                  </span>
+                </div>
+                {confirmRef && (
+                  <div
+                    className="text-[10px] tracking-[0.14em] pl-6.5"
+                    style={{ color: ap.successText, opacity: 0.7 }}
+                  >
+                    Ref: {confirmRef}
+                  </div>
+                )}
               </div>
             ) : (
-              <button
-                onClick={handleRequest}
-                disabled={!isFormValid}
-                className="w-full py-4 text-[12px] tracking-[0.22em] uppercase transition-all duration-300"
-                style={
-                  isFormValid
-                    ? apStyles.btnPrimary
-                    : apStyles.btnDisabled
-                }
-                onMouseEnter={(e) => {
-                  if (!isFormValid) return;
-                  const el = e.currentTarget as HTMLButtonElement;
-                  el.style.background = ap.accentTintHi;
-                  el.style.borderColor = ap.borderAccentBright;
-                }}
-                onMouseLeave={(e) => {
-                  if (!isFormValid) return;
-                  const el = e.currentTarget as HTMLButtonElement;
-                  el.style.background = ap.accentTintMid;
-                  el.style.borderColor = ap.borderAccentHi;
-                }}
-              >
-                <T id="air_dispatch_submit_btn_request" />
-              </button>
+              <>
+                <button
+                  onClick={handleRequest}
+                  disabled={!isFormValid || submitting}
+                  className="w-full py-4 text-[12px] tracking-[0.22em] uppercase transition-all duration-300 flex items-center justify-center gap-2.5"
+                  style={
+                    isFormValid && !submitting
+                      ? apStyles.btnPrimary
+                      : apStyles.btnDisabled
+                  }
+                  onMouseEnter={(e) => {
+                    if (!isFormValid || submitting) return;
+                    const el = e.currentTarget as HTMLButtonElement;
+                    el.style.background = ap.accentTintHi;
+                    el.style.borderColor = ap.borderAccentBright;
+                  }}
+                  onMouseLeave={(e) => {
+                    if (!isFormValid || submitting) return;
+                    const el = e.currentTarget as HTMLButtonElement;
+                    el.style.background = ap.accentTintMid;
+                    el.style.borderColor = ap.borderAccentHi;
+                  }}
+                >
+                  {submitting ? (
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <T id="air_dispatch_submitting" />
+                    </>
+                  ) : (
+                    <T id="air_dispatch_submit_btn_request" />
+                  )}
+                </button>
+                {dispatchError && (
+                  <p
+                    className="text-[10px] text-center tracking-wide"
+                    style={{ color: ap.statusFillingText }}
+                  >
+                    {dispatchError}
+                  </p>
+                )}
+              </>
             )}
 
             <p className="text-[10px] text-center tracking-wide" style={{ color: ap.textDim }}>
