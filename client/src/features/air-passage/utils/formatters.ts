@@ -11,8 +11,12 @@
  * Format a USD integer as a dollar price string.
  * @example formatUsd(19800) // "$19,800"
  */
-export function formatUsd(amount: number): string {
-  return `$${amount.toLocaleString("en-US")}`;
+export function formatUsd(value: number): string {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0,
+  }).format(value);
 }
 
 /**
@@ -29,28 +33,24 @@ export function formatJPY(amount: number): string {
  * Calculate the member discount as a formatted percentage string.
  * @example formatSavings(19800, 34200) // "42%"
  */
-export function formatSavings(memberPrice: number, retailRef: number): string {
-  if (retailRef <= 0) return "—";
-  const pct = Math.round((1 - memberPrice / retailRef) * 100);
+export function formatSavings(memberPrice: number, retailPrice: number): string {
+  if (!retailPrice || retailPrice <= memberPrice) return "—";
+  const pct = Math.round(((retailPrice - memberPrice) / retailPrice) * 100);
   return `${pct}%`;
 }
 
 // ─── Date / Time ──────────────────────────────────────────────────────────────
 
 /**
- * Format a departure window from two ISO datetime strings into a compact display.
+ * Format a departure window from two ISO datetime strings into a locale-aware display.
  * @example formatDateRange("2026-03-22T08:00:00+09:00", "2026-03-22T11:00:00+09:00")
- *          // "Mar 22, 08:00 – 11:00"
+ *          // "3/22/2026, 8:00:00 AM – 3/22/2026, 11:00:00 AM"
  */
-export function formatDateRange(start: string, end: string): string {
-  const s = new Date(start);
-  const e = new Date(end);
+export function formatDateRange(startIso: string, endIso: string): string {
+  const start = new Date(startIso);
+  const end = new Date(endIso);
 
-  const date = s.toLocaleDateString("en-US", { month: "short", day: "numeric" });
-  const t1   = s.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: false });
-  const t2   = e.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: false });
-
-  return `${date}, ${t1} – ${t2}`;
+  return `${start.toLocaleString()} – ${end.toLocaleString()}`;
 }
 
 /**
