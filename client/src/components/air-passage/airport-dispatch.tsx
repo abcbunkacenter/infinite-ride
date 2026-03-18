@@ -4,104 +4,128 @@ import {
   Car,
   Clock,
   Users,
-  Luggage,
   MapPin,
   ChevronDown,
   CheckCircle2,
-  CircleDot,
+  StickyNote,
+  BriefcaseBusiness,
+  CalendarClock,
+  Landmark,
+  Luggage,
 } from "lucide-react";
-import { dispatchVehicles, airports, serviceAreasEN, serviceAreasJA, type DispatchVehicle } from "./mock-data";
+import {
+  serviceClasses,
+  airports,
+  type ServiceClass,
+} from "./mock-data";
 import { useLanguage } from "@/lib/language-context";
 import { T, useT, L, localize } from "@/components/T";
 
-function VehicleCard({
-  vehicle,
+function ServiceClassCard({
+  svc,
   selected,
   onSelect,
 }: {
-  vehicle: DispatchVehicle;
+  svc: ServiceClass;
   selected: boolean;
   onSelect: () => void;
 }) {
-  const typeKeyMap: Record<DispatchVehicle["type"], "air_dispatch_vehicle_type_sedan" | "air_dispatch_vehicle_type_suv" | "air_dispatch_vehicle_type_van" | "air_dispatch_vehicle_type_limousine"> = {
-    sedan: "air_dispatch_vehicle_type_sedan",
-    suv: "air_dispatch_vehicle_type_suv",
-    van: "air_dispatch_vehicle_type_van",
-    limousine: "air_dispatch_vehicle_type_limousine",
-  };
-
   return (
     <button
-      onClick={vehicle.available ? onSelect : undefined}
-      disabled={!vehicle.available}
-      className={`w-full text-left border transition-all duration-400 ${
-        !vehicle.available
-          ? "border-white/4 bg-[#181818] opacity-40 cursor-not-allowed"
-          : selected
-          ? "border-[#C8A951]/50 bg-[#C8A951]/5 shadow-[0_0_24px_rgba(200,169,81,0.08)]"
-          : "border-white/8 bg-[#1C1C1C] hover:border-white/20 hover:bg-[#202020]"
+      onClick={onSelect}
+      className={`w-full text-left border transition-all duration-400 group ${
+        selected
+          ? "border-[#C8A951]/60 bg-[#C8A951]/5 shadow-[0_0_32px_rgba(200,169,81,0.1)]"
+          : "border-white/8 bg-[#1C1C1C] hover:border-white/22 hover:bg-[#1F1F1F]"
       }`}
     >
       <div className="p-5">
+        {/* Header */}
         <div className="flex items-start justify-between mb-3">
-          <div>
-            <div className="text-sm text-[#F0EDE8] font-light tracking-wide mb-0.5">
-              <L en={vehicle.name} ja={vehicle.nameJa} />
-            </div>
-            <div className="text-[10px] text-[#8A8278] tracking-[0.12em] uppercase">
-              <T id={typeKeyMap[vehicle.type]} />
-            </div>
-          </div>
-          <div className="flex flex-col items-end gap-1.5">
-            {selected && vehicle.available && (
-              <CheckCircle2 className="w-4 h-4 text-[#C8A951]" />
-            )}
-            {!vehicle.available && (
-              <span className="text-[10px] text-[#8A8278] border border-white/10 px-2 py-0.5">
-                <T id="air_dispatch_unavailable" />
-              </span>
-            )}
-          </div>
-        </div>
-
-        <div className="flex items-center gap-4 mb-3">
-          <div className="flex items-center gap-1.5">
-            <Users className="w-3 h-3 text-[#8A8278]" />
-            <span className="text-[11px] text-[#8A8278]">
-            <L en={`Up to ${vehicle.capacity} pax`} ja={`最大${vehicle.capacity}名`} />
-          </span>
-          </div>
-          {vehicle.available && (
-            <div className="flex items-center gap-1.5">
-              <Clock className="w-3 h-3 text-[#8A8278]" />
-              <span className="text-[11px] text-[#8A8278]">
-                <L en={`~${vehicle.etaMinutes} min ETA`} ja={`約${vehicle.etaMinutes}分で到着`} />
-              </span>
-            </div>
-          )}
-        </div>
-
-        <div className="flex flex-wrap gap-1.5 mb-4">
-          {vehicle.featuresEN.map((feEN, i) => (
-            <span
-              key={feEN}
-              className="text-[10px] text-[#8A8278] border border-white/8 px-2 py-0.5 tracking-wide"
+          <div className="flex-1">
+            <div
+              className={`text-base font-light tracking-wide mb-0.5 transition-colors ${
+                selected ? "text-[#C8A951]" : "text-[#F0EDE8]"
+              }`}
+              style={{ fontFamily: "Playfair Display, serif" }}
             >
-              <L en={feEN} ja={vehicle.featuresJA[i]} />
-            </span>
-          ))}
+              <L en={svc.nameEN} ja={svc.nameJA} />
+            </div>
+            <div className="text-[11px] text-[#8A8278] font-light leading-snug">
+              <L en={svc.subtitleEN} ja={svc.subtitleJA} />
+            </div>
+          </div>
+          <div className="ml-3 shrink-0">
+            <div
+              className={`w-4 h-4 border-[1.5px] rounded-full transition-all mt-0.5 ${
+                selected
+                  ? "border-[#C8A951] bg-[#C8A951]"
+                  : "border-white/25"
+              }`}
+            />
+          </div>
         </div>
 
         <Separator className="bg-white/6 mb-3" />
 
+        {/* Capacity row */}
+        <div className="flex items-center gap-4 mb-3">
+          <div className="flex items-center gap-1.5">
+            <Users className="w-3 h-3 text-[#8A8278]" />
+            <span className="text-[11px] text-[#8A8278]">
+              <L en={`Up to ${svc.maxPax} pax`} ja={`最大${svc.maxPax}名`} />
+            </span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <Luggage className="w-3 h-3 text-[#8A8278]" />
+            <span className="text-[11px] text-[#8A8278]">
+              <L en={`Up to ${svc.maxLuggage} pieces`} ja={`最大${svc.maxLuggage}個`} />
+            </span>
+          </div>
+        </div>
+
+        {/* Features */}
+        <div className="flex flex-wrap gap-1.5 mb-3">
+          {svc.featuresEN.map((feEN, i) => (
+            <span
+              key={feEN}
+              className={`text-[10px] border px-2 py-0.5 tracking-wide transition-colors ${
+                selected
+                  ? "border-[#C8A951]/25 text-[#C8A951]/70"
+                  : "border-white/8 text-[#8A8278]"
+              }`}
+            >
+              <L en={feEN} ja={svc.featuresJA[i]} />
+            </span>
+          ))}
+        </div>
+
+        {/* Vehicle examples */}
+        <div className="mb-3">
+          <span className="text-[9px] text-[#8A8278]/60 tracking-[0.15em] uppercase mr-1.5">
+            <T id="air_dispatch_vehicle_examples" />:
+          </span>
+          <span className="text-[10px] text-[#8A8278]/80 italic font-light">
+            <L en={svc.vehicleExamplesEN} ja={svc.vehicleExamplesJA} />
+          </span>
+        </div>
+
+        <Separator className="bg-white/6 mb-3" />
+
+        {/* Price estimate */}
         <div className="flex items-baseline justify-between">
-          <span className="text-[10px] text-[#8A8278] tracking-[0.12em] uppercase"><T id="air_dispatch_base_rate" /></span>
+          <div className="flex items-center gap-1.5">
+            <span className="text-[9px] text-[#8A8278]/70 tracking-[0.14em] uppercase border border-white/10 px-1.5 py-0.5">
+              <T id="air_dispatch_estimate_label" />
+            </span>
+          </div>
           <span
-            className="text-lg font-light text-[#C8A951]"
+            className={`text-lg font-light transition-colors ${
+              selected ? "text-[#C8A951]" : "text-[#D4C9BB]"
+            }`}
             style={{ fontFamily: "Playfair Display, serif" }}
           >
-            ¥{vehicle.priceBase.toLocaleString()}
-            <span className="text-[11px] text-[#8A8278] ml-1">+¥{vehicle.pricePerKm}/km</span>
+            <L en={svc.estimateNoteEN} ja={svc.estimateNoteJA} />
           </span>
         </div>
       </div>
@@ -109,74 +133,86 @@ function VehicleCard({
   );
 }
 
-function SelectField({
-  label,
+function FieldLabel({
   icon: Icon,
-  options,
-  value,
-  onChange,
-  placeholder,
+  children,
 }: {
-  label: string;
   icon: React.ComponentType<{ className?: string }>;
-  options: { value: string; label: string }[];
-  value: string;
-  onChange: (v: string) => void;
-  placeholder: string;
+  children: React.ReactNode;
 }) {
   return (
-    <div>
-      <div className="flex items-center gap-1.5 mb-2">
-        <Icon className="w-3 h-3 text-[#8A8278]" />
-        <span className="text-[10px] text-[#8A8278] tracking-[0.15em] uppercase">{label}</span>
-      </div>
-      <div className="relative">
-        <select
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          className="w-full appearance-none bg-[#161616] border border-white/10 text-[#D4C9BB] text-sm font-light px-4 py-3 pr-8 focus:outline-none focus:border-[#C8A951]/40 transition-colors"
-        >
-          <option value="">{placeholder}</option>
-          {options.map((o) => (
-            <option key={o.value} value={o.value}>
-              {o.label}
-            </option>
-          ))}
-        </select>
-        <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#8A8278] pointer-events-none" />
-      </div>
+    <div className="flex items-center gap-1.5 mb-2">
+      <Icon className="w-3 h-3 text-[#8A8278]" />
+      <span className="text-[10px] text-[#8A8278] tracking-[0.15em] uppercase">{children}</span>
     </div>
   );
 }
 
-function InputField({
-  label,
-  icon: Icon,
-  type,
+function TextInput({
   value,
   onChange,
   placeholder,
 }: {
-  label: string;
-  icon: React.ComponentType<{ className?: string }>;
-  type: string;
   value: string;
   onChange: (v: string) => void;
   placeholder?: string;
 }) {
   return (
-    <div>
-      <div className="flex items-center gap-1.5 mb-2">
-        <Icon className="w-3 h-3 text-[#8A8278]" />
-        <span className="text-[10px] text-[#8A8278] tracking-[0.15em] uppercase">{label}</span>
-      </div>
-      <input
-        type={type}
+    <input
+      type="text"
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      placeholder={placeholder}
+      className="w-full bg-[#161616] border border-white/10 text-[#D4C9BB] text-sm font-light px-4 py-3 focus:outline-none focus:border-[#C8A951]/40 transition-colors placeholder:text-[#8A8278]/45"
+    />
+  );
+}
+
+function DateTimeInput({
+  type,
+  value,
+  onChange,
+}: {
+  type: "date" | "time";
+  value: string;
+  onChange: (v: string) => void;
+}) {
+  return (
+    <input
+      type={type}
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      className="w-full bg-[#161616] border border-white/10 text-[#D4C9BB] text-sm font-light px-4 py-3 focus:outline-none focus:border-[#C8A951]/40 transition-colors"
+    />
+  );
+}
+
+function SelectInput({
+  value,
+  onChange,
+  placeholder,
+  options,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  placeholder: string;
+  options: { value: string; label: string }[];
+}) {
+  return (
+    <div className="relative">
+      <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        placeholder={placeholder}
-        className="w-full bg-[#161616] border border-white/10 text-[#D4C9BB] text-sm font-light px-4 py-3 focus:outline-none focus:border-[#C8A951]/40 transition-colors placeholder:text-[#8A8278]/50"
-      />
+        className="w-full appearance-none bg-[#161616] border border-white/10 text-[#D4C9BB] text-sm font-light px-4 py-3 pr-8 focus:outline-none focus:border-[#C8A951]/40 transition-colors"
+      >
+        <option value="">{placeholder}</option>
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+      <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#8A8278] pointer-events-none" />
     </div>
   );
 }
@@ -185,59 +221,65 @@ export function AirportDispatch() {
   const { language } = useLanguage();
   const t = useT();
 
-  const [selectedVehicle, setSelectedVehicle] = useState<string | null>(null);
+  const [selectedClass, setSelectedClass] = useState<ServiceClass["id"] | null>(null);
+  const [pickupAddress, setPickupAddress] = useState("");
+  const [dropoffAddress, setDropoffAddress] = useState("");
+  const [airportCode, setAirportCode] = useState("");
   const [pickupDate, setPickupDate] = useState("");
   const [pickupTime, setPickupTime] = useState("");
-  const [pickupLocation, setPickupLocation] = useState("");
-  const [destinationAirport, setDestinationAirport] = useState("");
-  const [passengerCount, setPassengerCount] = useState("1");
-  const [luggage, setLuggage] = useState("");
+  const [passengerCount, setPassengerCount] = useState("");
+  const [luggageCount, setLuggageCount] = useState("");
   const [notes, setNotes] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSchedule = () => {
-    const vehicle = dispatchVehicles.find((v) => v.id === selectedVehicle);
-    console.log("[Air Passage — Airport Dispatch] Booking scheduled:", {
-      vehicle: vehicle?.nameJa,
+  const handleRequest = () => {
+    console.log("[Air Passage — Airport Dispatch] Request Dispatch (placeholder):", {
+      serviceClass: selectedClass,
+      pickupAddress,
+      dropoffAddress,
+      airportCode,
       pickupDate,
       pickupTime,
-      pickupLocation,
-      destinationAirport,
       passengerCount,
-      luggage,
+      luggageCount,
       notes,
-      status: "beta-placeholder",
+      status: "beta-placeholder — not submitted to backend",
     });
     setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 4000);
+    setTimeout(() => setSubmitted(false), 5000);
   };
 
   const isFormValid =
-    selectedVehicle && pickupDate && pickupTime && pickupLocation && destinationAirport;
+    selectedClass &&
+    pickupAddress.trim() &&
+    (dropoffAddress.trim() || airportCode) &&
+    pickupDate &&
+    passengerCount;
 
   const airportOptions = airports.map((a) => ({
     value: a.code,
     label: `${localize({ EN: a.nameEN, JA: a.nameJA }, language)}（${a.code}）`,
   }));
 
-  const passengerOptions = [1, 2, 3, 4, 5, 6].map((n) => ({
+  const passengerOptions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => ({
     value: String(n),
-    label: localize({ EN: `${n}`, JA: `${n}名` }, language),
+    label: localize({ EN: `${n} passenger${n > 1 ? "s" : ""}`, JA: `${n}名` }, language),
   }));
 
-  const luggageOptions = [
-    { value: "none", label: t("air_dispatch_luggage_none") },
-    { value: "light", label: t("air_dispatch_luggage_light") },
-    { value: "standard", label: t("air_dispatch_luggage_standard") },
-    { value: "heavy", label: t("air_dispatch_luggage_heavy") },
-  ];
+  const luggageOptions = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => ({
+    value: String(n),
+    label: localize({ EN: `${n} piece${n !== 1 ? "s" : ""}`, JA: `${n}個` }, language),
+  }));
 
   return (
     <div>
+      {/* Section header */}
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-2">
           <div className="w-5 h-px bg-[#C8A951]/50" />
-          <span className="text-[10px] text-[#C8A951]/70 tracking-[0.25em] uppercase"><T id="air_section_dispatch" /></span>
+          <span className="text-[10px] text-[#C8A951]/70 tracking-[0.25em] uppercase">
+            <T id="air_section_dispatch" />
+          </span>
         </div>
         <h2
           className="text-2xl font-light text-[#F0EDE8] tracking-wide mb-2"
@@ -250,139 +292,205 @@ export function AirportDispatch() {
         </p>
       </div>
 
+      {/* Shrine Schedule label — prominent callout */}
+      <div className="mb-7 flex items-start gap-3 border border-[#C8A951]/18 bg-[#C8A951]/4 px-5 py-4">
+        <Landmark className="w-4 h-4 text-[#C8A951]/60 mt-0.5 shrink-0" />
+        <div>
+          <div className="text-[11px] text-[#C8A951]/80 tracking-[0.18em] uppercase mb-1 font-medium">
+            <T id="air_dispatch_shrine_schedule" />
+          </div>
+          <div className="text-[12px] text-[#8A8278] font-light leading-relaxed">
+            <T id="air_dispatch_shrine_schedule_note" />
+          </div>
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 xl:grid-cols-5 gap-6">
+        {/* ── Form panel ── */}
         <div className="xl:col-span-2 border border-white/8 bg-[#1A1A1A]">
           <div className="px-6 pt-6 pb-4 border-b border-white/6">
-            <span className="text-[10px] text-[#C8A951]/70 tracking-[0.2em] uppercase"><T id="air_dispatch_booking_panel" /></span>
+            <span className="text-[10px] text-[#C8A951]/70 tracking-[0.2em] uppercase">
+              <T id="air_dispatch_booking_panel" />
+            </span>
           </div>
 
-          <div className="px-6 py-5 space-y-4">
-            <div className="grid grid-cols-2 gap-3">
-              <InputField
-                label={t("air_dispatch_pickup_date")}
-                icon={Clock}
-                type="date"
-                value={pickupDate}
-                onChange={setPickupDate}
-              />
-              <InputField
-                label={t("air_dispatch_pickup_time")}
-                icon={Clock}
-                type="time"
-                value={pickupTime}
-                onChange={setPickupTime}
-              />
-            </div>
-
-            <InputField
-              label={t("air_dispatch_pickup_location")}
-              icon={MapPin}
-              type="text"
-              value={pickupLocation}
-              onChange={setPickupLocation}
-              placeholder={t("air_dispatch_pickup_placeholder")}
-            />
-
-            <SelectField
-              label={t("air_dispatch_destination")}
-              icon={MapPin}
-              options={airportOptions}
-              value={destinationAirport}
-              onChange={setDestinationAirport}
-              placeholder={t("air_dispatch_select_placeholder")}
-            />
-
-            <div className="grid grid-cols-2 gap-3">
-              <SelectField
-                label={t("air_dispatch_passengers")}
-                icon={Users}
-                options={passengerOptions}
-                value={passengerCount}
-                onChange={setPassengerCount}
-                placeholder={t("air_dispatch_select_placeholder")}
-              />
-
-              <SelectField
-                label={t("air_dispatch_luggage")}
-                icon={Luggage}
-                options={luggageOptions}
-                value={luggage}
-                onChange={setLuggage}
-                placeholder={t("air_dispatch_select_placeholder")}
-              />
-            </div>
-
+          <div className="px-6 py-5 space-y-5">
+            {/* Pickup address */}
             <div>
-              <div className="flex items-center gap-1.5 mb-2">
-                <CircleDot className="w-3 h-3 text-[#8A8278]" />
-                <span className="text-[10px] text-[#8A8278] tracking-[0.15em] uppercase"><T id="air_dispatch_notes" /></span>
+              <FieldLabel icon={MapPin}>
+                <T id="air_dispatch_pickup_location" />
+              </FieldLabel>
+              <TextInput
+                value={pickupAddress}
+                onChange={setPickupAddress}
+                placeholder={t("air_dispatch_pickup_placeholder")}
+              />
+            </div>
+
+            {/* Drop-off address */}
+            <div>
+              <FieldLabel icon={MapPin}>
+                <T id="air_dispatch_dropoff_location" />
+              </FieldLabel>
+              <TextInput
+                value={dropoffAddress}
+                onChange={setDropoffAddress}
+                placeholder={t("air_dispatch_dropoff_placeholder")}
+              />
+            </div>
+
+            {/* Airport selector */}
+            <div>
+              <FieldLabel icon={Car}>
+                <T id="air_dispatch_destination" />
+              </FieldLabel>
+              <SelectInput
+                value={airportCode}
+                onChange={setAirportCode}
+                placeholder={t("air_dispatch_select_placeholder")}
+                options={airportOptions}
+              />
+            </div>
+
+            {/* Date + Time */}
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <FieldLabel icon={CalendarClock}>
+                  <T id="air_dispatch_pickup_date" />
+                </FieldLabel>
+                <DateTimeInput type="date" value={pickupDate} onChange={setPickupDate} />
               </div>
+              <div>
+                <FieldLabel icon={Clock}>
+                  <T id="air_dispatch_pickup_time" />
+                </FieldLabel>
+                <DateTimeInput type="time" value={pickupTime} onChange={setPickupTime} />
+              </div>
+            </div>
+
+            {/* Passengers + Luggage */}
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <FieldLabel icon={Users}>
+                  <T id="air_dispatch_passengers" />
+                </FieldLabel>
+                <SelectInput
+                  value={passengerCount}
+                  onChange={setPassengerCount}
+                  placeholder="—"
+                  options={passengerOptions}
+                />
+              </div>
+              <div>
+                <FieldLabel icon={BriefcaseBusiness}>
+                  <T id="air_dispatch_luggage_count" />
+                </FieldLabel>
+                <SelectInput
+                  value={luggageCount}
+                  onChange={setLuggageCount}
+                  placeholder="—"
+                  options={luggageOptions}
+                />
+              </div>
+            </div>
+
+            {/* Notes */}
+            <div>
+              <FieldLabel icon={StickyNote}>
+                <T id="air_dispatch_notes" />
+              </FieldLabel>
               <textarea
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 rows={2}
                 placeholder={t("air_dispatch_notes_placeholder")}
-                className="w-full bg-[#161616] border border-white/10 text-[#D4C9BB] text-sm font-light px-4 py-3 focus:outline-none focus:border-[#C8A951]/40 transition-colors placeholder:text-[#8A8278]/50 resize-none"
+                className="w-full bg-[#161616] border border-white/10 text-[#D4C9BB] text-sm font-light px-4 py-3 focus:outline-none focus:border-[#C8A951]/40 transition-colors placeholder:text-[#8A8278]/45 resize-none"
               />
             </div>
 
+            <Separator className="bg-white/6" />
+
+            {/* Submit */}
             {submitted ? (
-              <div className="border border-emerald-500/30 bg-emerald-500/5 px-4 py-3 flex items-center gap-2">
+              <div className="border border-emerald-500/30 bg-emerald-500/5 px-4 py-3.5 flex items-center gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span className="text-[12px] text-emerald-300 tracking-wide">
+                <span className="text-[12px] text-emerald-300 tracking-wide leading-snug">
                   <T id="air_dispatch_success" />
                 </span>
               </div>
             ) : (
               <button
-                onClick={handleSchedule}
+                onClick={handleRequest}
                 disabled={!isFormValid}
-                className={`w-full py-3.5 text-[12px] tracking-[0.2em] uppercase transition-all duration-300 ${
+                className={`w-full py-4 text-[12px] tracking-[0.22em] uppercase transition-all duration-300 ${
                   isFormValid
-                    ? "bg-[#C8A951]/15 border border-[#C8A951]/50 text-[#C8A951] hover:bg-[#C8A951]/22 hover:border-[#C8A951]/70"
-                    : "bg-white/3 border border-white/8 text-[#8A8278] cursor-not-allowed"
+                    ? "bg-[#C8A951]/15 border border-[#C8A951]/55 text-[#C8A951] hover:bg-[#C8A951]/22 hover:border-[#C8A951]/75"
+                    : "bg-white/3 border border-white/8 text-[#8A8278]/50 cursor-not-allowed"
                 }`}
               >
-                <T id="air_dispatch_submit_btn" />
+                <T id="air_dispatch_submit_btn_request" />
               </button>
             )}
 
-            <p className="text-[10px] text-[#8A8278]/50 text-center tracking-wide">
+            <p className="text-[10px] text-[#8A8278]/45 text-center tracking-wide leading-relaxed">
               <T id="air_dispatch_beta_note" />
             </p>
           </div>
         </div>
 
-        <div className="xl:col-span-3">
+        {/* ── Service class selection ── */}
+        <div className="xl:col-span-3 space-y-3">
           <div className="mb-4">
             <span className="text-[10px] text-[#8A8278] tracking-[0.18em] uppercase">
-              <T id="air_dispatch_select_vehicle" />
+              <T id="air_dispatch_service_class" />
             </span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {dispatchVehicles.map((vehicle) => (
-              <VehicleCard
-                key={vehicle.id}
-                vehicle={vehicle}
-                selected={selectedVehicle === vehicle.id}
-                onSelect={() =>
-                  setSelectedVehicle(
-                    selectedVehicle === vehicle.id ? null : vehicle.id
-                  )
-                }
-              />
-            ))}
+
+          {serviceClasses.map((svc) => (
+            <ServiceClassCard
+              key={svc.id}
+              svc={svc}
+              selected={selectedClass === svc.id}
+              onSelect={() =>
+                setSelectedClass(selectedClass === svc.id ? null : svc.id)
+              }
+            />
+          ))}
+
+          {/* Estimate disclaimer */}
+          <div className="border border-white/5 bg-[#161616] px-5 py-4 mt-2">
+            <div className="flex items-start gap-2.5">
+              <div className="w-1.5 h-1.5 bg-[#C8A951]/40 rounded-full mt-1.5 shrink-0" />
+              <div>
+                <div className="text-[10px] text-[#C8A951]/60 tracking-[0.15em] uppercase mb-1">
+                  <T id="air_dispatch_estimate_label" />
+                </div>
+                <p className="text-[11px] text-[#8A8278] font-light leading-relaxed">
+                  <T id="air_dispatch_estimate_note" />
+                </p>
+              </div>
+            </div>
           </div>
 
-          <div className="mt-5 border border-white/5 bg-[#161616] px-5 py-4">
-            <div className="text-[10px] text-[#8A8278] tracking-[0.15em] uppercase mb-2">
+          {/* Service areas */}
+          <div className="border border-white/5 bg-[#161616] px-5 py-4">
+            <div className="text-[10px] text-[#8A8278] tracking-[0.15em] uppercase mb-3">
               <T id="air_dispatch_service_areas" />
             </div>
-            <div className="grid grid-cols-2 gap-y-1.5">
-              {serviceAreasEN.map((areaEN, i) => (
-                <div key={areaEN} className="flex items-center gap-2">
-                  <div className="w-1 h-1 bg-[#C8A951]/50 rounded-full" />
-                  <span className="text-[11px] text-[#8A8278]"><L en={areaEN} ja={serviceAreasJA[i]} /></span>
+            <div className="grid grid-cols-2 gap-y-2">
+              {[
+                { en: "Tokyo / Kanagawa", ja: "東京・神奈川エリア" },
+                { en: "Osaka / Kyoto / Kobe", ja: "大阪・京都・神戸エリア" },
+                { en: "Fukuoka", ja: "福岡エリア" },
+                { en: "Nagoya", ja: "名古屋エリア" },
+                { en: "Sapporo", ja: "札幌エリア" },
+                { en: "Naha / Okinawa", ja: "那覇・沖縄本島" },
+              ].map(({ en, ja }) => (
+                <div key={en} className="flex items-center gap-2">
+                  <div className="w-1 h-1 bg-[#C8A951]/45 rounded-full shrink-0" />
+                  <span className="text-[11px] text-[#8A8278] font-light">
+                    <L en={en} ja={ja} />
+                  </span>
                 </div>
               ))}
             </div>

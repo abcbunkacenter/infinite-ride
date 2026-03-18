@@ -188,6 +188,104 @@ export const emptyLegDeals: EmptyLegDeal[] = [
   },
 ];
 
+export interface ServiceClass {
+  id: "executive-sedan" | "luxury-van" | "grand-cabin";
+  nameEN: string;
+  nameJA: string;
+  subtitleEN: string;
+  subtitleJA: string;
+  maxPax: number;
+  maxLuggage: number;
+  estimateFromJPY: number;
+  estimateNoteEN: string;
+  estimateNoteJA: string;
+  featuresEN: string[];
+  featuresJA: string[];
+  vehicleExamplesEN: string;
+  vehicleExamplesJA: string;
+}
+
+export const serviceClasses: ServiceClass[] = [
+  {
+    id: "executive-sedan",
+    nameEN: "Executive Sedan",
+    nameJA: "エグゼクティブ セダン",
+    subtitleEN: "Understated precision for solo or paired travel",
+    subtitleJA: "少人数の静謐な移動",
+    maxPax: 3,
+    maxLuggage: 3,
+    estimateFromJPY: 25000,
+    estimateNoteEN: "Estimate from ¥25,000",
+    estimateNoteJA: "¥25,000〜（目安）",
+    featuresEN: [
+      "Privacy partition",
+      "Chilled still water",
+      "Climate-controlled cabin",
+      "Silent ride",
+    ],
+    featuresJA: [
+      "プライバシー仕切り",
+      "冷水サービス",
+      "温度管理キャビン",
+      "静粛走行",
+    ],
+    vehicleExamplesEN: "Mercedes-Benz S-Class · Lexus LS",
+    vehicleExamplesJA: "メルセデス・ベンツ Sクラス · レクサス LS",
+  },
+  {
+    id: "luxury-van",
+    nameEN: "Luxury Van",
+    nameJA: "ラグジュアリー バン",
+    subtitleEN: "Individual lounge seating for groups",
+    subtitleJA: "グループ向けラウンジ仕様",
+    maxPax: 6,
+    maxLuggage: 8,
+    estimateFromJPY: 38000,
+    estimateNoteEN: "Estimate from ¥38,000",
+    estimateNoteJA: "¥38,000〜（目安）",
+    featuresEN: [
+      "Full-length partition",
+      "Individual reclining seats",
+      "8K rear monitor",
+      "USB-C all seats",
+    ],
+    featuresJA: [
+      "フルパーティション",
+      "独立リクライニングシート",
+      "8Kリアモニター",
+      "全席USB-C",
+    ],
+    vehicleExamplesEN: "Lexus LM 500h · Alphard Executive",
+    vehicleExamplesJA: "レクサス LM 500h · アルファード エグゼクティブ",
+  },
+  {
+    id: "grand-cabin",
+    nameEN: "Grand Cabin",
+    nameJA: "グランド キャビン",
+    subtitleEN: "Bespoke cabin for ceremonies and group arrivals",
+    subtitleJA: "セレモニー・グループ送迎専用",
+    maxPax: 10,
+    maxLuggage: 14,
+    estimateFromJPY: 58000,
+    estimateNoteEN: "Estimate from ¥58,000",
+    estimateNoteJA: "¥58,000〜（目安）",
+    featuresEN: [
+      "White glove arrival service",
+      "Butler on board",
+      "Bespoke interior",
+      "Airport meet & greet",
+    ],
+    featuresJA: [
+      "白手袋出迎えサービス",
+      "バトラー同乗",
+      "ビスポーク内装",
+      "空港出迎え付き",
+    ],
+    vehicleExamplesEN: "Custom Grand Cabin · Toyota Granace",
+    vehicleExamplesJA: "カスタム グランドキャビン · トヨタ グランエース",
+  },
+];
+
 export const dispatchVehicles: DispatchVehicle[] = [
   {
     id: "dv-001",

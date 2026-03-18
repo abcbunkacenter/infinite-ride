@@ -1898,6 +1898,66 @@ export const translations = {
     EN: "Premium",
     JA: "プレミアム",
   },
+  air_dispatch_dropoff_location: {
+    EN: "Drop-off Location",
+    JA: "降車場所",
+  },
+  air_dispatch_dropoff_placeholder: {
+    EN: "Hotel, residence, or venue address",
+    JA: "ホテル・ご自宅・施設名など",
+  },
+  air_dispatch_luggage_count: {
+    EN: "Luggage Pieces",
+    JA: "手荷物数",
+  },
+  air_dispatch_service_class: {
+    EN: "Service Class",
+    JA: "サービスクラス",
+  },
+  air_dispatch_shrine_schedule: {
+    EN: "Aligned to Shrine Schedule",
+    JA: "庵スケジュール連動",
+  },
+  air_dispatch_shrine_schedule_note: {
+    EN: "Dispatch windows are coordinated with the 叙兄雨男の庵 resort schedule.",
+    JA: "配車時間は叙兄雨男の庵のスケジュールと連動しております。",
+  },
+  air_dispatch_estimate_label: {
+    EN: "Estimate Only",
+    JA: "目安料金",
+  },
+  air_dispatch_estimate_note: {
+    EN: "Final pricing confirmed at dispatch. All estimates exclude tolls and surcharges.",
+    JA: "確定料金は配車確認時にご案内いたします。高速料金・諸経費は別途となります。",
+  },
+  air_dispatch_max_pax: {
+    EN: "Up to {n} pax",
+    JA: "最大{n}名",
+  },
+  air_dispatch_max_luggage: {
+    EN: "Up to {n} pieces",
+    JA: "最大{n}個",
+  },
+  air_dispatch_vehicle_examples: {
+    EN: "Vehicle examples",
+    JA: "車種例",
+  },
+  air_dispatch_submit_btn_request: {
+    EN: "Request Dispatch",
+    JA: "配車をリクエスト",
+  },
+  air_dispatch_class_executive: {
+    EN: "Executive Sedan",
+    JA: "エグゼクティブ セダン",
+  },
+  air_dispatch_class_van: {
+    EN: "Luxury Van",
+    JA: "ラグジュアリー バン",
+  },
+  air_dispatch_class_grand: {
+    EN: "Grand Cabin",
+    JA: "グランド キャビン",
+  },
 };
 
 export function t(key: TranslationKey, lang: Language): string {
