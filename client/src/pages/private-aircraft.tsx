@@ -16,6 +16,7 @@ import {
   ArrowRight,
   Sparkles
 } from "lucide-react";
+import { T, L } from "@/components/T";
 
 // Import aircraft images
 import hondaJetImage from "@assets/Honda HondaJet Elite.jpg";
@@ -27,49 +28,66 @@ export default function PrivateAircraft() {
   const aircraftFleet = [
     {
       id: 1,
-      name: "ホンダジェット エリート",
-      category: "light-jet",
-      capacity: "最大7名",
+      nameEN: "HondaJet Elite",
+      nameJA: "ホンダジェット エリート",
+      category: "light-jet" as const,
+      capacityEN: "Up to 7 pax",
+      capacityJA: "最大7名",
       range: "2,625km",
       cruiseSpeed: "778km/h",
-      features: ["最新エンジン技術", "燃費効率抜群", "静粛性キャビン", "日本製の誇り"],
-      routes: ["東京⇄札幌", "大阪⇄福岡", "名古屋⇄鹿児島"],
+      featuresEN: ["Advanced Engine Tech", "Fuel Efficient", "Quiet Cabin", "Japanese Craftsmanship"],
+      featuresJA: ["最新エンジン技術", "燃費効率抜群", "静粛性キャビン", "日本製の誇り"],
+      routesEN: ["Tokyo ⇄ Sapporo", "Osaka ⇄ Fukuoka", "Nagoya ⇄ Kagoshima"],
+      routesJA: ["東京⇄札幌", "大阪⇄福岡", "名古屋⇄鹿児島"],
       image: hondaJetImage
     },
     {
       id: 2,
-      name: "セスナ サイテーション CJ3+",
-      category: "light-jet", 
-      capacity: "最大9名",
+      nameEN: "Cessna Citation CJ3+",
+      nameJA: "セスナ サイテーション CJ3+",
+      category: "light-jet" as const,
+      capacityEN: "Up to 9 pax",
+      capacityJA: "最大9名",
       range: "3,580km",
       cruiseSpeed: "815km/h",
-      features: ["広々としたキャビン", "高速Wi-Fi", "プレミアムレザーシート", "先進アビオニクス"],
-      routes: ["東京⇄沖縄", "札幌⇄鹿児島", "仙台⇄那覇"],
+      featuresEN: ["Spacious Cabin", "High-Speed Wi-Fi", "Premium Leather Seats", "Advanced Avionics"],
+      featuresJA: ["広々としたキャビン", "高速Wi-Fi", "プレミアムレザーシート", "先進アビオニクス"],
+      routesEN: ["Tokyo ⇄ Okinawa", "Sapporo ⇄ Kagoshima", "Sendai ⇄ Naha"],
+      routesJA: ["東京⇄沖縄", "札幌⇄鹿児島", "仙台⇄那覇"],
       image: cessnaJetImage
     },
     {
       id: 3,
-      name: "エンブラエル フェノム 300",
-      category: "light-jet",
-      capacity: "最大10名",
-      range: "3,650km", 
+      nameEN: "Embraer Phenom 300",
+      nameJA: "エンブラエル フェノム 300",
+      category: "light-jet" as const,
+      capacityEN: "Up to 10 pax",
+      capacityJA: "最大10名",
+      range: "3,650km",
       cruiseSpeed: "839km/h",
-      features: ["最大キャビン容積", "ムードライティング", "エンターテイメントシステム", "最新安全装備"],
-      routes: ["東京⇄石垣島", "大阪⇄稚内", "福岡⇄根室"],
+      featuresEN: ["Largest Cabin Volume", "Mood Lighting", "Entertainment System", "Latest Safety Equipment"],
+      featuresJA: ["最大キャビン容積", "ムードライティング", "エンターテイメントシステム", "最新安全装備"],
+      routesEN: ["Tokyo ⇄ Ishigaki", "Osaka ⇄ Wakkanai", "Fukuoka ⇄ Nemuro"],
+      routesJA: ["東京⇄石垣島", "大阪⇄稚内", "福岡⇄根室"],
       image: embraerImage
     },
     {
       id: 4,
-      name: "セスナ サイテーション マスタング",
-      category: "very-light-jet",
-      capacity: "最大6名",
+      nameEN: "Cessna Citation Mustang",
+      nameJA: "セスナ サイテーション マスタング",
+      category: "very-light-jet" as const,
+      capacityEN: "Up to 6 pax",
+      capacityJA: "最大6名",
       range: "2,130km",
       cruiseSpeed: "630km/h",
-      features: ["コンパクト設計", "運航コスト効率", "短滑走路対応", "シンプル操作"],
-      routes: ["東京⇄広島", "大阪⇄青森", "名古屋⇄高知"],
+      featuresEN: ["Compact Design", "Cost-Efficient Operations", "Short Runway Capable", "Simple to Operate"],
+      featuresJA: ["コンパクト設計", "運航コスト効率", "短滑走路対応", "シンプル操作"],
+      routesEN: ["Tokyo ⇄ Hiroshima", "Osaka ⇄ Aomori", "Nagoya ⇄ Kochi"],
+      routesJA: ["東京⇄広島", "大阪⇄青森", "名古屋⇄高知"],
       image: cessnaMustangImage
     }
   ];
+
 
   return (
     <div className="min-h-screen bg-infinity-black text-white">
@@ -83,17 +101,16 @@ export default function PrivateAircraft() {
         
         <div className="relative z-10 max-w-7xl mx-auto px-6 text-center">
           <Badge className="mb-6 bg-gradient-gold text-infinity-black px-6 py-2 text-lg">
-            Phase 2: 空のリムジン
+            <T id="aircraft_badge" />
           </Badge>
           
           <h1 className="text-5xl md:text-7xl font-bold mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
-            <span className="block text-white">空の</span>
-            <span className="block metallic-text">無限体験</span>
+            <span className="block text-white"><T id="aircraft_hero_title_1" /></span>
+            <span className="block metallic-text"><T id="aircraft_hero_title_2" /></span>
           </h1>
           
           <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-4xl mx-auto leading-relaxed">
-            日本全国を結ぶ空のリムジンサービス。インフェネットライドから、あなたの望む目的地まで、
-            究極のプライベート空間で特別な旅をお楽しみください。
+            <T id="aircraft_hero_subtitle" />
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -102,7 +119,7 @@ export default function PrivateAircraft() {
               className="bg-gradient-gold text-infinity-black hover:gold-glow px-8 py-4 text-lg flex items-center space-x-2"
             >
               <Calendar className="w-5 h-5" />
-              <span>フライト予約</span>
+              <span><T id="aircraft_book_flight" /></span>
             </Button>
             <Button 
               size="lg"
@@ -110,7 +127,7 @@ export default function PrivateAircraft() {
               className="border-primary text-primary hover:bg-primary hover:text-primary-foreground px-8 py-4 text-lg flex items-center space-x-2"
             >
               <Mountain className="w-5 h-5" />
-              <span>叙兄雨男の庵</span>
+              <span><T id="aircraft_sanctuary" /></span>
             </Button>
           </div>
         </div>
@@ -122,25 +139,13 @@ export default function PrivateAircraft() {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
               <h2 className="text-4xl md:text-5xl font-bold mb-8" style={{ fontFamily: 'Playfair Display, serif' }}>
-                <span className="metallic-text">無限の旅路</span>
+                <span className="metallic-text"><T id="aircraft_story_title" /></span>
               </h2>
               
               <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
-                <p>
-                  2025年、インフェネットライドは単なる高級車シェアリングサービスを超越し、
-                  日本における究極の移動体験プラットフォームへと進化しました。
-                </p>
-                <p>
-                  Phase 2では、奄美大島の秘境「叙兄雨男の庵」を中心とした
-                  空のリムジン・シャトルサービスを開始。
-                  日本全国のどこからでも、あなたのプライベート空間で
-                  この特別なリゾートへと導きます。
-                </p>
-                <p>
-                  朝は東京の高級車で空港へ、昼は叙兄雨男の庵の清らかな空気を満喫し、
-                  夕刻には再び空のリムジンで次の目的地へ。
-                  これが、インフェネットライドが提案する「無限の移動体験」です。
-                </p>
+                <p><T id="aircraft_story_p1" /></p>
+                <p><T id="aircraft_story_p2" /></p>
+                <p><T id="aircraft_story_p3" /></p>
               </div>
             </div>
             
@@ -152,27 +157,27 @@ export default function PrivateAircraft() {
                       <Mountain className="w-8 h-8 text-infinity-black" />
                     </div>
                     <div>
-                      <h3 className="text-2xl font-bold metallic-text">叙兄雨男の庵</h3>
-                      <p className="text-muted-foreground">信州の隠れた楽園</p>
+                      <h3 className="text-2xl font-bold metallic-text"><T id="aircraft_sanctuary" /></h3>
+                      <p className="text-muted-foreground"><T id="aircraft_resort_sub" /></p>
                     </div>
                   </div>
                   
                   <div className="space-y-4">
                     <div className="flex items-center space-x-3">
                       <MapPin className="w-5 h-5 text-primary" />
-                      <span>奄美大島</span>
+                      <span><T id="aircraft_location_amami" /></span>
                     </div>
                     <div className="flex items-center space-x-3">
                       <Star className="w-5 h-5 text-primary" />
-                      <span>5つ星プライベートスイート</span>
+                      <span><T id="landing_aircraft_5star" /></span>
                     </div>
                     <div className="flex items-center space-x-3">
                       <Users className="w-5 h-5 text-primary" />
-                      <span>最大12名様まで貸切可能</span>
+                      <span><T id="landing_aircraft_capacity" /></span>
                     </div>
                     <div className="flex items-center space-x-3">
                       <Sparkles className="w-5 h-5 text-primary" />
-                      <span>専属コンシェルジュサービス</span>
+                      <span><T id="landing_aircraft_concierge" /></span>
                     </div>
                   </div>
                 </CardContent>
@@ -187,10 +192,10 @@ export default function PrivateAircraft() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
-              <span className="metallic-text">プライベートフリート</span>
+              <span className="metallic-text"><T id="aircraft_fleet_title" /></span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              最新鋭のプライベートジェットで、日本の空を自由に移動
+              <T id="aircraft_fleet_subtitle" />
             </p>
           </div>
           
@@ -200,16 +205,16 @@ export default function PrivateAircraft() {
                 <div className="aspect-video rounded-t-lg overflow-hidden">
                   <img 
                     src={aircraft.image} 
-                    alt={aircraft.name}
+                    alt={aircraft.nameEN}
                     className="w-full h-full object-cover"
                   />
                 </div>
                 
                 <CardHeader>
-                  <CardTitle className="text-xl metallic-text">{aircraft.name}</CardTitle>
+                  <CardTitle className="text-xl metallic-text"><L en={aircraft.nameEN} ja={aircraft.nameJA} /></CardTitle>
                   <Badge variant="outline" className="w-fit">
-                    {aircraft.category === "light-jet" ? "ライトジェット" : 
-                     aircraft.category === "very-light-jet" ? "超軽量ジェット" : "ジェット機"}
+                    {aircraft.category === "light-jet" ? <T id="aircraft_category_light_jet" /> : 
+                     <T id="aircraft_category_very_light_jet" />}
                   </Badge>
                 </CardHeader>
                 
@@ -218,44 +223,44 @@ export default function PrivateAircraft() {
                     <div>
                       <div className="flex items-center space-x-2 mb-1">
                         <Users className="w-4 h-4 text-primary" />
-                        <span className="text-muted-foreground">乗客数</span>
+                        <span className="text-muted-foreground"><T id="aircraft_capacity" /></span>
                       </div>
-                      <span className="font-semibold">{aircraft.capacity}</span>
+                      <span className="font-semibold"><L en={aircraft.capacityEN} ja={aircraft.capacityJA} /></span>
                     </div>
                     <div>
                       <div className="flex items-center space-x-2 mb-1">
                         <MapPin className="w-4 h-4 text-primary" />
-                        <span className="text-muted-foreground">航続距離</span>
+                        <span className="text-muted-foreground"><T id="aircraft_range" /></span>
                       </div>
                       <span className="font-semibold">{aircraft.range}</span>
                     </div>
                   </div>
                   
                   <div>
-                    <h4 className="font-semibold mb-2 text-primary">主要設備</h4>
+                    <h4 className="font-semibold mb-2 text-primary"><T id="vehicle_card_features" /></h4>
                     <div className="flex flex-wrap gap-1">
-                      {aircraft.features.map((feature, index) => (
+                      {aircraft.featuresEN.map((featureEN, index) => (
                         <Badge key={index} variant="secondary" className="text-xs">
-                          {feature}
+                          <L en={featureEN} ja={aircraft.featuresJA[index]} />
                         </Badge>
                       ))}
                     </div>
                   </div>
                   
                   <div>
-                    <h4 className="font-semibold mb-2 text-primary">人気ルート</h4>
+                    <h4 className="font-semibold mb-2 text-primary"><T id="aircraft_routes" /></h4>
                     <div className="space-y-1 text-sm">
-                      {aircraft.routes.map((route, index) => (
+                      {aircraft.routesEN.map((routeEN, index) => (
                         <div key={index} className="flex items-center space-x-2">
                           <ArrowRight className="w-3 h-3 text-muted-foreground" />
-                          <span>{route}</span>
+                          <span><L en={routeEN} ja={aircraft.routesJA[index]} /></span>
                         </div>
                       ))}
                     </div>
                   </div>
                   
                   <Button className="w-full bg-gradient-gold text-infinity-black hover:gold-glow">
-                    予約問い合わせ
+                    <T id="private_aircraft_inquiry" />
                   </Button>
                 </CardContent>
               </Card>
@@ -269,7 +274,7 @@ export default function PrivateAircraft() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
-              <span className="metallic-text">無限のサービス</span>
+              <span className="metallic-text"><T id="private_aircraft_service_title" /></span>
             </h2>
           </div>
           
@@ -279,10 +284,9 @@ export default function PrivateAircraft() {
                 <div className="w-16 h-16 bg-gradient-gold rounded-full flex items-center justify-center mx-auto mb-6">
                   <MapPin className="w-8 h-8 text-infinity-black" />
                 </div>
-                <h3 className="text-xl font-bold mb-4 metallic-text">ドア・トゥ・ドア</h3>
+                <h3 className="text-xl font-bold mb-4 metallic-text"><T id="private_aircraft_service1_title" /></h3>
                 <p className="text-muted-foreground">
-                  ご自宅から雲梅の森リゾートまで、シームレスな移動体験を提供。
-                  高級車でのお迎えからプライベートジェット、リゾート到着まで全てお任せください。
+                  <T id="private_aircraft_service1_desc" />
                 </p>
               </CardContent>
             </Card>
@@ -292,10 +296,9 @@ export default function PrivateAircraft() {
                 <div className="w-16 h-16 bg-gradient-gold rounded-full flex items-center justify-center mx-auto mb-6">
                   <Clock className="w-8 h-8 text-infinity-black" />
                 </div>
-                <h3 className="text-xl font-bold mb-4 metallic-text">24時間対応</h3>
+                <h3 className="text-xl font-bold mb-4 metallic-text"><T id="private_aircraft_service2_title" /></h3>
                 <p className="text-muted-foreground">
-                  いつでもお客様のご都合に合わせたフライトスケジュール。
-                  深夜でも早朝でも、プライベートターミナルから快適にご出発いただけます。
+                  <T id="private_aircraft_service2_desc" />
                 </p>
               </CardContent>
             </Card>
@@ -305,10 +308,9 @@ export default function PrivateAircraft() {
                 <div className="w-16 h-16 bg-gradient-gold rounded-full flex items-center justify-center mx-auto mb-6">
                   <Shield className="w-8 h-8 text-infinity-black" />
                 </div>
-                <h3 className="text-xl font-bold mb-4 metallic-text">最高級セキュリティ</h3>
+                <h3 className="text-xl font-bold mb-4 metallic-text"><T id="private_aircraft_service3_title" /></h3>
                 <p className="text-muted-foreground">
-                  国際基準を超える安全管理システム。経験豊富なパイロットと
-                  最新の機体メンテナンスで、安心してご利用いただけます。
+                  <T id="private_aircraft_service3_desc" />
                 </p>
               </CardContent>
             </Card>
@@ -321,17 +323,17 @@ export default function PrivateAircraft() {
         <div className="max-w-4xl mx-auto px-6 text-center">
           <Crown className="w-16 h-16 text-primary mx-auto mb-6" />
           <h2 className="text-4xl md:text-5xl font-bold mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
-            <span className="metallic-text">空の無限体験へ</span>
+            <span className="metallic-text"><T id="private_aircraft_cta_title" /></span>
           </h2>
           <p className="text-xl text-muted-foreground mb-8">
-            インフェネットライドメンバー限定。空のリムジンで新たな移動の次元を体験してください。
+            <T id="private_aircraft_cta_desc" />
           </p>
           <Button 
             size="lg"
             className="bg-gradient-gold text-infinity-black hover:gold-glow px-12 py-6 text-xl"
             onClick={() => window.location.href = '/invitation'}
           >
-            招待コードでメンバーになる
+            <T id="private_aircraft_cta_btn" />
           </Button>
         </div>
       </section>

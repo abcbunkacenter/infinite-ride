@@ -5,11 +5,14 @@ import { useAuth } from "@/hooks/useAuth";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { MobileNavigation } from "./mobile-navigation";
+import { LanguageSwitcher } from "./language-switcher";
+import { T, useT } from "./T";
 
 export function Navigation() {
   const { isAuthenticated, user } = useAuth();
   const [location] = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const t = useT();
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-infinity-black/90 backdrop-blur-md border-b border-primary/20">
@@ -18,54 +21,56 @@ export function Navigation() {
           <Link href="/" className="flex items-center space-x-3">
             <InfinityLogo />
             <span className="font-bold text-xl metallic-text" style={{ fontFamily: 'Playfair Display, serif' }}>
-              インフェネットライド
+              <T id="nav_brand" />
             </span>
           </Link>
           
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-6">
             {!isAuthenticated ? (
               <>
                 <Link href="/how-it-works" className="text-muted-foreground hover:text-primary transition-colors">
-                  仕組み
+                  <T id="nav_how_it_works" />
                 </Link>
                 <Link href="/browse-cars" className="text-muted-foreground hover:text-primary transition-colors">
-                  車両一覧を見る
+                  <T id="nav_browse_cars" />
                 </Link>
                 <Link href="/private-aircraft" className="text-muted-foreground hover:text-primary transition-colors">
-                  空のリムジン
+                  <T id="nav_private_aircraft" />
                 </Link>
                 <Link href="/air-passage" className="text-muted-foreground hover:text-primary transition-colors">
-                  Air Passage
+                  <T id="nav_air_passage" />
                 </Link>
                 <Link href="/invitation" className="text-muted-foreground hover:text-primary transition-colors">
-                  クラブ参加
+                  <T id="nav_invitation" />
                 </Link>
+                <LanguageSwitcher />
                 <Button 
                   onClick={() => window.location.href = '/api/login'}
                   className="bg-gradient-gold text-infinity-black hover:gold-glow"
                 >
-                  サインイン
+                  <T id="nav_sign_in" />
                 </Button>
               </>
             ) : (
               <>
                 <Link href="/" className="text-muted-foreground hover:text-primary transition-colors">
-                  ホーム
+                  <T id="nav_home" />
                 </Link>
                 {user?.userType === 'owner' || user?.userType === 'both' ? (
                   <Link href="/owner" className="text-muted-foreground hover:text-primary transition-colors">
-                    オーナーダッシュボード
+                    <T id="nav_owner_dashboard" />
                   </Link>
                 ) : null}
                 <Link href="/member" className="text-muted-foreground hover:text-primary transition-colors">
-                  メンバーポータル
+                  <T id="nav_member_portal" />
                 </Link>
+                <LanguageSwitcher />
                 <Button 
                   onClick={() => window.location.href = '/api/logout'}
                   variant="outline"
                   className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
                 >
-                  サインアウト
+                  <T id="nav_sign_out" />
                 </Button>
               </>
             )}
@@ -86,46 +91,48 @@ export function Navigation() {
               {!isAuthenticated ? (
                 <>
                   <Link href="/how-it-works" className="text-muted-foreground hover:text-primary transition-colors">
-                    仕組み
+                    <T id="nav_how_it_works" />
                   </Link>
                   <Link href="/browse-cars" className="text-muted-foreground hover:text-primary transition-colors">
-                    車両一覧を見る
+                    <T id="nav_browse_cars" />
                   </Link>
                   <Link href="/private-aircraft" className="text-muted-foreground hover:text-primary transition-colors">
-                    空のリムジン
+                    <T id="nav_private_aircraft" />
                   </Link>
                   <Link href="/air-passage" className="text-muted-foreground hover:text-primary transition-colors">
-                    Air Passage
+                    <T id="nav_air_passage" />
                   </Link>
                   <Link href="/invitation" className="text-muted-foreground hover:text-primary transition-colors">
-                    クラブ参加
+                    <T id="nav_invitation" />
                   </Link>
+                  <LanguageSwitcher className="self-start" />
                   <Button 
                     onClick={() => window.location.href = '/api/login'}
                     className="bg-gradient-gold text-infinity-black"
                   >
-                    サインイン
+                    <T id="nav_sign_in" />
                   </Button>
                 </>
               ) : (
                 <>
                   <Link href="/" className="text-muted-foreground hover:text-primary transition-colors">
-                    Home
+                    <T id="nav_home" />
                   </Link>
                   {user?.userType === 'owner' || user?.userType === 'both' ? (
                     <Link href="/owner" className="text-muted-foreground hover:text-primary transition-colors">
-                      Owner Dashboard
+                      <T id="nav_owner_dashboard" />
                     </Link>
                   ) : null}
                   <Link href="/member" className="text-muted-foreground hover:text-primary transition-colors">
-                    Member Portal
+                    <T id="nav_member_portal" />
                   </Link>
+                  <LanguageSwitcher className="self-start" />
                   <Button 
                     onClick={() => window.location.href = '/api/logout'}
                     variant="outline"
                     className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
                   >
-                    Sign Out
+                    <T id="nav_sign_out" />
                   </Button>
                 </>
               )}

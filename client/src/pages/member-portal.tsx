@@ -19,9 +19,10 @@ import { insertBookingSchema } from "@shared/schema";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { Car, Search, Filter, Calendar as CalendarIcon, MapPin, Star, Award } from "lucide-react";
-import type { Vehicle, Booking } from "@shared/schema";
+import type { Vehicle, Booking, InsertBooking } from "@shared/schema";
 import { z } from "zod";
 import { format } from "date-fns";
+import { T, useT } from "@/components/T";
 
 const bookingFormSchema = insertBookingSchema.extend({
   startDate: z.date(),
@@ -31,6 +32,7 @@ const bookingFormSchema = insertBookingSchema.extend({
 export default function MemberPortal() {
   const { user } = useAuth();
   const { toast } = useToast();
+  const t = useT();
   const [selectedVehicle, setSelectedVehicle] = useState<Vehicle | null>(null);
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
@@ -63,20 +65,20 @@ export default function MemberPortal() {
   });
 
   const bookingMutation = useMutation({
-    mutationFn: (data: any) => apiRequest("POST", "/api/bookings", data),
+    mutationFn: (data: InsertBooking) => apiRequest("POST", "/api/bookings", data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/bookings/mine"] });
       toast({
-        title: "Booking Submitted",
-        description: "Your booking request has been submitted for approval.",
+        title: t("member_booking_toast_title"),
+        description: t("member_booking_toast_desc"),
       });
       setIsBookingModalOpen(false);
       form.reset();
     },
     onError: (error) => {
       toast({
-        title: "Booking Failed",
-        description: "Failed to submit booking. Please try again.",
+        title: t("member_booking_error_title"),
+        description: t("member_booking_error_desc"),
         variant: "destructive",
       });
     },
@@ -137,9 +139,9 @@ export default function MemberPortal() {
           {/* Header */}
           <div className="mb-8">
             <h1 className="text-4xl font-bold mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>
-              Member <span className="metallic-text">Portal</span>
+              <T id="member_portal_title" /> <span className="metallic-text"><T id="member_portal_title_accent" /></span>
             </h1>
-            <p className="text-muted-foreground">Discover and book extraordinary vehicles</p>
+            <p className="text-muted-foreground"><T id="member_portal_subtitle" /></p>
           </div>
 
           {/* Member Stats */}
@@ -148,7 +150,7 @@ export default function MemberPortal() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-muted-foreground">Infinity Points</p>
+                    <p className="text-sm text-muted-foreground"><T id="home_points" /></p>
                     <p className="text-2xl font-bold text-primary">
                       {userPoints?.points?.toLocaleString() || '0'}
                     </p>
@@ -162,7 +164,7 @@ export default function MemberPortal() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-muted-foreground">Active Bookings</p>
+                    <p className="text-sm text-muted-foreground"><T id="member_active_bookings" /></p>
                     <p className="text-2xl font-bold">{activeBookings}</p>
                   </div>
                   <CalendarIcon className="h-8 w-8 text-primary" />
@@ -174,7 +176,7 @@ export default function MemberPortal() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-muted-foreground">Completed Trips</p>
+                    <p className="text-sm text-muted-foreground"><T id="member_completed_trips" /></p>
                     <p className="text-2xl font-bold">{completedTrips}</p>
                   </div>
                   <Car className="h-8 w-8 text-primary" />
@@ -186,7 +188,7 @@ export default function MemberPortal() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-muted-foreground">Member Tier</p>
+                    <p className="text-sm text-muted-foreground"><T id="home_member_tier" /></p>
                     <p className="text-2xl font-bold capitalize">
                       {user?.membershipTier || 'Bronze'}
                     </p>
@@ -204,7 +206,7 @@ export default function MemberPortal() {
                 <div className="relative">
                   <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
-                    placeholder="Search vehicles..."
+                    placeholder={t("member_search_placeholder")}
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     className="pl-10 bg-infinity-charcoal border-primary/30"
@@ -213,21 +215,21 @@ export default function MemberPortal() {
                 
                 <Select value={categoryFilter} onValueChange={setCategoryFilter}>
                   <SelectTrigger className="bg-infinity-charcoal border-primary/30">
-                    <SelectValue placeholder="Category" />
+                    <SelectValue placeholder={t("member_filter_all")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">All Categories</SelectItem>
-                    <SelectItem value="luxury">Luxury</SelectItem>
-                    <SelectItem value="sports">Sports</SelectItem>
-                    <SelectItem value="exotic">Exotic</SelectItem>
-                    <SelectItem value="premium">Premium</SelectItem>
+                    <SelectItem value="all"><T id="member_filter_all" /></SelectItem>
+                    <SelectItem value="luxury"><T id="member_filter_luxury" /></SelectItem>
+                    <SelectItem value="sports"><T id="member_filter_sports" /></SelectItem>
+                    <SelectItem value="exotic"><T id="member_filter_exotic" /></SelectItem>
+                    <SelectItem value="premium"><T id="member_filter_premium" /></SelectItem>
                   </SelectContent>
                 </Select>
                 
                 <div className="relative">
                   <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
-                    placeholder="Location..."
+                    placeholder={t("member_location_placeholder")}
                     value={locationFilter}
                     onChange={(e) => setLocationFilter(e.target.value)}
                     className="pl-10 bg-infinity-charcoal border-primary/30"
@@ -244,7 +246,7 @@ export default function MemberPortal() {
                   className="border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground"
                 >
                   <Filter className="h-4 w-4 mr-2" />
-                  Clear Filters
+                  <T id="member_clear_filters" />
                 </Button>
               </div>
             </CardContent>
@@ -254,21 +256,15 @@ export default function MemberPortal() {
           <div className="mb-8">
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-2xl font-bold" style={{ fontFamily: 'Playfair Display, serif' }}>
-                Available <span className="metallic-text">Vehicles</span>
+                <T id="member_available_title" /> <span className="metallic-text"><T id="member_available_title_accent" /></span>
               </h2>
-              <p className="text-muted-foreground">
-                {filteredVehicles.length} vehicle{filteredVehicles.length !== 1 ? 's' : ''} available
-              </p>
             </div>
             
             {filteredVehicles.length === 0 ? (
               <Card className="glass-card">
                 <CardContent className="p-12 text-center">
                   <Car className="h-16 w-16 text-muted-foreground mx-auto mb-4" />
-                  <h3 className="text-xl font-semibold mb-2">No vehicles found</h3>
-                  <p className="text-muted-foreground mb-6">
-                    Try adjusting your search criteria or filters.
-                  </p>
+                  <h3 className="text-xl font-semibold mb-2"><T id="member_no_vehicles" /></h3>
                   <Button 
                     onClick={() => {
                       setSearchTerm("");
@@ -278,7 +274,7 @@ export default function MemberPortal() {
                     variant="outline"
                     className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
                   >
-                    Clear All Filters
+                    <T id="member_clear_filters" />
                   </Button>
                 </CardContent>
               </Card>
@@ -299,17 +295,14 @@ export default function MemberPortal() {
           {/* My Bookings */}
           <div>
             <h2 className="text-2xl font-bold mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
-              My <span className="metallic-text">Bookings</span>
+              <T id="member_my_bookings_title" /> <span className="metallic-text"><T id="member_my_bookings_accent" /></span>
             </h2>
             
             {myBookings.length === 0 ? (
               <Card className="glass-card">
                 <CardContent className="p-8 text-center">
                   <CalendarIcon className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                  <h3 className="text-lg font-semibold mb-2">No bookings yet</h3>
-                  <p className="text-muted-foreground">
-                    Start exploring our fleet and book your first extraordinary experience.
-                  </p>
+                  <h3 className="text-lg font-semibold mb-2"><T id="member_no_bookings" /></h3>
                 </CardContent>
               </Card>
             ) : (
@@ -319,7 +312,7 @@ export default function MemberPortal() {
                     {myBookings.slice(0, 5).map((booking) => (
                       <div key={booking.id} className="flex items-center justify-between p-4 bg-infinity-charcoal rounded-lg">
                         <div>
-                          <h4 className="font-semibold">Booking #{booking.id}</h4>
+                          <h4 className="font-semibold"><T id="member_booking_id_prefix" />{booking.id}</h4>
                           <p className="text-sm text-muted-foreground">
                             {new Date(booking.startDate).toLocaleDateString()} - {new Date(booking.endDate).toLocaleDateString()}
                           </p>
@@ -335,7 +328,11 @@ export default function MemberPortal() {
                               'bg-red-500/20 text-red-400'
                             }`}
                           >
-                            {booking.status}
+                            {booking.status === 'pending' ? t("member_status_pending") :
+                           booking.status === 'confirmed' ? t("member_status_confirmed") :
+                           booking.status === 'active' ? t("member_status_active") :
+                           booking.status === 'completed' ? t("member_status_completed") :
+                           t("member_status_cancelled")}
                           </Badge>
                         </div>
                       </div>
@@ -371,36 +368,45 @@ export default function MemberPortal() {
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <Badge className="bg-primary/20 text-primary">
-                      {selectedVehicle.category.charAt(0).toUpperCase() + selectedVehicle.category.slice(1)}
+                      {(() => {
+                        const catMap: Record<string, "vehicle_category_luxury" | "vehicle_category_sports" | "vehicle_category_exotic" | "vehicle_category_premium"> = {
+                          luxury: "vehicle_category_luxury",
+                          sports: "vehicle_category_sports",
+                          exotic: "vehicle_category_exotic",
+                          premium: "vehicle_category_premium",
+                        };
+                        const catKey = catMap[selectedVehicle.category];
+                        return catKey ? <T id={catKey} /> : selectedVehicle.category;
+                      })()}
                     </Badge>
                     <div className="text-right">
                       <p className="text-2xl font-bold">${Number(selectedVehicle.dailyRate).toFixed(0)}</p>
-                      <p className="text-sm text-muted-foreground">per day</p>
+                      <p className="text-sm text-muted-foreground"><T id="member_per_day" /></p>
                     </div>
                   </div>
                   
                   <div className="space-y-2">
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Year:</span>
+                      <span className="text-muted-foreground"><T id="member_year" /></span>
                       <span>{selectedVehicle.year}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Color:</span>
+                      <span className="text-muted-foreground"><T id="member_color" /></span>
                       <span className="capitalize">{selectedVehicle.color}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Location:</span>
+                      <span className="text-muted-foreground"><T id="member_location_label" /></span>
                       <span>{selectedVehicle.location}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Rating:</span>
+                      <span className="text-muted-foreground"><T id="member_rating" /></span>
                       <div className="flex items-center">
                         <Star className="h-4 w-4 text-primary fill-current mr-1" />
                         <span>{Number(selectedVehicle.rating || 0).toFixed(1)}</span>
                       </div>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Total Trips:</span>
+                      <span className="text-muted-foreground"><T id="member_total_trips" /></span>
                       <span>{selectedVehicle.totalTrips}</span>
                     </div>
                   </div>
@@ -409,14 +415,14 @@ export default function MemberPortal() {
               
               {selectedVehicle.description && (
                 <div>
-                  <h3 className="font-semibold mb-2">Description</h3>
+                  <h3 className="font-semibold mb-2"><T id="member_description" /></h3>
                   <p className="text-muted-foreground">{selectedVehicle.description}</p>
                 </div>
               )}
               
               {selectedVehicle.features && selectedVehicle.features.length > 0 && (
                 <div>
-                  <h3 className="font-semibold mb-2">Features</h3>
+                  <h3 className="font-semibold mb-2"><T id="member_features" /></h3>
                   <div className="flex flex-wrap gap-2">
                     {selectedVehicle.features.map((feature, index) => (
                       <Badge key={index} variant="secondary">
@@ -436,14 +442,14 @@ export default function MemberPortal() {
                   className="flex-1 bg-gradient-gold text-infinity-black hover:gold-glow"
                   disabled={!selectedVehicle.isAvailable}
                 >
-                  {selectedVehicle.isAvailable ? 'Book Now' : 'Unavailable'}
+                  {selectedVehicle.isAvailable ? <T id="member_book_now" /> : <T id="member_unavailable" />}
                 </Button>
                 <Button 
                   variant="outline"
                   onClick={() => setIsDetailsModalOpen(false)}
                   className="border-primary/30"
                 >
-                  Close
+                  <T id="member_close" />
                 </Button>
               </div>
             </div>
@@ -456,7 +462,7 @@ export default function MemberPortal() {
         <DialogContent className="max-w-2xl bg-infinity-black border border-primary/20">
           <DialogHeader>
             <DialogTitle className="text-2xl metallic-text" style={{ fontFamily: 'Playfair Display, serif' }}>
-              Book {selectedVehicle?.make} {selectedVehicle?.model}
+              <T id="member_booking_modal_book" /> {selectedVehicle?.make} {selectedVehicle?.model}
             </DialogTitle>
           </DialogHeader>
           
@@ -468,7 +474,7 @@ export default function MemberPortal() {
                   name="startDate"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Start Date</FormLabel>
+                      <FormLabel><T id="member_booking_start_date" /></FormLabel>
                       <FormControl>
                         <Input
                           type="date"
@@ -487,7 +493,7 @@ export default function MemberPortal() {
                   name="endDate"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>End Date</FormLabel>
+                      <FormLabel><T id="member_booking_end_date" /></FormLabel>
                       <FormControl>
                         <Input
                           type="date"
@@ -507,11 +513,11 @@ export default function MemberPortal() {
                 name="notes"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Special Requests (Optional)</FormLabel>
+                    <FormLabel><T id="member_booking_notes" /></FormLabel>
                     <FormControl>
                       <Textarea 
                         {...field} 
-                        placeholder="Any special requests or notes for the owner..."
+                        placeholder={t("member_booking_notes")}
                         className="bg-infinity-charcoal border-primary/30"
                         rows={3}
                       />
@@ -523,22 +529,22 @@ export default function MemberPortal() {
               
               {selectedVehicle && (
                 <div className="p-4 bg-infinity-charcoal rounded-lg">
-                  <h3 className="font-semibold mb-2">Booking Summary</h3>
+                  <h3 className="font-semibold mb-2"><T id="member_booking_summary" /></h3>
                   <div className="space-y-1 text-sm">
                     <div className="flex justify-between">
-                      <span>Daily Rate:</span>
+                      <span><T id="member_daily_rate" /></span>
                       <span>${Number(selectedVehicle.dailyRate).toFixed(0)}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span>Duration:</span>
+                      <span><T id="member_duration_days" /></span>
                       <span>
                         {form.watch('startDate') && form.watch('endDate') 
                           ? Math.ceil((form.watch('endDate').getTime() - form.watch('startDate').getTime()) / (1000 * 60 * 60 * 24))
-                          : 1} day(s)
+                          : 1} <T id="member_days_unit" />
                       </span>
                     </div>
                     <div className="flex justify-between font-semibold text-primary border-t border-primary/30 pt-2">
-                      <span>Total:</span>
+                      <span><T id="member_total_amount" /></span>
                       <span>
                         ${form.watch('startDate') && form.watch('endDate') 
                           ? (Math.ceil((form.watch('endDate').getTime() - form.watch('startDate').getTime()) / (1000 * 60 * 60 * 24)) * Number(selectedVehicle.dailyRate)).toFixed(0)
@@ -556,14 +562,14 @@ export default function MemberPortal() {
                   onClick={() => setIsBookingModalOpen(false)}
                   className="flex-1"
                 >
-                  Cancel
+                  <T id="member_booking_cancel" />
                 </Button>
                 <Button 
                   type="submit" 
                   disabled={bookingMutation.isPending}
                   className="flex-1 bg-gradient-gold text-infinity-black hover:gold-glow"
                 >
-                  {bookingMutation.isPending ? "Submitting..." : "Submit Booking"}
+                  {bookingMutation.isPending ? <T id="member_booking_submitting" /> : <T id="member_booking_submit" />}
                 </Button>
               </div>
             </form>

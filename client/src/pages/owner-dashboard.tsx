@@ -17,8 +17,11 @@ import { insertVehicleSchema } from "@shared/schema";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { Car, DollarSign, TrendingUp, Calendar, Plus } from "lucide-react";
-import type { Vehicle, Booking } from "@shared/schema";
+import type { Vehicle, Booking, InsertVehicle } from "@shared/schema";
 import { z } from "zod";
+import { T, useT } from "@/components/T";
+
+type BookingWithVehicle = Booking & { vehicleMake?: string; vehicleModel?: string };
 
 const vehicleFormSchema = insertVehicleSchema.extend({
   features: z.string().transform((val) => val.split(',').map(s => s.trim()).filter(Boolean)),
@@ -28,13 +31,14 @@ const vehicleFormSchema = insertVehicleSchema.extend({
 export default function OwnerDashboard() {
   const { user } = useAuth();
   const { toast } = useToast();
+  const t = useT();
   const [isAddVehicleOpen, setIsAddVehicleOpen] = useState(false);
 
   const { data: vehicles = [] } = useQuery<Vehicle[]>({
     queryKey: ["/api/vehicles/mine"],
   });
 
-  const { data: bookings = [] } = useQuery<Booking[]>({
+  const { data: bookings = [] } = useQuery<BookingWithVehicle[]>({
     queryKey: ["/api/bookings/owner"],
   });
 
@@ -62,20 +66,20 @@ export default function OwnerDashboard() {
   });
 
   const addVehicleMutation = useMutation({
-    mutationFn: (data: any) => apiRequest("POST", "/api/vehicles", data),
+    mutationFn: (data: InsertVehicle) => apiRequest("POST", "/api/vehicles", data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/vehicles/mine"] });
       toast({
-        title: "Success",
-        description: "Vehicle added successfully!",
+        title: t("owner_success_title"),
+        description: t("owner_success_desc"),
       });
       setIsAddVehicleOpen(false);
       form.reset();
     },
     onError: (error) => {
       toast({
-        title: "Error",
-        description: "Failed to add vehicle. Please try again.",
+        title: t("owner_error_title"),
+        description: t("owner_error_desc"),
         variant: "destructive",
       });
     },
@@ -103,26 +107,25 @@ export default function OwnerDashboard() {
         <div className="pt-20 pb-12">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h1 className="text-4xl font-bold mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
-              Become a <span className="metallic-text">Vehicle Owner</span>
+              <T id="owner_become_title" /> <span className="metallic-text"><T id="owner_become_title_accent" /></span>
             </h1>
             <p className="text-xl text-muted-foreground mb-8">
-              Share your luxury vehicle with our exclusive community and start earning rewards.
+              <T id="owner_become_desc" />
             </p>
             <Button 
               onClick={() => {
-                // Update user type to both
                 apiRequest("PATCH", "/api/user/type", { userType: "both" })
                   .then(() => {
                     queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
                     toast({
-                      title: "Welcome to the Owner Program!",
-                      description: "You can now list your vehicles.",
+                      title: t("owner_welcome_program_title"),
+                      description: t("owner_welcome_program_desc"),
                     });
                   });
               }}
               className="bg-gradient-gold text-infinity-black hover:gold-glow px-8 py-3"
             >
-              Join as Owner
+              <T id="owner_join_btn" />
             </Button>
           </div>
         </div>
@@ -148,22 +151,22 @@ export default function OwnerDashboard() {
           <div className="flex items-center justify-between mb-8">
             <div>
               <h1 className="text-4xl font-bold mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>
-                Owner <span className="metallic-text">Dashboard</span>
+                <T id="owner_dashboard_title" /> <span className="metallic-text"><T id="owner_dashboard_title_accent" /></span>
               </h1>
-              <p className="text-muted-foreground">Manage your fleet and track performance</p>
+              <p className="text-muted-foreground"><T id="owner_dashboard_subtitle" /></p>
             </div>
             
             <Dialog open={isAddVehicleOpen} onOpenChange={setIsAddVehicleOpen}>
               <DialogTrigger asChild>
                 <Button className="bg-gradient-gold text-infinity-black hover:gold-glow">
                   <Plus className="mr-2 h-4 w-4" />
-                  Add Vehicle
+                  <T id="owner_add_vehicle" />
                 </Button>
               </DialogTrigger>
               <DialogContent className="max-w-2xl bg-infinity-black border border-primary/20 max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
                   <DialogTitle className="text-2xl metallic-text" style={{ fontFamily: 'Playfair Display, serif' }}>
-                    Add New Vehicle
+                    <T id="owner_add_new_vehicle_title" />
                   </DialogTitle>
                 </DialogHeader>
                 
@@ -174,11 +177,11 @@ export default function OwnerDashboard() {
                       name="vin"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>VIN番号</FormLabel>
+                          <FormLabel><T id="owner_form_vin" /></FormLabel>
                           <FormControl>
                             <Input 
                               {...field} 
-                              placeholder="17桁のVIN番号を入力"
+                              placeholder={t("owner_form_vin_placeholder")}
                               maxLength={17}
                               className="bg-infinity-charcoal border-primary/30 font-mono" 
                             />
@@ -194,7 +197,7 @@ export default function OwnerDashboard() {
                         name="make"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>メーカー</FormLabel>
+                            <FormLabel><T id="owner_form_make" /></FormLabel>
                             <FormControl>
                               <Input {...field} className="bg-infinity-charcoal border-primary/30" />
                             </FormControl>
@@ -208,7 +211,7 @@ export default function OwnerDashboard() {
                         name="model"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>モデル</FormLabel>
+                            <FormLabel><T id="owner_form_model" /></FormLabel>
                             <FormControl>
                               <Input {...field} className="bg-infinity-charcoal border-primary/30" />
                             </FormControl>
@@ -224,7 +227,7 @@ export default function OwnerDashboard() {
                         name="year"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Year</FormLabel>
+                            <FormLabel><T id="member_year" /></FormLabel>
                             <FormControl>
                               <Input 
                                 type="number" 
@@ -243,7 +246,7 @@ export default function OwnerDashboard() {
                         name="color"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Color</FormLabel>
+                            <FormLabel><T id="member_color" /></FormLabel>
                             <FormControl>
                               <Input {...field} className="bg-infinity-charcoal border-primary/30" />
                             </FormControl>
@@ -257,7 +260,7 @@ export default function OwnerDashboard() {
                         name="category"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Category</FormLabel>
+                            <FormLabel><T id="owner_form_category" /></FormLabel>
                             <Select onValueChange={field.onChange} defaultValue={field.value}>
                               <FormControl>
                                 <SelectTrigger className="bg-infinity-charcoal border-primary/30">
@@ -265,10 +268,10 @@ export default function OwnerDashboard() {
                                 </SelectTrigger>
                               </FormControl>
                               <SelectContent>
-                                <SelectItem value="luxury">Luxury</SelectItem>
-                                <SelectItem value="sports">Sports</SelectItem>
-                                <SelectItem value="exotic">Exotic</SelectItem>
-                                <SelectItem value="premium">Premium</SelectItem>
+                                <SelectItem value="luxury"><T id="member_filter_luxury" /></SelectItem>
+                                <SelectItem value="sports"><T id="member_filter_sports" /></SelectItem>
+                                <SelectItem value="exotic"><T id="member_filter_exotic" /></SelectItem>
+                                <SelectItem value="premium"><T id="member_filter_premium" /></SelectItem>
                               </SelectContent>
                             </Select>
                             <FormMessage />
@@ -283,7 +286,7 @@ export default function OwnerDashboard() {
                         name="dailyRate"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Daily Rate ($)</FormLabel>
+                            <FormLabel><T id="owner_form_daily_rate" /></FormLabel>
                             <FormControl>
                               <Input 
                                 type="number" 
@@ -302,7 +305,7 @@ export default function OwnerDashboard() {
                         name="location"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Location</FormLabel>
+                            <FormLabel><T id="member_location_label" /></FormLabel>
                             <FormControl>
                               <Input {...field} className="bg-infinity-charcoal border-primary/30" />
                             </FormControl>
@@ -317,7 +320,7 @@ export default function OwnerDashboard() {
                       name="description"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Description</FormLabel>
+                          <FormLabel><T id="member_description" /></FormLabel>
                           <FormControl>
                             <Textarea 
                               {...field} 
@@ -335,11 +338,11 @@ export default function OwnerDashboard() {
                       name="features"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Features (comma-separated)</FormLabel>
+                          <FormLabel><T id="owner_form_features" /></FormLabel>
                           <FormControl>
                             <Input 
                               {...field} 
-                              placeholder="GPS, Bluetooth, Leather Seats, etc."
+                              placeholder={t("owner_features_placeholder")}
                               className="bg-infinity-charcoal border-primary/30" 
                             />
                           </FormControl>
@@ -353,7 +356,7 @@ export default function OwnerDashboard() {
                       name="images"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Image URLs (comma-separated)</FormLabel>
+                          <FormLabel><T id="owner_form_images" /></FormLabel>
                           <FormControl>
                             <Textarea 
                               {...field} 
@@ -374,14 +377,14 @@ export default function OwnerDashboard() {
                         onClick={() => setIsAddVehicleOpen(false)}
                         className="flex-1"
                       >
-                        Cancel
+                        <T id="member_booking_cancel" />
                       </Button>
                       <Button 
                         type="submit" 
                         disabled={addVehicleMutation.isPending}
                         className="flex-1 bg-gradient-gold text-infinity-black hover:gold-glow"
                       >
-                        {addVehicleMutation.isPending ? "Adding..." : "Add Vehicle"}
+                        {addVehicleMutation.isPending ? <T id="owner_adding_vehicle" /> : <T id="owner_add_vehicle" />}
                       </Button>
                     </div>
                   </form>
@@ -396,7 +399,7 @@ export default function OwnerDashboard() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-muted-foreground">Total Vehicles</p>
+                    <p className="text-sm text-muted-foreground"><T id="owner_total_vehicles" /></p>
                     <p className="text-2xl font-bold">{vehicles.length}</p>
                   </div>
                   <Car className="h-8 w-8 text-primary" />
@@ -408,8 +411,8 @@ export default function OwnerDashboard() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-muted-foreground">Total Earnings</p>
-                    <p className="text-2xl font-bold">${totalEarnings.toLocaleString()}</p>
+                    <p className="text-sm text-muted-foreground"><T id="owner_total_earnings" /></p>
+                    <p className="text-2xl font-bold">¥{totalEarnings.toLocaleString()}</p>
                   </div>
                   <DollarSign className="h-8 w-8 text-primary" />
                 </div>
@@ -420,7 +423,7 @@ export default function OwnerDashboard() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-muted-foreground">Active Bookings</p>
+                    <p className="text-sm text-muted-foreground"><T id="member_active_bookings" /></p>
                     <p className="text-2xl font-bold">{activeBookings}</p>
                   </div>
                   <Calendar className="h-8 w-8 text-primary" />
@@ -432,7 +435,7 @@ export default function OwnerDashboard() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-muted-foreground">Infinity Points</p>
+                    <p className="text-sm text-muted-foreground"><T id="home_points" /></p>
                     <p className="text-2xl font-bold text-primary">
                       {userPoints?.points?.toLocaleString() || '0'}
                     </p>
@@ -446,22 +449,19 @@ export default function OwnerDashboard() {
           {/* My Vehicles */}
           <div className="mb-8">
             <h2 className="text-2xl font-bold mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
-              My <span className="metallic-text">Vehicles</span>
+              <T id="owner_my_vehicles_title" /> <span className="metallic-text"><T id="owner_my_vehicles_accent" /></span>
             </h2>
             
             {vehicles.length === 0 ? (
               <Card className="glass-card">
                 <CardContent className="p-12 text-center">
                   <Car className="h-16 w-16 text-muted-foreground mx-auto mb-4" />
-                  <h3 className="text-xl font-semibold mb-2">No vehicles listed yet</h3>
-                  <p className="text-muted-foreground mb-6">
-                    Start earning by adding your first luxury vehicle to the platform.
-                  </p>
+                  <h3 className="text-xl font-semibold mb-2"><T id="owner_no_vehicles" /></h3>
                   <Button 
                     onClick={() => setIsAddVehicleOpen(true)}
                     className="bg-gradient-gold text-infinity-black hover:gold-glow"
                   >
-                    Add Your First Vehicle
+                    <T id="owner_add_vehicle" />
                   </Button>
                 </CardContent>
               </Card>
@@ -473,17 +473,15 @@ export default function OwnerDashboard() {
                     vehicle={vehicle}
                     showOwnerControls={true}
                     onEdit={(vehicle) => {
-                      // TODO: Implement edit functionality
                       toast({
-                        title: "Coming Soon",
-                        description: "Vehicle editing will be available soon.",
+                        title: t("owner_coming_soon_title"),
+                        description: t("owner_coming_soon_desc"),
                       });
                     }}
                     onViewDetails={(vehicle) => {
-                      // TODO: Implement view details
                       toast({
-                        title: "Vehicle Details",
-                        description: `Viewing details for ${vehicle.make} ${vehicle.model}`,
+                        title: t("owner_vehicle_details_title"),
+                        description: `${vehicle.make} ${vehicle.model}`,
                       });
                     }}
                   />
@@ -495,17 +493,14 @@ export default function OwnerDashboard() {
           {/* Recent Bookings */}
           <div>
             <h2 className="text-2xl font-bold mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
-              Recent <span className="metallic-text">Bookings</span>
+              <T id="owner_recent_bookings_title" /> <span className="metallic-text"><T id="owner_recent_bookings_accent" /></span>
             </h2>
             
             {bookings.length === 0 ? (
               <Card className="glass-card">
                 <CardContent className="p-8 text-center">
                   <Calendar className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                  <h3 className="text-lg font-semibold mb-2">No bookings yet</h3>
-                  <p className="text-muted-foreground">
-                    Bookings will appear here once members start reserving your vehicles.
-                  </p>
+                  <h3 className="text-lg font-semibold mb-2"><T id="owner_no_bookings" /></h3>
                 </CardContent>
               </Card>
             ) : (
@@ -516,7 +511,7 @@ export default function OwnerDashboard() {
                       <div key={booking.id} className="flex items-center justify-between p-4 bg-infinity-charcoal rounded-lg">
                         <div>
                           <h4 className="font-semibold">
-                            {(booking as any).vehicleMake} {(booking as any).vehicleModel}
+                            {booking.vehicleMake} {booking.vehicleModel}
                           </h4>
                           <p className="text-sm text-muted-foreground">
                             {new Date(booking.startDate).toLocaleDateString()} - {new Date(booking.endDate).toLocaleDateString()}
@@ -524,13 +519,17 @@ export default function OwnerDashboard() {
                         </div>
                         <div className="text-right">
                           <p className="font-semibold">${Number(booking.totalAmount).toFixed(0)}</p>
-                          <p className={`text-sm capitalize ${
+                          <p className={`text-sm ${
                             booking.status === 'completed' ? 'text-green-400' :
                             booking.status === 'confirmed' ? 'text-blue-400' :
                             booking.status === 'active' ? 'text-yellow-400' :
                             'text-muted-foreground'
                           }`}>
-                            {booking.status}
+                            {booking.status === 'pending' ? t("owner_booking_status_pending") :
+                             booking.status === 'confirmed' ? t("owner_booking_status_confirmed") :
+                             booking.status === 'active' ? t("owner_booking_status_active") :
+                             booking.status === 'completed' ? t("owner_booking_status_completed") :
+                             t("owner_booking_status_cancelled")}
                           </p>
                         </div>
                       </div>

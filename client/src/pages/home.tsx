@@ -7,9 +7,11 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "wouter";
 import { Car, Users, TrendingUp, Award, ArrowRight } from "lucide-react";
 import type { Vehicle } from "@shared/schema";
+import { T, useT } from "@/components/T";
 
 export default function Home() {
   const { user } = useAuth();
+  const t = useT();
   
   const { data: vehicles = [] } = useQuery<Vehicle[]>({
     queryKey: ["/api/vehicles"],
@@ -30,10 +32,10 @@ export default function Home() {
           {/* Welcome Section */}
           <div className="mb-12">
             <h1 className="text-4xl md:text-5xl font-bold mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
-              Welcome back, <span className="metallic-text">{user?.firstName || 'Member'}</span>
+              <T id="home_welcome" /> <span className="metallic-text">{user?.firstName || t("home_member_default")}</span>
             </h1>
             <p className="text-xl text-muted-foreground">
-              Your gateway to extraordinary automotive experiences
+              <T id="home_subtitle" />
             </p>
           </div>
 
@@ -43,7 +45,7 @@ export default function Home() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-muted-foreground">Your Points</p>
+                    <p className="text-sm text-muted-foreground"><T id="home_points" /></p>
                     <p className="text-2xl font-bold text-primary">
                       {userPoints?.points?.toLocaleString() || '0'}
                     </p>
@@ -57,7 +59,7 @@ export default function Home() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-muted-foreground">Available Vehicles</p>
+                    <p className="text-sm text-muted-foreground"><T id="home_available_vehicles" /></p>
                     <p className="text-2xl font-bold">{vehicles.length}</p>
                   </div>
                   <Car className="h-8 w-8 text-primary" />
@@ -69,7 +71,7 @@ export default function Home() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-muted-foreground">Member Tier</p>
+                    <p className="text-sm text-muted-foreground"><T id="home_member_tier" /></p>
                     <p className="text-2xl font-bold capitalize">
                       {user?.membershipTier || 'Bronze'}
                     </p>
@@ -83,7 +85,7 @@ export default function Home() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-muted-foreground">Community</p>
+                    <p className="text-sm text-muted-foreground"><T id="home_community" /></p>
                     <p className="text-2xl font-bold">2,847</p>
                   </div>
                   <Users className="h-8 w-8 text-primary" />
@@ -98,17 +100,17 @@ export default function Home() {
             <Card className="glass-card hover-lift group">
               <CardHeader>
                 <CardTitle className="flex items-center justify-between">
-                  <span style={{ fontFamily: 'Playfair Display, serif' }}>Browse & Book</span>
+                  <span style={{ fontFamily: 'Playfair Display, serif' }}><T id="home_browse_book" /></span>
                   <ArrowRight className="h-5 w-5 text-primary group-hover:translate-x-1 transition-transform" />
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground mb-4">
-                  Explore our exclusive fleet of luxury vehicles and book your next extraordinary experience.
+                  <T id="home_browse_book_desc" />
                 </p>
                 <Link href="/member">
                   <Button className="bg-gradient-gold text-infinity-black hover:gold-glow">
-                    Member Portal
+                    <T id="nav_member_portal" />
                   </Button>
                 </Link>
               </CardContent>
@@ -119,17 +121,17 @@ export default function Home() {
               <Card className="glass-card hover-lift group">
                 <CardHeader>
                   <CardTitle className="flex items-center justify-between">
-                    <span style={{ fontFamily: 'Playfair Display, serif' }}>Owner Dashboard</span>
+                    <span style={{ fontFamily: 'Playfair Display, serif' }}><T id="home_owner_dashboard" /></span>
                     <ArrowRight className="h-5 w-5 text-primary group-hover:translate-x-1 transition-transform" />
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground mb-4">
-                    Manage your vehicles, track earnings, and monitor your fleet performance.
+                    <T id="home_owner_dashboard_desc" />
                   </p>
                   <Link href="/owner">
                     <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
-                      Owner Dashboard
+                      <T id="nav_owner_dashboard" />
                     </Button>
                   </Link>
                 </CardContent>
@@ -141,17 +143,17 @@ export default function Home() {
               <Card className="glass-card hover-lift group">
                 <CardHeader>
                   <CardTitle className="flex items-center justify-between">
-                    <span style={{ fontFamily: 'Playfair Display, serif' }}>Become an Owner</span>
+                    <span style={{ fontFamily: 'Playfair Display, serif' }}><T id="home_become_owner" /></span>
                     <ArrowRight className="h-5 w-5 text-primary group-hover:translate-x-1 transition-transform" />
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground mb-4">
-                    Share your luxury vehicle with our exclusive community and earn rewards.
+                    <T id="home_become_owner_desc" />
                   </p>
                   <Link href="/owner">
                     <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
-                      List Your Vehicle
+                      <T id="home_list_vehicle" />
                     </Button>
                   </Link>
                 </CardContent>
@@ -164,11 +166,11 @@ export default function Home() {
             <div>
               <div className="flex items-center justify-between mb-8">
                 <h2 className="text-3xl font-bold" style={{ fontFamily: 'Playfair Display, serif' }}>
-                  Featured <span className="metallic-text">Vehicles</span>
+                  <T id="home_featured_vehicles" /> <span className="metallic-text"><T id="home_featured_vehicles_accent" /></span>
                 </h2>
                 <Link href="/member">
                   <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
-                    View All
+                    <T id="home_view_all" />
                   </Button>
                 </Link>
               </div>
@@ -183,7 +185,16 @@ export default function Home() {
                         className="w-full h-48 object-cover"
                       />
                       <Badge className="absolute top-4 right-4 bg-primary/20 text-primary">
-                        {vehicle.category.charAt(0).toUpperCase() + vehicle.category.slice(1)}
+                        {(() => {
+                          const catMap: Record<string, "vehicle_category_luxury" | "vehicle_category_sports" | "vehicle_category_exotic" | "vehicle_category_premium"> = {
+                            luxury: "vehicle_category_luxury",
+                            sports: "vehicle_category_sports",
+                            exotic: "vehicle_category_exotic",
+                            premium: "vehicle_category_premium",
+                          };
+                          const catKey = catMap[vehicle.category];
+                          return catKey ? <T id={catKey} /> : vehicle.category;
+                        })()}
                       </Badge>
                     </div>
                     <CardContent className="p-6">
@@ -193,11 +204,11 @@ export default function Home() {
                       <p className="text-muted-foreground mb-4">{vehicle.location}</p>
                       <div className="flex items-center justify-between">
                         <span className="text-sm text-muted-foreground">
-                          ${Number(vehicle.dailyRate).toFixed(0)}/day
+                          ¥{Number(vehicle.dailyRate).toFixed(0)}<T id="home_per_day" />
                         </span>
                         <Link href="/member">
                           <Button size="sm" className="bg-infinity-charcoal hover:bg-primary hover:text-primary-foreground">
-                            View Details
+                            <T id="home_view_details" />
                           </Button>
                         </Link>
                       </div>

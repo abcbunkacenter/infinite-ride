@@ -2,9 +2,11 @@ import { useState } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, X, Car, Plane, Users, HelpCircle, LogIn } from "lucide-react";
+import { Menu, Car, Plane, Users, HelpCircle, LogIn } from "lucide-react";
 import { InfinityLogo } from "@/lib/infinity-logo";
 import { useAuth } from "@/hooks/useAuth";
+import { LanguageSwitcher } from "./language-switcher";
+import { T } from "./T";
 
 export function MobileNavigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -33,47 +35,52 @@ export function MobileNavigation() {
           <div className="flex items-center space-x-3 pb-6 border-b border-primary/20">
             <InfinityLogo className="w-8 h-8" />
             <span className="font-bold text-lg metallic-text" style={{ fontFamily: 'Playfair Display, serif' }}>
-              インフェネットライド
+              <T id="nav_brand" />
             </span>
           </div>
 
+          {/* Language switcher */}
+          <div className="pt-4 pb-2">
+            <LanguageSwitcher />
+          </div>
+
           {/* Navigation Items */}
-          <nav className="flex-1 pt-6">
+          <nav className="flex-1 pt-4">
             <div className="space-y-2">
               {!isAuthenticated ? (
                 <>
                   <Link href="/how-it-works" onClick={closeMenu}>
                     <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-white/5 transition-colors">
                       <HelpCircle className="w-5 h-5 text-primary" />
-                      <span>仕組み</span>
+                      <span><T id="nav_how_it_works" /></span>
                     </div>
                   </Link>
                   
                   <Link href="/browse-cars" onClick={closeMenu}>
                     <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-white/5 transition-colors">
                       <Car className="w-5 h-5 text-primary" />
-                      <span>車両一覧</span>
+                      <span><T id="nav_browse_cars" /></span>
                     </div>
                   </Link>
                   
                   <Link href="/private-aircraft" onClick={closeMenu}>
                     <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-white/5 transition-colors">
                       <Plane className="w-5 h-5 text-primary" />
-                      <span>空のリムジン</span>
+                      <span><T id="nav_private_aircraft" /></span>
                     </div>
                   </Link>
 
                   <Link href="/air-passage" onClick={closeMenu}>
                     <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-white/5 transition-colors">
                       <Plane className="w-5 h-5 text-primary" />
-                      <span>Air Passage</span>
+                      <span><T id="nav_air_passage" /></span>
                     </div>
                   </Link>
                   
                   <Link href="/invitation" onClick={closeMenu}>
                     <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-white/5 transition-colors">
                       <Users className="w-5 h-5 text-primary" />
-                      <span>クラブ参加</span>
+                      <span><T id="nav_invitation" /></span>
                     </div>
                   </Link>
                 </>
@@ -82,28 +89,28 @@ export function MobileNavigation() {
                   <Link href="/" onClick={closeMenu}>
                     <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-white/5 transition-colors">
                       <Car className="w-5 h-5 text-primary" />
-                      <span>ホーム</span>
+                      <span><T id="nav_home" /></span>
                     </div>
                   </Link>
                   
-                  <Link href="/member-portal" onClick={closeMenu}>
+                  <Link href="/member" onClick={closeMenu}>
                     <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-white/5 transition-colors">
                       <Users className="w-5 h-5 text-primary" />
-                      <span>メンバーポータル</span>
+                      <span><T id="nav_member_portal" /></span>
                     </div>
                   </Link>
                   
-                  <Link href="/owner-dashboard" onClick={closeMenu}>
+                  <Link href="/owner" onClick={closeMenu}>
                     <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-white/5 transition-colors">
                       <Car className="w-5 h-5 text-primary" />
-                      <span>オーナーダッシュボード</span>
+                      <span><T id="nav_owner_dashboard" /></span>
                     </div>
                   </Link>
                   
                   <Link href="/private-aircraft" onClick={closeMenu}>
                     <div className="flex items-center space-x-3 p-3 rounded-lg hover:bg-white/5 transition-colors">
                       <Plane className="w-5 h-5 text-primary" />
-                      <span>空のリムジン</span>
+                      <span><T id="nav_private_aircraft" /></span>
                     </div>
                   </Link>
                 </>
@@ -122,13 +129,13 @@ export function MobileNavigation() {
                 className="w-full bg-gradient-gold text-infinity-black hover:gold-glow"
               >
                 <LogIn className="w-4 h-4 mr-2" />
-                ログイン
+                <T id="nav_login" />
               </Button>
             ) : (
               <div className="space-y-3">
                 {user && (
                   <div className="text-center p-3 bg-white/5 rounded-lg">
-                    <p className="text-sm text-muted-foreground">ログイン中:</p>
+                    <p className="text-sm text-muted-foreground"><T id="nav_logged_in_as" /></p>
                     <p className="font-semibold">{user.email}</p>
                   </div>
                 )}
@@ -140,7 +147,7 @@ export function MobileNavigation() {
                   variant="outline"
                   className="w-full border-primary text-primary hover:bg-primary hover:text-primary-foreground"
                 >
-                  ログアウト
+                  <T id="nav_logout" />
                 </Button>
               </div>
             )}

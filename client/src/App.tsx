@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
 import { MobileAppBanner } from "@/components/mobile-app-banner";
 import { MobileOptimizations } from "@/components/mobile-optimizations";
+import { LanguageProvider } from "@/lib/language-context";
 import Landing from "@/pages/landing";
 import Home from "@/pages/home";
 import OwnerDashboard from "@/pages/owner-dashboard";
@@ -48,13 +49,15 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <div className="min-h-screen bg-infinity-black text-white">
-          <MobileOptimizations />
-          <Toaster />
-          <Router />
-        </div>
-      </TooltipProvider>
+      <LanguageProvider>
+        <TooltipProvider>
+          <div className="min-h-screen bg-infinity-black text-white">
+            <MobileOptimizations />
+            <Toaster />
+            <Router />
+          </div>
+        </TooltipProvider>
+      </LanguageProvider>
     </QueryClientProvider>
   );
 }

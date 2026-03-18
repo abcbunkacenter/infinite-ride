@@ -3,16 +3,18 @@ import { Navigation } from "@/components/navigation";
 import { EmptyLegDeals } from "@/components/air-passage/empty-leg-deals";
 import { AirportDispatch } from "@/components/air-passage/airport-dispatch";
 import { Plane, Car, Crown } from "lucide-react";
+import { T, L } from "@/components/T";
 
 type Section = "empty-leg" | "dispatch";
 
-const tabs: { id: Section; labelJa: string; labelEn: string; icon: React.ComponentType<{ className?: string }> }[] = [
-  { id: "empty-leg", labelJa: "空席便", labelEn: "Empty Leg Deals", icon: Plane },
-  { id: "dispatch", labelJa: "空港送迎", labelEn: "Airport Limousine", icon: Car },
+const tabList: { id: Section; labelJA: string; labelEN: string; icon: React.ComponentType<{ className?: string }> }[] = [
+  { id: "empty-leg", labelJA: "空席便", labelEN: "Empty Leg Deals", icon: Plane },
+  { id: "dispatch", labelJA: "空港送迎", labelEN: "Airport Limousine", icon: Car },
 ];
 
 export default function AirPassage() {
   const [activeSection, setActiveSection] = useState<Section>("empty-leg");
+
 
   return (
     <div className="min-h-screen" style={{ background: "#141414" }}>
@@ -25,7 +27,7 @@ export default function AirPassage() {
           <div className="flex items-center gap-3 mb-6">
             <Crown className="w-3.5 h-3.5 text-[#C8A951]/60" />
             <span className="text-[10px] text-[#C8A951]/60 tracking-[0.3em] uppercase">
-              Member Room — Air Passage
+              <T id="air_passage_eyebrow" />
             </span>
             <div className="flex-1 max-w-24 h-px bg-[#C8A951]/20" />
           </div>
@@ -34,23 +36,11 @@ export default function AirPassage() {
             className="text-4xl md:text-5xl font-light text-[#F0EDE8] tracking-wide mb-4 leading-tight"
             style={{ fontFamily: "Playfair Display, serif" }}
           >
-            Air Passage
-            <span
-              className="block text-xl md:text-2xl font-light mt-1"
-              style={{
-                background: "linear-gradient(135deg, #C8A951, #A88B3A, #C8A951)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-              }}
-            >
-              エアパッセージ
-            </span>
+            <L en="Air Passage" ja="エアパッセージ" />
           </h1>
 
           <p className="text-sm text-[#8A8278] font-light leading-relaxed max-w-2xl tracking-wide">
-            空席便のご案内と専用リムジンによる空港送迎サービス。
-            インフェネットライドのメンバー限定で、移動のすべてを整えます。
+            <T id="air_passage_desc" />
           </p>
 
           {/* Thin decorative rule */}
@@ -62,7 +52,7 @@ export default function AirPassage() {
       <section className="sticky top-16 z-30 border-b border-white/5" style={{ background: "#141414" }}>
         <div className="max-w-6xl mx-auto px-4">
           <div className="flex">
-            {tabs.map((tab) => {
+            {tabList.map((tab) => {
               const Icon = tab.icon;
               const active = activeSection === tab.id;
               return (
@@ -76,11 +66,7 @@ export default function AirPassage() {
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">{tab.labelJa}</span>
-                  <span className="hidden md:inline text-[#8A8278]/60">·</span>
-                  <span className="hidden md:inline text-[10px] tracking-[0.12em] normal-case text-[#8A8278]/60">
-                    {tab.labelEn}
-                  </span>
+                  <span><L en={tab.labelEN} ja={tab.labelJA} /></span>
                 </button>
               );
             })}
@@ -101,10 +87,10 @@ export default function AirPassage() {
             className="text-xs text-[#8A8278] tracking-[0.15em]"
             style={{ fontFamily: "Playfair Display, serif" }}
           >
-            インフェネットライド — Air Passage
+            <T id="air_passage_footer" />
           </span>
           <span className="text-[10px] text-[#8A8278]/50 tracking-wide">
-            メンバー専用 · Member Exclusive
+            <T id="air_passage_member_exclusive" />
           </span>
         </div>
       </footer>

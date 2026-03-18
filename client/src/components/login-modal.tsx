@@ -2,6 +2,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Car, Key } from "lucide-react";
+import { T } from "./T";
 
 interface LoginModalProps {
   isOpen: boolean;
@@ -14,7 +15,7 @@ export function LoginModal({ isOpen, onClose }: LoginModalProps) {
       <DialogContent className="max-w-4xl bg-infinity-black border border-primary/20">
         <DialogHeader>
           <DialogTitle className="text-center text-2xl metallic-text" style={{ fontFamily: 'Playfair Display, serif' }}>
-            Access Your Experience
+            <T id="login_modal_title" />
           </DialogTitle>
         </DialogHeader>
         
@@ -27,20 +28,20 @@ export function LoginModal({ isOpen, onClose }: LoginModalProps) {
                   <Car className="w-8 h-8 text-infinity-black" />
                 </div>
                 <h3 className="text-xl font-bold mb-2 metallic-text" style={{ fontFamily: 'Playfair Display, serif' }}>
-                  Vehicle Owner Portal
+                  <T id="login_modal_owner_title" />
                 </h3>
-                <p className="text-muted-foreground">Manage your fleet and track earnings</p>
+                <p className="text-muted-foreground"><T id="login_modal_owner_desc" /></p>
               </div>
               
               <Button 
                 onClick={() => window.location.href = '/api/login'}
                 className="w-full bg-gradient-gold text-infinity-black hover:gold-glow"
               >
-                Access Owner Dashboard
+                <T id="login_modal_owner_btn" />
               </Button>
               
               <div className="text-center text-sm text-muted-foreground mt-4">
-                New owner? You'll be able to register vehicles after signing in
+                <T id="login_modal_owner_new" />
               </div>
             </CardContent>
           </Card>
@@ -53,9 +54,9 @@ export function LoginModal({ isOpen, onClose }: LoginModalProps) {
                   <Key className="w-8 h-8 text-infinity-black" />
                 </div>
                 <h3 className="text-xl font-bold mb-2 metallic-text" style={{ fontFamily: 'Playfair Display, serif' }}>
-                  Member Portal
+                  <T id="login_modal_member_title" />
                 </h3>
-                <p className="text-muted-foreground">Browse and book extraordinary vehicles</p>
+                <p className="text-muted-foreground"><T id="login_modal_member_desc" /></p>
               </div>
               
               <Button 
@@ -63,11 +64,11 @@ export function LoginModal({ isOpen, onClose }: LoginModalProps) {
                 variant="outline"
                 className="w-full border-primary text-primary hover:bg-primary hover:text-primary-foreground"
               >
-                Access Member Portal
+                <T id="login_modal_member_btn" />
               </Button>
               
               <div className="text-center text-sm text-muted-foreground mt-4">
-                Need an invitation? Contact an existing member
+                <T id="login_modal_member_new" />
               </div>
             </CardContent>
           </Card>

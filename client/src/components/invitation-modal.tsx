@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
+import { T, useT } from "./T";
 
 interface InvitationModalProps {
   isOpen: boolean;
@@ -17,17 +18,16 @@ export function InvitationModal({ isOpen, onClose }: InvitationModalProps) {
   const [email, setEmail] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+  const t = useT();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
 
     try {
-      // First validate the invitation code
       const validateResponse = await apiRequest("POST", "/api/invitations/validate", { code });
       
       if (validateResponse.ok) {
-        // Redirect to login with invitation code in session storage
         sessionStorage.setItem("pendingInvitation", code);
         sessionStorage.setItem("invitationEmail", email);
         window.location.href = '/api/login';
@@ -35,8 +35,8 @@ export function InvitationModal({ isOpen, onClose }: InvitationModalProps) {
     } catch (error) {
       console.error("Invitation validation error:", error);
       toast({
-        title: "Invalid Invitation",
-        description: "The invitation code is invalid, expired, or has been used.",
+        title: t("inv_modal_toast_invalid_title"),
+        description: t("inv_modal_toast_invalid_desc"),
         variant: "destructive",
       });
     } finally {
@@ -49,19 +49,19 @@ export function InvitationModal({ isOpen, onClose }: InvitationModalProps) {
       <DialogContent className="max-w-md bg-infinity-black border border-primary/20">
         <DialogHeader>
           <DialogTitle className="text-center text-2xl metallic-text" style={{ fontFamily: 'Playfair Display, serif' }}>
-            Join the Circle
+            <T id="inv_modal_title" />
           </DialogTitle>
         </DialogHeader>
         
         <Card className="glass-card">
           <CardContent className="p-6">
             <p className="text-center text-muted-foreground mb-6">
-              Exclusive membership by invitation only. Enter your code to unlock access to extraordinary vehicles.
+              <T id="inv_modal_desc" />
             </p>
             
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <Label htmlFor="code">Invitation Code</Label>
+                <Label htmlFor="code"><T id="inv_modal_code_label" /></Label>
                 <Input
                   id="code"
                   type="text"
@@ -74,7 +74,7 @@ export function InvitationModal({ isOpen, onClose }: InvitationModalProps) {
               </div>
               
               <div>
-                <Label htmlFor="email">Your Email</Label>
+                <Label htmlFor="email"><T id="inv_modal_email_label" /></Label>
                 <Input
                   id="email"
                   type="email"
@@ -91,11 +91,11 @@ export function InvitationModal({ isOpen, onClose }: InvitationModalProps) {
                 disabled={isLoading}
                 className="w-full bg-gradient-gold text-infinity-black hover:gold-glow"
               >
-                {isLoading ? "Validating..." : "Unlock Membership"}
+                {isLoading ? <T id="inv_modal_validating" /> : <T id="inv_modal_submit" />}
               </Button>
               
               <p className="text-xs text-muted-foreground text-center">
-                By joining, you agree to our Terms of Service and Privacy Policy
+                <T id="inv_modal_terms" />
               </p>
             </form>
           </CardContent>
