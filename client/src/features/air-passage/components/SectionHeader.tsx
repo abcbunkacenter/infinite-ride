@@ -1,53 +1,51 @@
-import { ap } from "../styles/airPassageTheme";
-import { T, L } from "@/components/T";
+import { airPassageTheme } from "../styles/airPassageTheme";
 
-interface SectionHeaderProps {
-  /** Translation key for the small eyebrow label. */
-  eyebrowId: string;
-  /** Title text — bilingual. */
-  titleEN: string;
-  titleJA: string;
-  /** Translation key for the body description paragraph. */
-  descriptionId: string;
-  /** Optional additional bottom margin class. Defaults to "mb-8". */
-  className?: string;
-}
+type Props = {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+};
 
-/**
- * Shared section header used by EmptyLeg and LimousineDispatch sections.
- * Renders: decorative rule + eyebrow label | serif title | description.
- */
-export function SectionHeader({
-  eyebrowId,
-  titleEN,
-  titleJA,
-  descriptionId,
-  className = "mb-8",
-}: SectionHeaderProps) {
+export function SectionHeader({ eyebrow, title, subtitle }: Props) {
+  const { colors } = airPassageTheme;
+
   return (
-    <div className={className}>
-      <div className="flex items-center gap-3 mb-2">
-        <div className="w-5 h-px" style={{ background: ap.accent60 }} />
-        <span
-          className="text-[10px] tracking-[0.25em] uppercase"
-          style={{ color: ap.accent60 }}
-        >
-          <T id={eyebrowId as any} />
-        </span>
+    <div style={{ marginBottom: 20 }}>
+      <div
+        style={{
+          color: colors.accent,
+          fontSize: 12,
+          fontWeight: 600,
+          letterSpacing: "0.12em",
+          textTransform: "uppercase",
+          marginBottom: 8,
+        }}
+      >
+        {eyebrow}
       </div>
 
       <h2
-        className="text-2xl font-light tracking-wide mb-2"
-        style={{ fontFamily: "Playfair Display, serif", color: ap.textPrimary }}
+        style={{
+          color: colors.textPrimary,
+          fontSize: "1.5rem",
+          fontWeight: 600,
+          margin: 0,
+          marginBottom: 10,
+          lineHeight: 1.25,
+        }}
       >
-        <L en={titleEN} ja={titleJA} />
+        {title}
       </h2>
 
       <p
-        className="text-sm font-light leading-relaxed max-w-xl"
-        style={{ color: ap.textSecondary }}
+        style={{
+          color: colors.textSecondary,
+          margin: 0,
+          lineHeight: 1.65,
+          maxWidth: 680,
+        }}
       >
-        <T id={descriptionId as any} />
+        {subtitle}
       </p>
     </div>
   );
