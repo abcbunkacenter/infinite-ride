@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Separator } from "@/components/ui/separator";
 import {
   Car,
   Clock,
@@ -18,8 +17,11 @@ import {
   airports,
   type ServiceClass,
 } from "./mock-data";
+import { ap, apStyles } from "./theme";
 import { useLanguage } from "@/lib/language-context";
 import { T, useT, L, localize } from "@/components/T";
+
+// ─── Service Class Card ───────────────────────────────────────────────────────
 
 function ServiceClassCard({
   svc,
@@ -30,70 +32,84 @@ function ServiceClassCard({
   selected: boolean;
   onSelect: () => void;
 }) {
+  const [hovered, setHovered] = useState(false);
+
+  const cardStyle = selected
+    ? apStyles.cardSelected
+    : hovered
+    ? { background: ap.panelHover, border: `1px solid ${ap.borderMid}` }
+    : { background: ap.panel, border: `1px solid ${ap.border}` };
+
   return (
     <button
       onClick={onSelect}
-      className={`w-full text-left border transition-all duration-400 group ${
-        selected
-          ? "border-[#C8A951]/60 bg-[#C8A951]/5 shadow-[0_0_32px_rgba(200,169,81,0.1)]"
-          : "border-white/8 bg-[#1C1C1C] hover:border-white/22 hover:bg-[#1F1F1F]"
-      }`}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      className="w-full text-left transition-all duration-400"
+      style={cardStyle}
     >
       <div className="p-5">
         {/* Header */}
         <div className="flex items-start justify-between mb-3">
           <div className="flex-1">
             <div
-              className={`text-base font-light tracking-wide mb-0.5 transition-colors ${
-                selected ? "text-[#C8A951]" : "text-[#F0EDE8]"
-              }`}
-              style={{ fontFamily: "Playfair Display, serif" }}
+              className="text-base font-light tracking-wide mb-0.5 transition-colors"
+              style={{
+                fontFamily: "Playfair Display, serif",
+                color: selected ? ap.accent : ap.textPrimary,
+              }}
             >
               <L en={svc.nameEN} ja={svc.nameJA} />
             </div>
-            <div className="text-[11px] text-[#8A8278] font-light leading-snug">
+            <div
+              className="text-[11px] font-light leading-snug"
+              style={{ color: ap.textSecondary }}
+            >
               <L en={svc.subtitleEN} ja={svc.subtitleJA} />
             </div>
           </div>
-          <div className="ml-3 shrink-0">
+
+          {/* Radio indicator */}
+          <div className="ml-3 shrink-0 mt-0.5">
             <div
-              className={`w-4 h-4 border-[1.5px] rounded-full transition-all mt-0.5 ${
-                selected
-                  ? "border-[#C8A951] bg-[#C8A951]"
-                  : "border-white/25"
-              }`}
+              className="w-4 h-4 rounded-full border-[1.5px] transition-all"
+              style={{
+                borderColor: selected ? ap.accent : ap.borderMid,
+                background: selected ? ap.accent : "transparent",
+              }}
             />
           </div>
         </div>
 
-        <Separator className="bg-white/6 mb-3" />
+        {/* Divider */}
+        <div className="h-px w-full mb-3" style={{ background: ap.borderSubtle }} />
 
-        {/* Capacity row */}
+        {/* Capacity */}
         <div className="flex items-center gap-4 mb-3">
           <div className="flex items-center gap-1.5">
-            <Users className="w-3 h-3 text-[#8A8278]" />
-            <span className="text-[11px] text-[#8A8278]">
+            <Users className="w-3 h-3" style={{ color: ap.textSecondary }} />
+            <span className="text-[11px]" style={{ color: ap.textSecondary }}>
               <L en={`Up to ${svc.maxPax} pax`} ja={`最大${svc.maxPax}名`} />
             </span>
           </div>
           <div className="flex items-center gap-1.5">
-            <Luggage className="w-3 h-3 text-[#8A8278]" />
-            <span className="text-[11px] text-[#8A8278]">
+            <Luggage className="w-3 h-3" style={{ color: ap.textSecondary }} />
+            <span className="text-[11px]" style={{ color: ap.textSecondary }}>
               <L en={`Up to ${svc.maxLuggage} pieces`} ja={`最大${svc.maxLuggage}個`} />
             </span>
           </div>
         </div>
 
-        {/* Features */}
+        {/* Feature pills */}
         <div className="flex flex-wrap gap-1.5 mb-3">
           {svc.featuresEN.map((feEN, i) => (
             <span
               key={feEN}
-              className={`text-[10px] border px-2 py-0.5 tracking-wide transition-colors ${
-                selected
-                  ? "border-[#C8A951]/25 text-[#C8A951]/70"
-                  : "border-white/8 text-[#8A8278]"
-              }`}
+              className="text-[10px] px-2 py-0.5 tracking-wide transition-colors"
+              style={{
+                color: selected ? ap.accent70 : ap.textSecondary,
+                border: `1px solid ${selected ? ap.borderAccentLo : ap.borderSubtle}`,
+              }}
             >
               <L en={feEN} ja={svc.featuresJA[i]} />
             </span>
@@ -102,28 +118,40 @@ function ServiceClassCard({
 
         {/* Vehicle examples */}
         <div className="mb-3">
-          <span className="text-[9px] text-[#8A8278]/60 tracking-[0.15em] uppercase mr-1.5">
+          <span
+            className="text-[9px] tracking-[0.15em] uppercase mr-1.5"
+            style={{ color: ap.textDim }}
+          >
             <T id="air_dispatch_vehicle_examples" />:
           </span>
-          <span className="text-[10px] text-[#8A8278]/80 italic font-light">
+          <span
+            className="text-[10px] italic font-light"
+            style={{ color: ap.textSecondary }}
+          >
             <L en={svc.vehicleExamplesEN} ja={svc.vehicleExamplesJA} />
           </span>
         </div>
 
-        <Separator className="bg-white/6 mb-3" />
+        {/* Divider */}
+        <div className="h-px w-full mb-3" style={{ background: ap.borderSubtle }} />
 
         {/* Price estimate */}
         <div className="flex items-baseline justify-between">
-          <div className="flex items-center gap-1.5">
-            <span className="text-[9px] text-[#8A8278]/70 tracking-[0.14em] uppercase border border-white/10 px-1.5 py-0.5">
-              <T id="air_dispatch_estimate_label" />
-            </span>
-          </div>
           <span
-            className={`text-lg font-light transition-colors ${
-              selected ? "text-[#C8A951]" : "text-[#D4C9BB]"
-            }`}
-            style={{ fontFamily: "Playfair Display, serif" }}
+            className="text-[9px] tracking-[0.14em] uppercase px-1.5 py-0.5"
+            style={{
+              color: ap.textDim,
+              border: `1px solid ${ap.borderSubtle}`,
+            }}
+          >
+            <T id="air_dispatch_estimate_label" />
+          </span>
+          <span
+            className="text-lg font-light transition-colors"
+            style={{
+              fontFamily: "Playfair Display, serif",
+              color: selected ? ap.accent : ap.textMuted,
+            }}
           >
             <L en={svc.estimateNoteEN} ja={svc.estimateNoteJA} />
           </span>
@@ -132,6 +160,8 @@ function ServiceClassCard({
     </button>
   );
 }
+
+// ─── Shared field primitives ──────────────────────────────────────────────────
 
 function FieldLabel({
   icon: Icon,
@@ -142,11 +172,28 @@ function FieldLabel({
 }) {
   return (
     <div className="flex items-center gap-1.5 mb-2">
-      <Icon className="w-3 h-3 text-[#8A8278]" />
-      <span className="text-[10px] text-[#8A8278] tracking-[0.15em] uppercase">{children}</span>
+      <Icon className="w-3 h-3" style={{ color: ap.textSecondary }} />
+      <span
+        className="text-[10px] tracking-[0.15em] uppercase"
+        style={{ color: ap.textSecondary }}
+      >
+        {children}
+      </span>
     </div>
   );
 }
+
+const inputBaseStyle: React.CSSProperties = {
+  width: "100%",
+  background: ap.panelDeep,
+  border: `1px solid ${ap.border}`,
+  color: ap.textMuted,
+  fontSize: "0.875rem",
+  fontWeight: 300,
+  padding: "0.75rem 1rem",
+  outline: "none",
+  transition: "border-color 0.2s",
+};
 
 function TextInput({
   value,
@@ -157,13 +204,19 @@ function TextInput({
   onChange: (v: string) => void;
   placeholder?: string;
 }) {
+  const [focused, setFocused] = useState(false);
   return (
     <input
       type="text"
       value={value}
       onChange={(e) => onChange(e.target.value)}
       placeholder={placeholder}
-      className="w-full bg-[#161616] border border-white/10 text-[#D4C9BB] text-sm font-light px-4 py-3 focus:outline-none focus:border-[#C8A951]/40 transition-colors placeholder:text-[#8A8278]/45"
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
+      style={{
+        ...inputBaseStyle,
+        borderColor: focused ? ap.borderAccent : ap.border,
+      }}
     />
   );
 }
@@ -177,12 +230,18 @@ function DateTimeInput({
   value: string;
   onChange: (v: string) => void;
 }) {
+  const [focused, setFocused] = useState(false);
   return (
     <input
       type={type}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="w-full bg-[#161616] border border-white/10 text-[#D4C9BB] text-sm font-light px-4 py-3 focus:outline-none focus:border-[#C8A951]/40 transition-colors"
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
+      style={{
+        ...inputBaseStyle,
+        borderColor: focused ? ap.borderAccent : ap.border,
+      }}
     />
   );
 }
@@ -198,39 +257,54 @@ function SelectInput({
   placeholder: string;
   options: { value: string; label: string }[];
 }) {
+  const [focused, setFocused] = useState(false);
   return (
     <div className="relative">
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full appearance-none bg-[#161616] border border-white/10 text-[#D4C9BB] text-sm font-light px-4 py-3 pr-8 focus:outline-none focus:border-[#C8A951]/40 transition-colors"
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+        style={{
+          ...inputBaseStyle,
+          paddingRight: "2rem",
+          appearance: "none",
+          borderColor: focused ? ap.borderAccent : ap.border,
+        }}
       >
-        <option value="">{placeholder}</option>
+        <option value="" style={{ background: ap.panelDeep }}>
+          {placeholder}
+        </option>
         {options.map((o) => (
-          <option key={o.value} value={o.value}>
+          <option key={o.value} value={o.value} style={{ background: ap.panelDeep }}>
             {o.label}
           </option>
         ))}
       </select>
-      <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#8A8278] pointer-events-none" />
+      <ChevronDown
+        className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 pointer-events-none"
+        style={{ color: ap.textSecondary }}
+      />
     </div>
   );
 }
+
+// ─── Airport Dispatch (main export) ──────────────────────────────────────────
 
 export function AirportDispatch() {
   const { language } = useLanguage();
   const t = useT();
 
   const [selectedClass, setSelectedClass] = useState<ServiceClass["id"] | null>(null);
-  const [pickupAddress, setPickupAddress] = useState("");
+  const [pickupAddress, setPickupAddress]   = useState("");
   const [dropoffAddress, setDropoffAddress] = useState("");
-  const [airportCode, setAirportCode] = useState("");
-  const [pickupDate, setPickupDate] = useState("");
-  const [pickupTime, setPickupTime] = useState("");
+  const [airportCode, setAirportCode]       = useState("");
+  const [pickupDate, setPickupDate]         = useState("");
+  const [pickupTime, setPickupTime]         = useState("");
   const [passengerCount, setPassengerCount] = useState("");
-  const [luggageCount, setLuggageCount] = useState("");
-  const [notes, setNotes] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [luggageCount, setLuggageCount]     = useState("");
+  const [notes, setNotes]                   = useState("");
+  const [submitted, setSubmitted]           = useState(false);
 
   const handleRequest = () => {
     console.log("[Air Passage — Airport Dispatch] Request Dispatch (placeholder):", {
@@ -263,7 +337,10 @@ export function AirportDispatch() {
 
   const passengerOptions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => ({
     value: String(n),
-    label: localize({ EN: `${n} passenger${n > 1 ? "s" : ""}`, JA: `${n}名` }, language),
+    label: localize(
+      { EN: `${n} passenger${n > 1 ? "s" : ""}`, JA: `${n}名` },
+      language
+    ),
   }));
 
   const luggageOptions = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => ({
@@ -273,33 +350,48 @@ export function AirportDispatch() {
 
   return (
     <div>
-      {/* Section header */}
+      {/* ── Section header ── */}
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-2">
-          <div className="w-5 h-px bg-[#C8A951]/50" />
-          <span className="text-[10px] text-[#C8A951]/70 tracking-[0.25em] uppercase">
+          <div className="w-5 h-px" style={{ background: ap.accent60 }} />
+          <span
+            className="text-[10px] tracking-[0.25em] uppercase"
+            style={{ color: ap.accent60 }}
+          >
             <T id="air_section_dispatch" />
           </span>
         </div>
         <h2
-          className="text-2xl font-light text-[#F0EDE8] tracking-wide mb-2"
-          style={{ fontFamily: "Playfair Display, serif" }}
+          className="text-2xl font-light tracking-wide mb-2"
+          style={{ fontFamily: "Playfair Display, serif", color: ap.textPrimary }}
         >
           <L en="Airport Limousine Dispatch" ja="空港送迎" />
         </h2>
-        <p className="text-sm text-[#8A8278] font-light leading-relaxed max-w-xl">
+        <p
+          className="text-sm font-light leading-relaxed max-w-xl"
+          style={{ color: ap.textSecondary }}
+        >
           <T id="air_dispatch_desc" />
         </p>
       </div>
 
-      {/* Shrine Schedule label — prominent callout */}
-      <div className="mb-7 flex items-start gap-3 border border-[#C8A951]/18 bg-[#C8A951]/4 px-5 py-4">
-        <Landmark className="w-4 h-4 text-[#C8A951]/60 mt-0.5 shrink-0" />
+      {/* ── Shrine Schedule callout ── */}
+      <div
+        className="mb-7 flex items-start gap-3 px-5 py-4"
+        style={apStyles.shrineCallout}
+      >
+        <Landmark className="w-4 h-4 mt-0.5 shrink-0" style={{ color: ap.accent60 }} />
         <div>
-          <div className="text-[11px] text-[#C8A951]/80 tracking-[0.18em] uppercase mb-1 font-medium">
+          <div
+            className="text-[11px] tracking-[0.18em] uppercase mb-1 font-medium"
+            style={{ color: ap.accent80 }}
+          >
             <T id="air_dispatch_shrine_schedule" />
           </div>
-          <div className="text-[12px] text-[#8A8278] font-light leading-relaxed">
+          <div
+            className="text-[12px] font-light leading-relaxed"
+            style={{ color: ap.textSecondary }}
+          >
             <T id="air_dispatch_shrine_schedule_note" />
           </div>
         </div>
@@ -307,9 +399,19 @@ export function AirportDispatch() {
 
       <div className="grid grid-cols-1 xl:grid-cols-5 gap-6">
         {/* ── Form panel ── */}
-        <div className="xl:col-span-2 border border-white/8 bg-[#1A1A1A]">
-          <div className="px-6 pt-6 pb-4 border-b border-white/6">
-            <span className="text-[10px] text-[#C8A951]/70 tracking-[0.2em] uppercase">
+        <div
+          className="xl:col-span-2"
+          style={{ border: `1px solid ${ap.border}`, background: ap.panelSurface }}
+        >
+          {/* Panel header */}
+          <div
+            className="px-6 pt-6 pb-4"
+            style={{ borderBottom: `1px solid ${ap.borderSubtle}` }}
+          >
+            <span
+              className="text-[10px] tracking-[0.2em] uppercase"
+              style={{ color: ap.accent60 }}
+            >
               <T id="air_dispatch_booking_panel" />
             </span>
           </div>
@@ -368,7 +470,7 @@ export function AirportDispatch() {
               </div>
             </div>
 
-            {/* Passengers + Luggage */}
+            {/* Passengers + Luggage count */}
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <FieldLabel icon={Users}>
@@ -404,17 +506,31 @@ export function AirportDispatch() {
                 onChange={(e) => setNotes(e.target.value)}
                 rows={2}
                 placeholder={t("air_dispatch_notes_placeholder")}
-                className="w-full bg-[#161616] border border-white/10 text-[#D4C9BB] text-sm font-light px-4 py-3 focus:outline-none focus:border-[#C8A951]/40 transition-colors placeholder:text-[#8A8278]/45 resize-none"
+                style={{
+                  ...inputBaseStyle,
+                  resize: "none",
+                  height: "auto",
+                }}
+                onFocus={(e) => {
+                  (e.target as HTMLTextAreaElement).style.borderColor = ap.borderAccent;
+                }}
+                onBlur={(e) => {
+                  (e.target as HTMLTextAreaElement).style.borderColor = ap.border;
+                }}
               />
             </div>
 
-            <Separator className="bg-white/6" />
+            {/* Divider */}
+            <div className="h-px w-full" style={{ background: ap.borderSubtle }} />
 
-            {/* Submit */}
+            {/* Submit / confirmation */}
             {submitted ? (
-              <div className="border border-emerald-500/30 bg-emerald-500/5 px-4 py-3.5 flex items-center gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span className="text-[12px] text-emerald-300 tracking-wide leading-snug">
+              <div
+                className="px-4 py-3.5 flex items-center gap-2.5"
+                style={apStyles.successBox}
+              >
+                <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: ap.successText }} />
+                <span className="text-[12px] tracking-wide leading-snug" style={{ color: ap.successText }}>
                   <T id="air_dispatch_success" />
                 </span>
               </div>
@@ -422,17 +538,30 @@ export function AirportDispatch() {
               <button
                 onClick={handleRequest}
                 disabled={!isFormValid}
-                className={`w-full py-4 text-[12px] tracking-[0.22em] uppercase transition-all duration-300 ${
+                className="w-full py-4 text-[12px] tracking-[0.22em] uppercase transition-all duration-300"
+                style={
                   isFormValid
-                    ? "bg-[#C8A951]/15 border border-[#C8A951]/55 text-[#C8A951] hover:bg-[#C8A951]/22 hover:border-[#C8A951]/75"
-                    : "bg-white/3 border border-white/8 text-[#8A8278]/50 cursor-not-allowed"
-                }`}
+                    ? apStyles.btnPrimary
+                    : apStyles.btnDisabled
+                }
+                onMouseEnter={(e) => {
+                  if (!isFormValid) return;
+                  const el = e.currentTarget as HTMLButtonElement;
+                  el.style.background = ap.accentTintHi;
+                  el.style.borderColor = ap.borderAccentBright;
+                }}
+                onMouseLeave={(e) => {
+                  if (!isFormValid) return;
+                  const el = e.currentTarget as HTMLButtonElement;
+                  el.style.background = ap.accentTintMid;
+                  el.style.borderColor = ap.borderAccentHi;
+                }}
               >
                 <T id="air_dispatch_submit_btn_request" />
               </button>
             )}
 
-            <p className="text-[10px] text-[#8A8278]/45 text-center tracking-wide leading-relaxed">
+            <p className="text-[10px] text-center tracking-wide" style={{ color: ap.textDim }}>
               <T id="air_dispatch_beta_note" />
             </p>
           </div>
@@ -441,7 +570,10 @@ export function AirportDispatch() {
         {/* ── Service class selection ── */}
         <div className="xl:col-span-3 space-y-3">
           <div className="mb-4">
-            <span className="text-[10px] text-[#8A8278] tracking-[0.18em] uppercase">
+            <span
+              className="text-[10px] tracking-[0.18em] uppercase"
+              style={{ color: ap.textSecondary }}
+            >
               <T id="air_dispatch_service_class" />
             </span>
           </div>
@@ -458,14 +590,23 @@ export function AirportDispatch() {
           ))}
 
           {/* Estimate disclaimer */}
-          <div className="border border-white/5 bg-[#161616] px-5 py-4 mt-2">
+          <div className="px-5 py-4" style={apStyles.estimateBox}>
             <div className="flex items-start gap-2.5">
-              <div className="w-1.5 h-1.5 bg-[#C8A951]/40 rounded-full mt-1.5 shrink-0" />
+              <div
+                className="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0"
+                style={{ background: ap.accent60 }}
+              />
               <div>
-                <div className="text-[10px] text-[#C8A951]/60 tracking-[0.15em] uppercase mb-1">
+                <div
+                  className="text-[10px] tracking-[0.15em] uppercase mb-1"
+                  style={{ color: ap.accent60 }}
+                >
                   <T id="air_dispatch_estimate_label" />
                 </div>
-                <p className="text-[11px] text-[#8A8278] font-light leading-relaxed">
+                <p
+                  className="text-[11px] font-light leading-relaxed"
+                  style={{ color: ap.textSecondary }}
+                >
                   <T id="air_dispatch_estimate_note" />
                 </p>
               </div>
@@ -473,22 +614,31 @@ export function AirportDispatch() {
           </div>
 
           {/* Service areas */}
-          <div className="border border-white/5 bg-[#161616] px-5 py-4">
-            <div className="text-[10px] text-[#8A8278] tracking-[0.15em] uppercase mb-3">
+          <div className="px-5 py-4" style={apStyles.estimateBox}>
+            <div
+              className="text-[10px] tracking-[0.15em] uppercase mb-3"
+              style={{ color: ap.textSecondary }}
+            >
               <T id="air_dispatch_service_areas" />
             </div>
             <div className="grid grid-cols-2 gap-y-2">
               {[
-                { en: "Tokyo / Kanagawa", ja: "東京・神奈川エリア" },
+                { en: "Tokyo / Kanagawa",    ja: "東京・神奈川エリア" },
                 { en: "Osaka / Kyoto / Kobe", ja: "大阪・京都・神戸エリア" },
-                { en: "Fukuoka", ja: "福岡エリア" },
-                { en: "Nagoya", ja: "名古屋エリア" },
-                { en: "Sapporo", ja: "札幌エリア" },
-                { en: "Naha / Okinawa", ja: "那覇・沖縄本島" },
+                { en: "Fukuoka",             ja: "福岡エリア" },
+                { en: "Nagoya",              ja: "名古屋エリア" },
+                { en: "Sapporo",             ja: "札幌エリア" },
+                { en: "Naha / Okinawa",      ja: "那覇・沖縄本島" },
               ].map(({ en, ja }) => (
                 <div key={en} className="flex items-center gap-2">
-                  <div className="w-1 h-1 bg-[#C8A951]/45 rounded-full shrink-0" />
-                  <span className="text-[11px] text-[#8A8278] font-light">
+                  <div
+                    className="w-1 h-1 rounded-full shrink-0"
+                    style={{ background: ap.accent60 }}
+                  />
+                  <span
+                    className="text-[11px] font-light"
+                    style={{ color: ap.textSecondary }}
+                  >
                     <L en={en} ja={ja} />
                   </span>
                 </div>
